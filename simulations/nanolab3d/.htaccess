@@ -1,0 +1,8 @@
+# NanoLab 3D: นโยบายความปลอดภัยเนื้อหา (CSP) แบบเข้มงวด — ไม่มีสคริปต์จากภายนอกหรือสคริปต์แทรกในหน้า
+# แฮชด้านล่างคือ import map ของ Three.js ถ้าแก้ import map ต้องคำนวณแฮชใหม่ (ดู deploy/STAGING.md)
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-iSuywkywCp5Ka1sQeCaFWganC/3VYyZs4cOOAHO3Rlw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  <FilesMatch "\.(js|css|png|webmanifest)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>

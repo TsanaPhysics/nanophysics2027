@@ -1,0 +1,4 @@
+# ไลบรารีและฟอนต์ที่ไม่เปลี่ยนบ่อย: ให้เบราว์เซอร์เก็บแคช 30 วัน
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=2592000, immutable"
+</IfModule>

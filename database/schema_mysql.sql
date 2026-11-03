@@ -5,6 +5,9 @@
 -- Instructor: Asst. Prof. Dr. Chewa Thassana
 -- ==============================================================================
 
+-- กำหนดชุดอักขระของการเชื่อมต่อ ป้องกันข้อผิดพลาด Invalid default value เมื่อนำเข้าผ่าน mysql CLI/phpMyAdmin
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 CREATE DATABASE IF NOT EXISTS `rbru_nanophysics2027_db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `rbru_nanophysics2027_db`;
 
@@ -105,3 +108,26 @@ CREATE TABLE `learner_analytics` (
 
 SET FOREIGN_KEY_CHECKS = 1;
 
+-- ตารางผลการทดลอง NanoLab 3D (api/lab_submit.php สร้างอัตโนมัติถ้ายังไม่มี)
+CREATE TABLE IF NOT EXISTS lab_results (
+  result_id VARCHAR(40) PRIMARY KEY,
+  student_id VARCHAR(20) NOT NULL,
+  student_name VARCHAR(120) NOT NULL,
+  section VARCHAR(80),
+  lab_id VARCHAR(60) NOT NULL,
+  lab_title VARCHAR(255),
+  week INTEGER,
+  clo VARCHAR(20),
+  n_rows INTEGER DEFAULT 0,
+  score_data REAL DEFAULT 0,
+  score_analysis REAL DEFAULT 0,
+  score_conclusion REAL DEFAULT 0,
+  score_total REAL DEFAULT 0,
+  instructor_score REAL,
+  instructor_note TEXT,
+  payload_json MEDIUMTEXT,
+  client_ip VARCHAR(64),
+  created_at VARCHAR(32) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE INDEX idx_lab_results_sid ON lab_results (student_id);
+CREATE INDEX idx_lab_results_lab ON lab_results (lab_id, created_at);

@@ -211,6 +211,7 @@ const Auth = {
           this.renderNavUI();
           this.applyUserToForms();
           this.closeLoginModal();
+        if (data.user.must_change_password) setTimeout(() => Auth.forcePasswordChange(), 400);
           if (typeof showToast === 'function') {
             showToast(`ยินดีต้อนรับ ${userSafe.student_name} เข้าสู่ระบบ!`, 'success');
           }
@@ -447,3 +448,20 @@ document.addEventListener('DOMContentLoaded', () => {
   Auth.init();
 });
 
+
+
+// ---- บังคับเปลี่ยนรหัสผ่านเริ่มต้น (บัญชีที่ใช้รหัสผ่านอ่อนหรือรหัสผ่านที่เคยเปิดเผย) ----
+Auth.forcePasswordChange = async function () {
+  for (let i = 0; i < 3; i++) {
+    const oldp = prompt('บัญชีนี้ยังใช้รหัสผ่านเริ่มต้นหรือรหัสผ่านที่คาดเดาง่าย กรุณาเปลี่ยนรหัสผ่านเพื่อความปลอดภัย\n\nรหัสผ่านปัจจุบัน:');
+    if (oldp === null) return;
+    const np = prompt('รหัสผ่านใหม่ (อย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข):'); if (np === null) return;
+    const np2 = prompt('พิมพ์รหัสผ่านใหม่อีกครั้ง:'); if (np2 === null) return;
+    if (np !== np2) { alert('รหัสผ่านใหม่ทั้งสองครั้งไม่ตรงกัน'); continue; }
+    try {
+      const r = await fetch('api/auth.php?action=change_password', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ old_password: oldp, new_password: np }) });
+      const j = await r.json(); alert(j.message || 'เกิดข้อผิดพลาด');
+      if (j.status === 'success') { if (this.currentUser) { delete this.currentUser.must_change_password; localStorage.setItem('cs2027_auth_user', JSON.stringify(this.currentUser)); } return; }
+    } catch (e) { alert('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้'); return; }
+  }
+};

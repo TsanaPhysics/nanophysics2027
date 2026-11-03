@@ -1,0 +1,48 @@
+/* การ์ดบทเรียนรายสัปดาห์และการ์ด NanoLab 3D แบบมีภาพพื้นหลังจากฉาก 3 มิติของเครื่องมือจริงในแต่ละสัปดาห์
+ * ภาพ: assets/images/cards/week_XX.webp (เรนเดอร์จาก NanoLab 3D และภาพวาด SVG ของรายวิชา ไม่มีลิขสิทธิ์บุคคลภายนอก)
+ * ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี */
+.week-card.has-media { padding-top: 0; border-radius: 18px; }
+.week-card.has-media::before { z-index: 3; }
+.week-card-media {
+  position: relative; margin: 0 -1.5rem 1rem; height: 168px; overflow: hidden; background: #0b1020;
+  border-bottom: 1px solid var(--border-light);
+}
+.week-card-media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: scale(1.02); transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s;
+  filter: saturate(1.05) contrast(1.05);
+}
+.week-card:hover .week-card-media img { transform: scale(1.08); filter: saturate(1.2) contrast(1.08); }
+.week-card-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5,8,18,.55) 0%, rgba(5,8,18,0) 38%, rgba(5,8,18,0) 55%, rgba(5,8,18,.75) 100%),
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--card-accent, #0084ff) 35%, transparent) 0%, transparent 55%);
+}
+.week-card-media .week-card-top {
+  position: absolute; z-index: 2; left: 1.1rem; right: 1rem; top: .85rem; margin: 0;
+  display: flex; align-items: center; gap: .45rem;
+}
+.week-card-media .week-badge-num {
+  background: rgba(8,12,24,.72); color: #fff; border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.week-card-media .week-icon-box {
+  margin-left: auto; background: rgba(8,12,24,.62); color: #fff; border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.week-phase-chip {
+  font: 600 .72rem/1 'Sarabun', sans-serif; color: #fff; padding: .32rem .6rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--card-accent, #0084ff) 78%, #000); box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  max-width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.week-card-media .week-media-tag {
+  position: absolute; z-index: 2; left: 1.1rem; bottom: .7rem; display: inline-flex; align-items: center; gap: .35rem;
+  font: 600 .74rem/1 'Sarabun', sans-serif; color: #e0f2fe; padding: .3rem .6rem; border-radius: 8px;
+  background: rgba(2,132,199,.35); border: 1px solid rgba(125,211,252,.45); backdrop-filter: blur(4px);
+}
+.week-card-media .week-media-tag.exam { background: rgba(245,158,11,.35); border-color: rgba(253,230,138,.55); color: #fffbeb; }
+.week-card.has-media h3 { font-size: 1.08rem; }
+.week-card.is-exam-card.has-media { border-style: solid; border-color: var(--warning); }
+@media (prefers-reduced-motion: reduce) { .week-card-media img { transition: none; } .week-card:hover .week-card-media img { transform: scale(1.02); } }
+@supports not (color: color-mix(in srgb, red, blue)) { .week-phase-chip { background: var(--card-accent, #0084ff); } }

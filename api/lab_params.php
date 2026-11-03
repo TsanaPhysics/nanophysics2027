@@ -7,6 +7,7 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 require_once __DIR__ . '/lab_core.php';
+if (!nano_rate_limit('params', nano_client_ip(), 300, 600)) nano_deny_rate();
 $lab = isset($_GET['lab_id']) ? (string)$_GET['lab_id'] : '';
 $sid = isset($_GET['student_id']) ? trim((string)$_GET['student_id']) : '';
 $u = isset($_SESSION['user']) ? $_SESSION['user'] : null;

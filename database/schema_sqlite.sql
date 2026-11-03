@@ -91,3 +91,26 @@ CREATE INDEX IF NOT EXISTS idx_submissions_week ON submissions(week);
 CREATE INDEX IF NOT EXISTS idx_evaluations_submission ON evaluations(submission_id);
 CREATE INDEX IF NOT EXISTS idx_evaluations_total_score ON evaluations(total_score);
 
+-- ตารางผลการทดลอง NanoLab 3D (api/lab_submit.php สร้างอัตโนมัติถ้ายังไม่มี)
+CREATE TABLE IF NOT EXISTS lab_results (
+  result_id VARCHAR(40) PRIMARY KEY,
+  student_id VARCHAR(20) NOT NULL,
+  student_name VARCHAR(120) NOT NULL,
+  section VARCHAR(80),
+  lab_id VARCHAR(60) NOT NULL,
+  lab_title VARCHAR(255),
+  week INTEGER,
+  clo VARCHAR(20),
+  n_rows INTEGER DEFAULT 0,
+  score_data REAL DEFAULT 0,
+  score_analysis REAL DEFAULT 0,
+  score_conclusion REAL DEFAULT 0,
+  score_total REAL DEFAULT 0,
+  instructor_score REAL,
+  instructor_note TEXT,
+  payload_json MEDIUMTEXT,
+  client_ip VARCHAR(64),
+  created_at VARCHAR(32) NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_lab_results_sid ON lab_results (student_id);
+CREATE INDEX IF NOT EXISTS idx_lab_results_lab ON lab_results (lab_id, created_at);

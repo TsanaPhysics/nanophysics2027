@@ -4,9 +4,10 @@
  * รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ มหาวิทยาลัยราชภัฏรำไพพรรณี
  * ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
  */
-if (session_status() === PHP_SESSION_NONE) { @session_start(); }
+require_once __DIR__ . '/api/security.php';
+nano_boot(false);
 $u = isset($_SESSION['user']) ? $_SESSION['user'] : null;
-$ok = $u && isset($u['role']) && $u['role'] === 'instructor';
+$ok = nano_is_instructor();
 header('Cache-Control: no-store');
 ?><!DOCTYPE html>
 <html lang="th">
@@ -39,7 +40,7 @@ pre{white-space:pre-wrap;font:12px var(--mono);color:#cbd5e1}
 <?php if (!$ok): ?>
 <div class="deny">
   <h1>เฉพาะอาจารย์ผู้สอน</h1>
-  <p>กรุณาเข้าสู่ระบบด้วยบัญชีอาจารย์ที่หน้าหลักรายวิชาก่อน แล้วกลับมาที่หน้านี้อีกครั้ง</p>
+  <p>กรุณาเข้าสู่ระบบด้วยบัญชีอาจารย์ที่หน้าหลักรายวิชาก่อน แล้วกลับมาที่หน้านี้อีกครั้ง<?php if ($u && !empty($u['must_change_password'])): ?><br><b>บัญชีนี้ยังใช้รหัสผ่านเริ่มต้น ต้องเปลี่ยนรหัสผ่านก่อนจึงจะใช้สิทธิ์อาจารย์ได้</b><?php endif; ?></p>
   <p><a class="lk-btn" href="index.html">ไปหน้าหลักรายวิชา</a></p>
 </div>
 <?php else: ?>

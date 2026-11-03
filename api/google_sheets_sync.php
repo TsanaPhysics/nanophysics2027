@@ -6,9 +6,7 @@
  */
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+require_once __DIR__ . '/lab_core.php';   // security.php: คุกกี้ปลอดภัย หัวข้อความปลอดภัย rate limit CSRF (ไม่อนุญาต CORS ข้ามโดเมน)
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit(0);
@@ -104,8 +102,8 @@ function syncToGoogleSheets($record) {
     curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
     curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
     curl_setopt($ch, CURLOPT_TIMEOUT, intval($settings['timeout_seconds'] ?? 8));
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);   // ตรวจใบรับรอง TLS
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
 
     $response = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -151,7 +149,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) {
             'status' => 'success',
             'settings' => [
                 'enabled' => $settings['enabled'] ?? true,
-                'webhook_url' => $url,
+                'webhook_url' => nano_is_instructor() ? $url : '',
                 'masked_url' => $maskedUrl,
                 'timeout_seconds' => $settings['timeout_seconds'] ?? 5,
                 'sheet_name' => $settings['sheet_name'] ?? 'CT_Submissions_2027',
@@ -163,6 +161,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) {
     }
 
     if ($method === 'POST') {
+        if (!nano_is_instructor() || !nano_csrf_ok()) { http_response_code(403); echo json_encode(array('status' => 'error', 'message' => 'เฉพาะอาจารย์ผู้สอน (ต้องมี CSRF token)'), JSON_UNESCAPED_UNICODE); exit; }
         $input = json_decode(file_get_contents('php://input'), true);
         if (!$input) {
             $input = json_decode(file_get_contents('php://stdin'), true);
@@ -172,6 +171,9 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) {
 
         if ($action === 'save_settings') {
             $settings = getGoogleSheetsSettings();
+            if (isset($input['webhook_url']) && trim($input['webhook_url']) !== '' && !preg_match('#^https://script\.google\.com/macros/s/[A-Za-z0-9_\-]+/exec$#', trim($input['webhook_url']))) {
+                http_response_code(400); echo json_encode(array('status' => 'error', 'message' => 'อนุญาตเฉพาะ URL ของ Google Apps Script (https://script.google.com/macros/s/.../exec)'), JSON_UNESCAPED_UNICODE); exit;
+            }
             if (isset($input['webhook_url'])) {
                 $settings['webhook_url'] = trim($input['webhook_url']);
             }

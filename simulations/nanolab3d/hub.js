@@ -1,0 +1,33 @@
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+const LABS = [
+  { id: 'lab01_sv_ratio', file: 'lab01_sv_ratio.html', tag: 'LAB 01', week: 1, clo: 'CLO 1', title: 'S/V Ratio อะตอมผิว และจุดหลอมเหลวอนุภาคนาโน', desc: 'สร้างอนุภาค fcc ทีละอะตอม นับอะตอมผิว วัด SSA (BET) และ Tm (DSC) หาความหนาแน่นและค่าคงที่กิบส์–ทอมสัน', tools: 'BET • DSC' },
+  { id: 'lab02_quantum_dot', file: 'lab02_quantum_dot.html', tag: 'LAB 02', week: 3, clo: 'CLO 2', title: 'การกักขังเชิงควอนตัมในจุดควอนตัม (สมการของบรูส)', desc: 'วัดสเปกตรัมการเปล่งแสงของ CdSe/CdS/InP หลายรัศมี วิเคราะห์ E กับ 1/R² หา Eg และมวลลดทอน', tools: 'หลอด UV • สเปกโทรมิเตอร์' },
+  { id: 'lab03_lspr', file: 'lab03_lspr.html', tag: 'LAB 03', week: 5, clo: 'CLO 2', title: 'พลาสมอนิกส์ LSPR และเซนเซอร์ดัชนีหักเห', desc: 'วัด UV-Vis ของ AuNPs/AgNPs ในตัวกลางต่างกัน หาความไว nm/RIU และหาดัชนีหักเหของตัวอย่างไม่ทราบค่า', tools: 'UV-Vis spectrophotometer' },
+  { id: 'lab04_sputtering', file: 'lab04_sputtering.html', tag: 'LAB 04', week: 7, clo: 'CLO 3', title: 'การเคลือบฟิล์มบาง DC Magnetron Sputtering', desc: 'ควบคุมกำลังไฟฟ้า ความดัน Ar และระยะเป้า วัดความหนาด้วย QCM หาอัตราการเคลือบและผลการกระเจิงในแก๊ส', tools: 'ห้องสุญญากาศ • QCM' },
+  { id: 'lab05_xrd', file: 'lab05_xrd.html', tag: 'LAB 05', week: 9, clo: 'CLO 3', title: 'XRD กฎของแบรกก์ ดัชนีมิลเลอร์ และขนาดผลึก', desc: 'สแกน θ–2θ คลิกวัดพีค กำหนด hkl หาค่าคงที่แลตทิซ ขนาดผลึกเชอร์เรอร์/Williamson–Hall และระบุตัวอย่างไม่ทราบชนิด', tools: 'Diffractometer Cu Kα' },
+  { id: 'lab06_afm', file: 'lab06_afm.html', tag: 'LAB 06', week: 10, clo: 'CLO 3', title: 'กล้องจุลทรรศน์แรงอะตอม (AFM) และ tip convolution', desc: 'สแกนภาพภูมิประเทศอนุภาคทองคำ วัดความสูงและ FWHM จากโพรไฟล์ หารัศมีปลายหัววัดและขนาดอนุภาคจริง', tools: 'AFM tapping mode' },
+  { id: 'lab07_lotus_contact_angle', file: 'lab07_lotus_contact_angle.html', tag: 'LAB 07', week: 12, clo: 'CLO 4', title: 'ปรากฏการณ์ใบบัวและมุมสัมผัสบนผิวนาโน', desc: 'วัดมุมสัมผัสและมุมไถลบนผิวเสานาโน ทดสอบแบบจำลองแคสซี–แบกซ์เตอร์ เชื่อมโยงการเกษตรและความปลอดภัยทางนาโน', tools: 'Contact angle goniometer' },
+  { id: 'lab08_stm_tunneling', file: 'lab08_stm_tunneling.html', tag: 'LAB 08', week: 2, clo: 'CLO 2', title: 'ปรากฏการณ์อุโมงค์ควอนตัมด้วย STM', desc: 'วัดกระแสอุโมงค์กับระยะห่างปลายหัววัด วิเคราะห์ ln I กับ d หาความสูงกำแพงศักย์และฟังก์ชันงานของตัวอย่างไม่ทราบชนิด', tools: 'Scanning tunnelling microscope' },
+  { id: 'lab09_superparamagnetism', file: 'lab09_superparamagnetism.html', tag: 'LAB 09', week: 6, clo: 'CLO 2', title: 'ภาวะซูเปอร์พาราแมกเนติกของอนุภาค Fe₃O₄', desc: 'วัดเส้นโค้ง M–H ด้วย VSM ที่อุณหภูมิต่าง ๆ วิเคราะห์ฟังก์ชันแลงเฌอแว็งหาโมเมนต์ต่ออนุภาคและขนาดแกนแม่เหล็ก', tools: 'Vibrating sample magnetometer' },
+  { id: 'lab10_dssc_photocatalysis', file: 'lab10_dssc_photocatalysis.html', tag: 'LAB 10', week: 11, clo: 'CLO 4', title: 'เซลล์ DSSC และตัวเร่งปฏิกิริยาเชิงแสง TiO₂', desc: 'วัดเส้นโค้ง I–V ของ DSSC สีย้อม N719 เทียบสีย้อมธรรมชาติจากมังคุด/อัญชัน และหาค่าคงที่อัตราการย่อยสลายเมทิลีนบลูด้วย TiO₂', tools: 'Solar simulator • UV-Vis' }
+].sort((a, b) => a.week - b.week);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const outbox = (() => { try { return JSON.parse(localStorage.getItem('nanolab_outbox') || '[]'); } catch (e) { return []; } })();
+document.getElementById('grid').innerHTML = LABS.map(l => {
+  let draft = null; try { draft = JSON.parse(localStorage.getItem(`nanolab_${l.id}_draft`) || 'null'); } catch (e) { }
+  const n = draft && draft.rows ? draft.rows.length : 0, pend = outbox.filter(p => p.lab_id === l.id).length;
+  return `<div class="lab"><figure class="media"><img src="../../assets/images/cards/week_${String(l.week).padStart(2, '0')}.webp" alt="" loading="lazy" decoding="async" width="800" height="450"><span class="clo">${l.clo}</span></figure><div class="top"><span class="lk-badge" style="background:var(--acc);color:#04111d">${l.tag}</span><span class="lk-badge">สัปดาห์ ${l.week}</span><span class="lk-badge">${l.clo}</span></div>
+    <h3>${l.title}</h3><p>${l.desc}</p><div class="meta">เครื่องมือ: ${l.tools}</div>
+    <div class="st lk-note">${n ? `มีข้อมูลค้างในเครื่อง ${n} ค่า` : 'ยังไม่เริ่มบันทึกผล'}${pend ? ` • รอส่ง ${pend} รายการ` : ''}</div>
+    <div class="go"><a class="lk-btn" href="${l.file}">เข้าห้องปฏิบัติการ</a></div></div>`;
+}).join('');
+(async () => {
+  const el = document.getElementById('mineBody');
+  if (location.protocol === 'file:') { el.textContent = 'เปิดจากไฟล์ในเครื่อง: ผลการทดลองจะถูกเก็บในเบราว์เซอร์และส่งเมื่อเปิดผ่านเว็บไซต์รายวิชา'; return; }
+  try {
+    const j = await (await fetch('../../api/lab_submit.php?mine=1', { credentials: 'same-origin' })).json();
+    if (j.status !== 'success') { el.innerHTML = `${esc(j.message)} — <a href="../../index.html">ไปหน้าหลักรายวิชา</a> (ส่งงานได้โดยกรอกรหัสนักศึกษา แม้ไม่ได้ล็อกอิน)`; return; }
+    if (!j.results.length) { el.textContent = 'ยังไม่มีผลการทดลองที่ส่ง'; return; }
+    el.innerHTML = `<table class="lk-tbl"><thead><tr><th>วันที่ส่ง</th><th>ปฏิบัติการ</th><th>ค่าการวัด</th><th>คะแนนระบบ</th><th>คะแนนอาจารย์</th><th>ข้อเสนอแนะ</th></tr></thead><tbody>${j.results.map(r => `<tr><td>${esc(r.created_at.slice(0, 16).replace('T', ' '))}</td><td>${esc((LABS.find(l => l.id === r.lab_id) || {}).tag || r.lab_id)}</td><td>${r.n_rows}</td><td>${r.score_total}</td><td>${r.instructor_score ?? 'รอตรวจ'}</td><td style="text-align:left">${esc(r.instructor_note || '')}</td></tr>`).join('')}</tbody></table>`;
+  } catch (e) { el.textContent = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์รายวิชาได้'; }
+})();

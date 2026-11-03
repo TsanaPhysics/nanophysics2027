@@ -14,3 +14,8 @@ _backup_before_nanolab3d/
 _backup_before_nanolab3d_v2/
 *.mp4
 .DS_Store
+
+# สถานะความปลอดภัยและค่าการเชื่อมต่อฐานข้อมูล
+data/security/
+config/database.php
+_backup_before_nanolab3d_v3/

@@ -9,9 +9,10 @@
 require_once __DIR__ . '/database/db.php';
 
 // ตรวจสิทธิ์: เฉพาะผู้ใช้ role = instructor (ล็อกอินผ่าน api/auth.php)
-if (session_status() === PHP_SESSION_NONE) { @session_start(); }
+require_once __DIR__ . '/api/security.php';
+nano_boot(false);
 $__u = isset($_SESSION['user']) ? $_SESSION['user'] : null;
-if (!$__u || !isset($__u['role']) || $__u['role'] !== 'instructor') {
+if (!nano_is_instructor()) {
     http_response_code(403);
     header('Content-Type: text/html; charset=utf-8');
     echo '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>เฉพาะอาจารย์ผู้สอน</title></head>'

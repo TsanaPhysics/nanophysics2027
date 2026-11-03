@@ -19,6 +19,11 @@ class Database {
     private static $mysqlPort = 3306;
 
     public static function getConnection() {
+        static $cfgLoaded = false;
+        if (!$cfgLoaded) {
+            $cfgLoaded = true; $cf = __DIR__ . '/../config/database.php';
+            if (file_exists($cf)) { $c = include $cf; if (is_array($c)) { foreach (array('driver', 'mysqlHost', 'mysqlDb', 'mysqlUser', 'mysqlPass', 'mysqlPort') as $k) if (isset($c[$k])) self::$$k = $c[$k]; } }
+        }
         if (self::$sqlitePath === null) {
             self::$sqlitePath = __DIR__ . '/course_database.sqlite3';
         }
@@ -41,10 +46,13 @@ class Database {
                     self::$instance = new PDO($dsn, null, null, array(
                         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                        PDO::ATTR_TIMEOUT => 10,   // รอสูงสุด 10 วินาทีเมื่อมีผู้เขียนพร้อมกัน แทนที่จะล้มเหลวทันที
                     ));
                     try {
                         self::$instance->exec("PRAGMA foreign_keys = ON;");
                         self::$instance->exec("PRAGMA journal_mode = WAL;");
+                        self::$instance->exec("PRAGMA busy_timeout = 10000;");
+                        self::$instance->exec("PRAGMA synchronous = NORMAL;");
                     } catch (Exception $pragmaEx) {
                         // In case permissions restrict journal mode changes, safely continue
                     }

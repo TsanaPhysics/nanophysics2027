@@ -42,6 +42,7 @@
 
     <!-- Component System Stylesheet -->
     <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/cards.css">
 
     <!-- Three.js (for AR/3D Simulation Canvas) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -256,33 +257,164 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     
-                    <!-- Left: Hero Graphics & Interactive 3D Hologram Badge -->
-                    <div class="lg:col-span-5 relative order-last lg:order-first">
+                    <!-- Left: Interactive Auto-Sliding Chapter Visual Carousel -->
+                    <div class="lg:col-span-5 relative order-last lg:order-first"
+                         x-data="{
+                            activeSlide: 0,
+                            paused: false,
+                            timer: null,
+                            slides: [
+                                {
+                                    img: 'assets/images/nano_slide_01_sv_lotus.png',
+                                    chapter: 'บทที่ 1 • S/V Ratio & Lotus Effect',
+                                    title: 'ปฐมบทนาโนฟิสิกส์ & พื้นที่ผิวต่อปริมาตร',
+                                    subtitle: 'การแบ่งย่อยลูกบาศก์ระดับนาโนและปรากฏการณ์ใบบัวไม่เปียกน้ำยิ่งยวด',
+                                    formula: 'S/V = 6N / L₀',
+                                    icon: 'fa-solid fa-cubes',
+                                    week: 1
+                                },
+                                {
+                                    img: 'assets/images/nano_slide_02_cnt_graphene.png',
+                                    chapter: 'บทที่ 2 • 0D / 1D / 2D Nanomaterials',
+                                    title: 'โครงสร้างท่อนาโนคาร์บอน & กราฟีน',
+                                    subtitle: 'พันธะ sp² โครงตาข่ายหกเหลี่ยม ฟูลเลอรีน C₆₀ และดัชนีไครัล (n,m)',
+                                    formula: 'Chiral Vector (n,m)',
+                                    icon: 'fa-solid fa-hexagon-nodes',
+                                    week: 2
+                                },
+                                {
+                                    img: 'assets/images/nano_slide_03_quantum_dots.png',
+                                    chapter: 'บทที่ 3–4 • Quantum Confinement',
+                                    title: 'กลศาสตร์ควอนตัมนาโน & Quantum Dots',
+                                    subtitle: 'การกักขังทางควอนตัมและการเปลี่ยนสีเรืองแสงตามขนาดอนุภาค 2–6 nm',
+                                    formula: 'ΔE ∝ h² / (8m*L²)',
+                                    icon: 'fa-solid fa-atom',
+                                    week: 3
+                                },
+                                {
+                                    img: 'assets/images/nano_slide_04_sputtering_pvd.png',
+                                    chapter: 'บทที่ 5–8 • PVD Magnetron Sputtering',
+                                    title: 'การสังเคราะห์วัสดุนาโน & เคลือบฟิล์มบาง',
+                                    subtitle: 'การระดมยิงไอออนพลาสมาอาร์กอน (Ar⁺) ในห้องสุญญากาศสูง PVD/CVD',
+                                    formula: 'DC / RF Plasma PVD',
+                                    icon: 'fa-solid fa-bolt-lightning',
+                                    week: 7
+                                },
+                                {
+                                    img: 'assets/images/nano_slide_05_xrd_sem_afm.png',
+                                    chapter: 'บทที่ 9–10 • XRD, SEM, TEM & AFM',
+                                    title: 'การวิเคราะห์โครงสร้างผลึกและพื้นผิวนาโน',
+                                    subtitle: 'การเลี้ยวเบนรังสีเอกซ์ตามกฎของแบรกก์ และกล้องจุลทรรศน์แรงอะตอม',
+                                    formula: '2d sinθ = nλ',
+                                    icon: 'fa-solid fa-microscope',
+                                    week: 9
+                                },
+                                {
+                                    img: 'assets/images/nano_slide_06_nano_applications.png',
+                                    chapter: 'บทที่ 11–15 • Smart Nano-Applications',
+                                    title: 'นวัตกรรมนาโนเซนเซอร์ พลังงาน & การแพทย์',
+                                    subtitle: 'การประยุกต์ใช้นาโนเทคโนโลยีเพื่อการเกษตรอัจฉริยะ โซลาร์เซลล์ และความปลอดภัย',
+                                    formula: 'OBE CLO 1–4',
+                                    icon: 'fa-solid fa-solar-panel',
+                                    week: 12
+                                }
+                            ],
+                            init() {
+                                this.startAutoPlay();
+                            },
+                            startAutoPlay() {
+                                this.timer = setInterval(() => {
+                                    if (!this.paused) {
+                                        this.next();
+                                    }
+                                }, 4500);
+                            },
+                            next() {
+                                this.activeSlide = (this.activeSlide + 1) % this.slides.length;
+                            },
+                            prev() {
+                                this.activeSlide = (this.activeSlide - 1 + this.slides.length) % this.slides.length;
+                            }
+                         }"
+                         @mouseenter="paused = true"
+                         @mouseleave="paused = false">
                         <div class="relative mx-auto max-w-md lg:max-w-none">
                             <!-- Outer Atmospheric Glow -->
                             <div class="absolute -inset-4 bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 rounded-3xl opacity-25 blur-3xl animate-pulse-glow"></div>
                             
-                            <!-- Glassmorphism Container with Floating Poster -->
-                            <div class="relative rounded-3xl glass-card p-4 shadow-2xl border border-white/50 dark:border-slate-800 overflow-hidden transform hover:-rotate-1 transition-transform duration-500">
-                                <img src="assets/images/cover_front_Physics_of_Orchards.png" 
-                                     alt="Smart Science & AI Lab" 
-                                     class="w-full h-auto rounded-2xl object-cover shadow-inner max-h-[460px]"
-                                     onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80'">
-
-                                <!-- Floating Holographic Pill -->
-                                <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-cyan-500/40 text-white shadow-xl flex items-center justify-between">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-lg border border-cyan-400/30">
-                                            <i class="fa-solid fa-cube"></i>
+                            <!-- Glassmorphism Container with Interactive Chapter Slideshow -->
+                            <div class="relative rounded-3xl glass-card p-3.5 shadow-2xl border border-white/50 dark:border-slate-800 overflow-hidden transition-transform duration-500">
+                                
+                                <!-- Slide Viewport -->
+                                <div class="relative w-full aspect-[4/4] sm:aspect-[4/3.8] rounded-2xl overflow-hidden bg-slate-950 shadow-inner">
+                                    <template x-for="(slide, idx) in slides" :key="idx">
+                                        <div x-show="activeSlide === idx"
+                                             x-transition:enter="transition ease-out duration-700"
+                                             x-transition:enter-start="opacity-0 scale-105"
+                                             x-transition:enter-end="opacity-100 scale-100"
+                                             x-transition:leave="transition ease-in duration-500"
+                                             x-transition:leave-start="opacity-100 scale-100"
+                                             x-transition:leave-end="opacity-0 scale-95"
+                                             class="absolute inset-0 w-full h-full">
+                                            <img :src="slide.img" 
+                                                 :alt="slide.title" 
+                                                 class="w-full h-full object-cover"
+                                                 onerror="this.src='assets/images/nano_slide_01_sv_lotus.png'">
+                                            <!-- Subtle Gradient Scrim for Readability -->
+                                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/40"></div>
                                         </div>
-                                        <div>
-                                            <div class="text-xs text-cyan-300 font-tech uppercase tracking-wider">Spatial 3D Engine</div>
-                                            <div class="font-heading font-semibold text-sm">MediaPipe Hands AR</div>
+                                    </template>
+
+                                    <!-- Top Bar: Chapter Pill + Slide Counter -->
+                                    <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-10">
+                                        <span class="px-3 py-1 rounded-full bg-slate-900/85 backdrop-blur-md border border-cyan-400/40 text-cyan-300 text-xs font-heading font-bold shadow-lg flex items-center gap-1.5">
+                                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                                            <span x-text="slides[activeSlide].chapter"></span>
+                                        </span>
+                                        <span class="px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/15 text-slate-200 text-[11px] font-tech">
+                                            <span x-text="activeSlide + 1"></span> / <span x-text="slides.length"></span>
+                                        </span>
+                                    </div>
+
+                                    <!-- Left/Right Prev/Next Buttons -->
+                                    <button type="button" @click="prev()" aria-label="ภาพก่อนหน้า"
+                                            class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-brand-600 text-white backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg transition transform hover:scale-110 z-10">
+                                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <button type="button" @click="next()" aria-label="ภาพถัดไป"
+                                            class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-brand-600 text-white backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg transition transform hover:scale-110 z-10">
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+
+                                    <!-- Bottom Floating Holographic HUD Card -->
+                                    <div class="absolute bottom-3.5 left-3.5 right-3.5 p-3.5 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-cyan-500/40 text-white shadow-xl z-10">
+                                        <div class="flex items-center justify-between gap-3">
+                                            <div class="flex items-center gap-3 min-w-0">
+                                                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-lg border border-cyan-400/30 shrink-0">
+                                                    <i :class="slides[activeSlide].icon"></i>
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <div class="font-heading font-bold text-sm text-white truncate" x-text="slides[activeSlide].title"></div>
+                                                    <div class="text-xs text-slate-300 truncate" x-text="slides[activeSlide].subtitle"></div>
+                                                </div>
+                                            </div>
+                                            <button type="button" @click="openLessonModal(slides[activeSlide].week)"
+                                                    class="px-2.5 py-1.5 text-xs font-tech font-bold rounded-lg bg-emerald-500/20 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 border border-emerald-500/40 transition shrink-0"
+                                                    title="เปิดบทเรียนของหัวข้อนี้">
+                                                <span x-text="slides[activeSlide].formula"></span>
+                                            </button>
+                                        </div>
+
+                                        <!-- Slide Indicator Dots -->
+                                        <div class="flex items-center justify-center gap-1.5 mt-2.5 pt-2 border-t border-white/10">
+                                            <template x-for="(s, idx) in slides" :key="'dot-'+idx">
+                                                <button type="button" @click="activeSlide = idx"
+                                                        class="h-1.5 rounded-full transition-all duration-300"
+                                                        :class="activeSlide === idx ? 'w-7 bg-cyan-400' : 'w-2 bg-slate-600 hover:bg-slate-400'"
+                                                        :aria-label="'ไปยังสไลด์ที่ ' + (idx + 1)"></button>
+                                            </template>
                                         </div>
                                     </div>
-                                    <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
-                                        60 FPS Zero-GC
-                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -294,10 +426,12 @@
                             <i class="fa-solid fa-atom"></i> รายวิชา 4014971 • 3(2-2-5) หน่วยกิต • ภาคเรียนที่ 2/2569
                         </div>
 
-                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-                            นาโนเทคโนโลยี<br>
-                            <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-cyan-500 to-indigo-600 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-300">
-                                เชิงฟิสิกส์ (Physical Nanotechnology)
+                        <h1 class="font-heading font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            <span class="block text-3xl sm:text-4xl lg:text-5xl">
+                                นาโนเทคโนโลยีเชิงฟิสิกส์
+                            </span>
+                            <span class="block mt-2 text-2xl sm:text-3xl lg:text-4xl bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-cyan-500 to-indigo-600 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-300">
+                                (Physical Nanotechnology)
                             </span>
                         </h1>
 
@@ -339,7 +473,7 @@
                                 <i class="fa-solid fa-file-lines"></i>
                                 <span>รายละเอียดวิชา (มคอ.3 OBE)</span>
                             </a>
-                            <a href="มคอ3_4014971_นาโนเทคโนโลยีเชิงฟิสิกส์.docx" download class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-cyan-400 transition" title="ดาวน์โหลด มคอ.3 (.docx)">
+                            <a href="assets/docs/tqf3_4014971_nanophysics.docx" download class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-cyan-400 transition" title="ดาวน์โหลด มคอ.3 (.docx)">
                                 <i class="fa-solid fa-file-word text-lg text-blue-600"></i>
                             </a>
                         </div>
@@ -1091,7 +1225,7 @@
                         <li><a href="#courseware" class="hover:text-cyan-300 transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-cyan-500"></i> แผนบทเรียน 15 สัปดาห์</a></li>
                         <li><a href="#ar-lab" class="hover:text-cyan-300 transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-cyan-500"></i> ห้องทดลองเสมือนจริง AR &amp; 3D Nano Lab</a></li>
                         <li><a href="data/worksheets/worksheet_week01_sv_ratio.html" class="hover:text-cyan-300 transition flex items-center gap-2"><i class="fa-solid fa-angle-right text-cyan-500"></i> ใบงานปฏิบัติการที่ 1 (S/V Ratio + เฉลย)</a></li>
-                        <li><a href="มคอ3_4014971_นาโนเทคโนโลยีเชิงฟิสิกส์.docx" download class="hover:text-cyan-300 transition flex items-center gap-2"><i class="fa-solid fa-file-word text-blue-400"></i> ดาวน์โหลด มคอ.3 ฉบับเต็ม (.docx)</a></li>
+                        <li><a href="assets/docs/tqf3_4014971_nanophysics.docx" download class="hover:text-cyan-300 transition flex items-center gap-2"><i class="fa-solid fa-file-word text-blue-400"></i> ดาวน์โหลด มคอ.3 ฉบับเต็ม (.docx)</a></li>
                     </ul>
                 </div>
 
@@ -1260,7 +1394,7 @@
                     <div class="absolute inset-x-1 top-0.5 h-3 bg-gradient-to-b from-white/70 to-transparent rounded-t-xl pointer-events-none"></div>
                     <i class="fa-solid fa-flask text-white text-base drop-shadow-[0_2px_3px_rgba(0,0,0,0.35)]"></i>
                 </div>
-                <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-400 group-hover:text-amber-500 mt-1 tracking-tight font-heading">180 Labs</span>
+                <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-400 group-hover:text-amber-500 mt-1 tracking-tight font-heading">Nano Labs</span>
                 <span class="m-nav-dot w-1.5 h-1.5 rounded-full bg-amber-500 mt-0.5 opacity-0 transition-opacity"></span>
             </a>
 

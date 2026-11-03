@@ -24,7 +24,7 @@ $JSON_FALLBACK = nano_private_file('lab_results.json');
 
 function out($code, $arr) { http_response_code($code); echo json_encode($arr, JSON_UNESCAPED_UNICODE); exit; }
 function sess_user() { return isset($_SESSION['user']) && is_array($_SESSION['user']) ? $_SESSION['user'] : null; }
-function is_instructor() { $u = sess_user(); return $u && isset($u['role']) && $u['role'] === 'instructor'; }
+function is_instructor() { return nano_is_instructor(); }   // อาจารย์ที่ยังใช้รหัสผ่านเริ่มต้นไม่ได้สิทธิ์
 function clip($s, $n) { $s = trim((string)$s); return function_exists('mb_substr') ? mb_substr($s, 0, $n, 'UTF-8') : substr($s, 0, $n); }
 
 function lab_db() {
@@ -35,6 +35,7 @@ function lab_db() {
             lab_id VARCHAR(60) NOT NULL, lab_title VARCHAR(255), week INTEGER, clo VARCHAR(20), n_rows INTEGER DEFAULT 0,
             score_data REAL DEFAULT 0, score_analysis REAL DEFAULT 0, score_conclusion REAL DEFAULT 0, score_total REAL DEFAULT 0,
             instructor_score REAL, instructor_note TEXT, payload_json MEDIUMTEXT, client_ip VARCHAR(64), created_at VARCHAR(32) NOT NULL)");
+        try { $db->exec('CREATE INDEX IF NOT EXISTS idx_lab_results_sid ON lab_results (student_id)'); $db->exec('CREATE INDEX IF NOT EXISTS idx_lab_results_lab ON lab_results (lab_id, created_at)'); } catch (Exception $e) { /* MySQL รุ่นเก่าไม่รองรับ IF NOT EXISTS */ }
         return $db;
     } catch (Exception $e) { return null; }
 }
@@ -81,15 +82,17 @@ if ($method === 'POST') {
         if ($action === 'grade') {
             $score = (!isset($in['instructor_score']) || $in['instructor_score'] === '' || $in['instructor_score'] === null) ? null : max(0, min(100, (float)$in['instructor_score']));
             $st = $db->prepare("UPDATE lab_results SET instructor_score = ?, instructor_note = ? WHERE result_id = ?");
-            $st->execute(array($score, clip(isset($in['instructor_note']) ? $in['instructor_note'] : '', 2000), clip(isset($in['result_id']) ? $in['result_id'] : '', 40)));
+            $st->execute(array($score, nano_clean_text(isset($in['instructor_note']) ? $in['instructor_note'] : '', 2000), clip(isset($in['result_id']) ? $in['result_id'] : '', 40)));
             out(200, array('status' => 'success', 'updated' => $st->rowCount()));
         }
         $days = max(180, (int)(isset($in['older_than_days']) ? $in['older_than_days'] : 0));
         $cut = date('c', time() - $days * 86400);
         $st = $db->prepare("DELETE FROM lab_results WHERE created_at < ?"); $st->execute(array($cut));
+        nano_security_log('purge', array('days' => $days, 'deleted' => $st->rowCount(), 'by' => isset($_SESSION['user']['student_id']) ? $_SESSION['user']['student_id'] : ''));
         out(200, array('status' => 'success', 'deleted' => $st->rowCount(), 'cutoff' => $cut));
     }
 
+    if (!nano_rate_limit('submit_ip', nano_client_ip(), 60, 600)) nano_deny_rate();
     $labId = clip(isset($in['lab_id']) ? $in['lab_id'] : '', 60);
     if (!array_key_exists($labId, NANO_LABS)) out(422, array('status' => 'error', 'message' => 'ไม่รู้จักรหัสปฏิบัติการ'));
     $sid = clip(isset($in['student_id']) ? $in['student_id'] : '', 20);
@@ -97,6 +100,8 @@ if ($method === 'POST') {
     $u = sess_user();
     if ($u && !is_instructor() && !empty($u['student_id'])) { $sid = $u['student_id']; if (!empty($u['student_name'])) $name = $u['student_name']; }
     if (!preg_match('/^[0-9A-Za-z\-]{5,15}$/', $sid)) out(422, array('status' => 'error', 'message' => 'รหัสนักศึกษาไม่ถูกต้อง'));
+    if (!nano_rate_limit('submit_sid', $sid, 20, 600)) nano_deny_rate();
+    $name = nano_clean_text($name, 120);
     if ((function_exists('mb_strlen') ? mb_strlen($name, 'UTF-8') : strlen($name)) < 3) out(422, array('status' => 'error', 'message' => 'กรุณาระบุชื่อ-นามสกุล'));
     if (empty($in['consent']['given'])) out(422, array('status' => 'error', 'message' => 'ต้องให้ความยินยอมตามประกาศความเป็นส่วนตัวก่อนส่งข้อมูล'));
     $rows = isset($in['rows']) && is_array($in['rows']) ? array_slice(array_values(array_filter($in['rows'], 'is_array')), 0, 300) : array();
@@ -108,8 +113,8 @@ if ($method === 'POST') {
     $now = date('c');
     $rid = 'NL' . date('ymdHis') . '-' . substr(bin2hex(random_bytes(4)), 0, 6);
     $in['server'] = array('received_at' => $now, 'session_user' => $u ? (isset($u['student_id']) ? $u['student_id'] : '') : null, 'params' => $params, 'score' => $score, 'client_score' => isset($in['auto_score']) ? $in['auto_score'] : null);
-    $rec = array('result_id' => $rid, 'student_id' => $sid, 'student_name' => $name, 'section' => clip(isset($in['section']) ? $in['section'] : '', 80),
-        'lab_id' => $labId, 'lab_title' => clip(isset($in['lab_title']) ? $in['lab_title'] : '', 255), 'week' => NANO_LABS[$labId],
+    $rec = array('result_id' => $rid, 'student_id' => $sid, 'student_name' => $name, 'section' => nano_clean_text(isset($in['section']) ? $in['section'] : '', 80),
+        'lab_id' => $labId, 'lab_title' => nano_clean_text(isset($in['lab_title']) ? $in['lab_title'] : '', 255), 'week' => NANO_LABS[$labId],
         'clo' => clip(isset($in['clo']) ? $in['clo'] : '', 20), 'n_rows' => count($rows),
         'score_data' => $score['data'], 'score_analysis' => $score['analysis'], 'score_conclusion' => $score['conclusion'], 'score_total' => $score['total'],
         'instructor_score' => null, 'instructor_note' => null, 'payload_json' => json_encode($in, JSON_UNESCAPED_UNICODE),

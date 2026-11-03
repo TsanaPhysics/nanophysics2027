@@ -7,7 +7,8 @@
  * รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ มหาวิทยาลัยราชภัฏรำไพพรรณี
  * ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
  */
-if (session_status() === PHP_SESSION_NONE) { @session_start(); }
+require_once __DIR__ . '/security.php';
+nano_boot(true);
 date_default_timezone_set('Asia/Bangkok');
 
 const NANO_LABS = array(

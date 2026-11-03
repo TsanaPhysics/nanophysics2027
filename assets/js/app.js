@@ -118,14 +118,19 @@ function renderCourseCards() {
     const labCount = (week.lab_codes || []).length;
 
     return `
-      <div class="week-card ${isExam ? 'is-exam-card' : ''}" style="--card-accent: ${cardColor};">
+      <div class="week-card has-media ${isExam ? 'is-exam-card' : ''}" style="--card-accent: ${cardColor};">
         <div>
-          <div class="week-card-top">
-            <span class="week-badge-num">สัปดาห์ที่ ${week.week}</span>
-            <div class="week-icon-box">
-              <i class="${week.icon || 'fas fa-book-open'}"></i>
-            </div>
-          </div>
+          <figure class="week-card-media">
+            <img src="assets/images/cards/week_${String(week.week).padStart(2, '0')}.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <figcaption class="week-card-top">
+              <span class="week-badge-num">สัปดาห์ที่ ${week.week}</span>
+              <span class="week-phase-chip" title="${escapeHtml(phaseName(week.phase))}">${escapeHtml(phaseName(week.phase))}</span>
+              <div class="week-icon-box" aria-hidden="true">
+                <i class="${week.icon || 'fas fa-book-open'}"></i>
+              </div>
+            </figcaption>
+            ${isExam ? '<span class="week-media-tag exam"><i class="fas fa-file-signature"></i> สัปดาห์สอบ</span>' : (hasSim && week.simulation_url.indexOf('nanolab3d') >= 0 ? '<span class="week-media-tag"><i class="fas fa-flask"></i> NanoLab 3D</span>' : '')}
+          </figure>
           <h3>${week.title}</h3>
           <p class="week-desc">${week.subtitle}</p>
           
@@ -419,7 +424,7 @@ function printLabModalDirect(labCode) {
 }
 
 function escapeHtml(text) {
-  return text
+  return String(text ?? '')
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -943,7 +948,7 @@ async function saveGoogleSheetsConfig() {
   try {
     const res = await fetch('api/google_sheets_sync.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': await nanoCsrfToken() },
       body: JSON.stringify({
         action: 'save_settings',
         webhook_url: url,
@@ -973,7 +978,7 @@ async function testGoogleSheetsPing() {
   try {
     const res = await fetch('api/google_sheets_sync.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': await nanoCsrfToken() },
       body: JSON.stringify({ action: 'test_ping' })
     });
     const result = await res.json();
@@ -1082,12 +1087,12 @@ function renderMainEvaluationResult(data) {
   card.innerHTML = `
     <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; border-bottom: 2px solid var(--border-light); padding-bottom: 1rem; margin-bottom: 1rem;">
       <div>
-        <div style="font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">${data.submission_id}</div>
+        <div style="font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">${escapeHtml(String(data.submission_id ?? ''))}</div>
         <h4 style="font-size: 1.25rem; color: var(--text-primary); margin-top: 2px; margin-bottom: 4px;">
           <i class="fas fa-award" style="color: #10b981;"></i> ใบรายงานผลการประเมินสมรรถนะผู้เรียน (Learner Competency Report)
         </h4>
         <div style="font-size: 0.88rem; color: var(--text-muted);">
-          ผู้รับการประเมิน: <strong>${data.student_name}</strong> (รหัส: ${data.student_id}) | ภาระงานสัปดาห์ที่ ${data.week}
+          ผู้รับการประเมิน: <strong>${escapeHtml(String(data.student_name ?? ''))}</strong> (รหัส: ${escapeHtml(String(data.student_id ?? ''))}) | ภาระงานสัปดาห์ที่ ${data.week}
         </div>
       </div>
       <div style="text-align: right;">
@@ -1188,15 +1193,15 @@ function renderSubmissionsTable(list) {
     const dStr = new Date(item.timestamp).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
     return `
       <tr>
-        <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;">${item.submission_id}</td>
-        <td><strong>${item.student_id}</strong></td>
-        <td>${item.student_name}</td>
+        <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;">${escapeHtml(String(item.submission_id ?? ''))}</td>
+        <td><strong>${escapeHtml(String(item.student_id ?? ''))}</strong></td>
+        <td>${escapeHtml(String(item.student_name ?? ''))}</td>
         <td>สัปดาห์ที่ ${item.week}</td>
         <td style="font-weight: 700; color: #10b981;">${sc.total || 0} / 20</td>
         <td><span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; background: ${ev.badge_color || '#10b981'}22; color: ${ev.badge_color || '#10b981'}; font-weight: 600;">${ev.proficiency_level || 'Normal'}</span></td>
         <td style="font-size: 0.8rem; color: var(--text-muted);">${dStr}</td>
         <td>
-          <button class="btn-ctrl" onclick="viewCachedSubmission('${item.submission_id}')" style="padding: 4px 10px; font-size: 0.75rem;">
+          <button class="btn-ctrl" onclick="viewCachedSubmission('${String(item.submission_id ?? '').replace(/[^A-Za-z0-9_\-]/g, '')}')" style="padding: 4px 10px; font-size: 0.75rem;">
             <i class="fas fa-eye"></i> ดูผล
           </button>
         </td>
@@ -1226,3 +1231,19 @@ function viewCachedSubmission(subId) {
   }
 }
 
+
+
+// ---- ความปลอดภัย: CSRF token สำหรับคำสั่งของอาจารย์ (ดึงจากเซิร์ฟเวอร์เฉพาะผู้มีสิทธิ์) ----
+let __nanoCsrf = '';
+async function nanoCsrfToken() {
+  if (__nanoCsrf) return __nanoCsrf;
+  try { const r = await fetch('api/lab_submit.php?csrf=1', { credentials: 'same-origin' }); const j = await r.json(); __nanoCsrf = j.token || ''; } catch (e) { __nanoCsrf = ''; }
+  return __nanoCsrf;
+}
+
+
+// ชื่อช่วงการเรียนรู้แบบสั้นสำหรับป้ายบนภาพการ์ด
+function phaseName(id) {
+  const ph = ((AppState.courseData && AppState.courseData.phases) || []).find(p => String(p.id) === String(id));
+  return ph ? String(ph.name).replace(/^Phase\s*\d+:\s*/, '') : ('ช่วงที่ ' + id);
+}

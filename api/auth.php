@@ -7,9 +7,7 @@
  */
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+require_once __DIR__ . '/lab_core.php';   // security.php: คุกกี้ปลอดภัย หัวข้อความปลอดภัย rate limit CSRF (ไม่อนุญาต CORS ข้ามโดเมน)
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit(0);
@@ -19,7 +17,6 @@ if (session_status() === PHP_SESSION_NONE) {
     @session_start();
 }
 
-require_once __DIR__ . '/lab_core.php';
 $dataFile = nano_private_file('users.json');   // ใช้ ../nanophysics_private/ อัตโนมัติถ้ามี (นอก web root)
 
 // Helper function to read users
@@ -40,7 +37,7 @@ function saveUsersMap($dataFile, $users) {
     if (!is_dir($dir)) {
         @mkdir($dir, 0777, true);
     }
-    file_put_contents($dataFile, json_encode($users, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+    file_put_contents($dataFile, json_encode($users, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
 }
 
 // Pick random avatar color
@@ -97,6 +94,7 @@ if ($action === 'logout') {
     $_SESSION['user'] = null;
     unset($_SESSION['user']);
     session_destroy();
+    if (!headers_sent()) setcookie(session_name(), '', time() - 3600, '/');
     echo json_encode(array(
         'status' => 'success',
         'message' => 'ออกจากระบบเรียบร้อยแล้ว'
@@ -120,6 +118,7 @@ if ($action === 'login') {
         exit;
     }
 
+    if (!nano_rate_limit('login_ip', nano_client_ip(), 30, 900) || !nano_rate_limit('login_id', strtolower($loginId), 10, 900)) nano_deny_rate();
     $users = getUsersMap($dataFile);
     $foundUser = null;
 
@@ -148,10 +147,11 @@ if ($action === 'login') {
     }
 
     if (!$foundUser) {
-        http_response_code(404);
+        nano_security_log('login_failed', array('id' => substr($loginId, 0, 40), 'reason' => 'unknown'));
+        http_response_code(401);
         echo json_encode(array(
             'status' => 'error',
-            'message' => 'ไม่พบข้อมูลผู้ใช้นี้ในระบบ กรุณาตรวจสอบรหัสนักศึกษา หรือสมัครสมาชิกใหม่'
+            'message' => 'รหัสนักศึกษา/อีเมล หรือรหัสผ่านไม่ถูกต้อง'
         ), JSON_UNESCAPED_UNICODE);
         exit;
     }
@@ -162,15 +162,14 @@ if ($action === 'login') {
 
     if (!empty($hash) && password_verify($password, $hash)) {
         $passOk = true;
-    } elseif ($password === '123456' || $password === 'PhysiK66') {
-        $passOk = true; // Emergency fallback for pre-seeded accounts
     }
 
     if (!$passOk) {
+        nano_security_log('login_failed', array('id' => substr($loginId, 0, 40), 'reason' => 'password'));
         http_response_code(401);
         echo json_encode(array(
             'status' => 'error',
-            'message' => 'รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง'
+            'message' => 'รหัสนักศึกษา/อีเมล หรือรหัสผ่านไม่ถูกต้อง'
         ), JSON_UNESCAPED_UNICODE);
         exit;
     }
@@ -182,9 +181,11 @@ if ($action === 'login') {
         'email' => $foundUser['email'],
         'department' => isset($foundUser['department']) ? $foundUser['department'] : 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)',
         'role' => isset($foundUser['role']) ? $foundUser['role'] : 'student',
-        'avatar_color' => isset($foundUser['avatar_color']) ? $foundUser['avatar_color'] : '#0284c7'
+        'avatar_color' => isset($foundUser['avatar_color']) ? $foundUser['avatar_color'] : '#0284c7',
+        'must_change_password' => nano_weak_password($password)
     );
-
+    session_regenerate_id(true);
+    nano_rate_reset('login_id', strtolower($loginId));
     $_SESSION['user'] = $safeUser;
 
     echo json_encode(array(
@@ -214,15 +215,27 @@ if ($action === 'register') {
         exit;
     }
 
-    if (strlen($password) < 4) {
+    if (nano_weak_password($password)) {
         http_response_code(400);
         echo json_encode(array(
             'status' => 'error',
-            'message' => 'รหัสผ่านต้องมีความยาวอย่างน้อย 4 ตัวอักษร'
+            'message' => 'รหัสผ่านต้องยาวอย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข และไม่ใช่รหัสผ่านที่คาดเดาง่าย'
         ), JSON_UNESCAPED_UNICODE);
         exit;
     }
 
+    if (!nano_rate_limit('register_ip', nano_client_ip(), 5, 3600)) nano_deny_rate();
+    $studentName = nano_clean_text($studentName, 120); $department = nano_clean_text($department, 100);
+    if (!preg_match('/^[0-9]{8,13}$/', $studentId)) {
+        http_response_code(400);
+        echo json_encode(array('status' => 'error', 'message' => 'รหัสนักศึกษาต้องเป็นตัวเลข 8–13 หลัก'), JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        http_response_code(400);
+        echo json_encode(array('status' => 'error', 'message' => 'รูปแบบอีเมลไม่ถูกต้อง'), JSON_UNESCAPED_UNICODE);
+        exit;
+    }
     if (empty($email)) {
         $email = $studentId . '@rbru.ac.th';
     }
@@ -285,6 +298,7 @@ if ($action === 'register') {
         'role' => 'student',
         'avatar_color' => $avatarColor
     );
+    session_regenerate_id(true);
     $_SESSION['user'] = $safeUser;
 
     echo json_encode(array(
@@ -292,6 +306,26 @@ if ($action === 'register') {
         'message' => 'สมัครสมาชิกและเข้าสู่ระบบสำเร็จ ยินดีต้อนรับ ' . $studentName,
         'user' => $safeUser
     ), JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// --------------------------------------------------------------------------
+// 5. ACTION: CHANGE PASSWORD (เปลี่ยนรหัสผ่าน • บังคับเมื่อยังใช้รหัสผ่านเริ่มต้น)
+// --------------------------------------------------------------------------
+if ($action === 'change_password' && $method === 'POST') {
+    $su = isset($_SESSION['user']) ? $_SESSION['user'] : null;
+    if (!$su || empty($su['student_id'])) { http_response_code(401); echo json_encode(array('status' => 'error', 'message' => 'กรุณาเข้าสู่ระบบก่อน'), JSON_UNESCAPED_UNICODE); exit; }
+    if (!nano_rate_limit('chpw', $su['student_id'], 6, 900)) nano_deny_rate();
+    $old = isset($input['old_password']) ? (string)$input['old_password'] : ''; $new = isset($input['new_password']) ? (string)$input['new_password'] : '';
+    $users = getUsersMap($dataFile); $id = $su['student_id'];
+    if (!isset($users[$id]) || empty($users[$id]['password_hash']) || !password_verify($old, $users[$id]['password_hash'])) { nano_security_log('chpw_failed', array('id' => $id)); http_response_code(401); echo json_encode(array('status' => 'error', 'message' => 'รหัสผ่านปัจจุบันไม่ถูกต้อง'), JSON_UNESCAPED_UNICODE); exit; }
+    if (nano_weak_password($new) || $new === $old) { http_response_code(400); echo json_encode(array('status' => 'error', 'message' => 'รหัสผ่านใหม่ต้องยาวอย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข และต่างจากรหัสเดิม'), JSON_UNESCAPED_UNICODE); exit; }
+    $users[$id]['password_hash'] = password_hash($new, PASSWORD_DEFAULT); $users[$id]['password_changed_at'] = date('c');
+    saveUsersMap($dataFile, $users);
+    try { require_once __DIR__ . '/../database/db.php'; $db = Database::getConnection(); $st = $db->prepare('UPDATE students SET password_hash = ? WHERE student_id = ?'); $st->execute(array($users[$id]['password_hash'], $id)); } catch (Exception $e) { /* ตาราง students อาจไม่มีคอลัมน์นี้ */ }
+    unset($_SESSION['user']['must_change_password']); session_regenerate_id(true);
+    nano_security_log('password_changed', array('id' => $id));
+    echo json_encode(array('status' => 'success', 'message' => 'เปลี่ยนรหัสผ่านเรียบร้อยแล้ว', 'user' => $_SESSION['user']), JSON_UNESCAPED_UNICODE);
     exit;
 }
 

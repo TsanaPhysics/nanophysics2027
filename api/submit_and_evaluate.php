@@ -6,9 +6,7 @@
  */
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+require_once __DIR__ . '/lab_core.php';   // security.php: คุกกี้ปลอดภัย หัวข้อความปลอดภัย rate limit CSRF (ไม่อนุญาต CORS ข้ามโดเมน)
 ini_set('serialize_precision', '14');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -31,6 +29,12 @@ if (!file_exists($dataFile)) {
 // GET: Query Submissions, Evaluations, or Learner Analytics
 // -------------------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    // ความเป็นส่วนตัว: อาจารย์เห็นทั้งหมด นักศึกษาเห็นเฉพาะของตนเอง ผู้ไม่ได้เข้าสู่ระบบไม่เห็นข้อมูลผู้อื่น
+    if (!nano_is_instructor()) {
+        $__u = isset($_SESSION['user']) ? $_SESSION['user'] : null;
+        if (!$__u || empty($__u['student_id'])) { echo json_encode(array('status' => 'success', 'data' => array(), 'message' => 'เข้าสู่ระบบเพื่อดูประวัติการส่งงานของตนเอง'), JSON_UNESCAPED_UNICODE); exit; }
+        $_GET['student_id'] = $__u['student_id']; unset($_GET['analytics']);
+    }
     $studentId = isset($_GET['student_id']) ? trim($_GET['student_id']) : '';
     $week = isset($_GET['week']) ? intval($_GET['week']) : 0;
     $analyticsReq = isset($_GET['analytics']) && ($_GET['analytics'] === '1' || $_GET['analytics'] === 'true');
@@ -254,6 +258,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $algo = trim($input['algo'] ?? '');
     $reflection = trim($input['reflection'] ?? '');
     $workLink = trim($input['work_link'] ?? '');
+    if (!nano_rate_limit('ct_submit', nano_client_ip(), 20, 600)) nano_deny_rate();
+    $__u = isset($_SESSION['user']) ? $_SESSION['user'] : null;
+    if ($__u && !nano_is_instructor() && !empty($__u['student_id'])) { $studentId = $__u['student_id']; if (!empty($__u['student_name'])) $studentName = $__u['student_name']; }
+    if ($studentId !== '' && !preg_match('/^[0-9A-Za-z\-]{5,15}$/', $studentId)) { echo json_encode(['status' => 'error', 'message' => 'รหัสนักศึกษาไม่ถูกต้อง'], JSON_UNESCAPED_UNICODE); exit; }
+    $studentName = nano_clean_text($studentName, 120); $assignmentTitle = nano_clean_text($assignmentTitle, 255);
+    foreach (array('decomp', 'pattern', 'abstr', 'algo', 'reflection') as $__k) { $$__k = nano_clean_text($$__k, 8000); }
+    if ($workLink !== '' && !preg_match('#^https?://#i', $workLink)) $workLink = '';      // กัน javascript: URL
+    $week = max(1, min(16, $week));
 
     if (empty($studentId) || empty($studentName)) {
         echo json_encode(['status' => 'error', 'message' => 'กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุล'], JSON_UNESCAPED_UNICODE);
