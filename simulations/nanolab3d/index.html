@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NanoLab 3D ห้องปฏิบัติการเสมือน 3 มิติ | 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</title>
+<link rel="stylesheet" href="labkit.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="icon-192.png">
+<style>
+body{overflow:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 40px}
+header h1{font-size:26px;margin:4px 0}
+header p{color:var(--muted);margin:4px 0;line-height:1.6}
+.clos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:18px 0}
+.clo{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:#cfd8f5;line-height:1.55}
+.clo b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.lab:hover{transform:translateY(-2px);border-color:var(--acc)}
+.lab .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lab h3{margin:2px 0;font-size:17px}
+.lab p{margin:0;color:#b8c4e6;font-size:14px;line-height:1.55}
+.lab .meta{font-size:12.5px;color:var(--muted)}
+.lab .go{margin-top:auto;display:flex;gap:8px}
+.st{font-size:12px}
+.mine{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="lk-badge">4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ • 3(3-0-6)</span>
+    <h1>NanoLab 3D: ห้องปฏิบัติการเสมือน 3 มิติ</h1>
+    <p>ปฏิบัติการจำลอง 10 ชุดที่ใช้แบบจำลองทางฟิสิกส์จริงและมีความคลาดเคลื่อนของเครื่องมือ ทุกชุดมีขั้นทำนายก่อนวัด เอกสารอ้างอิงพร้อม DOI ใช้งานได้ทั้งภาษาไทยและอังกฤษ และใช้งานออฟไลน์ได้หลังเปิดครั้งแรก นักศึกษาวัด บันทึกผล วิเคราะห์กราฟ ตอบคำถาม และส่งผลเข้าระบบรายวิชาได้ทันที อาจารย์ตรวจข้อมูลดิบและให้คะแนนได้ที่หน้า “ตรวจผลการทดลอง”</p>
+  </header>
+  <div class="clos">
+    <div class="clo"><b>CLO 1</b> มาตราส่วนนาโน โครงสร้าง 0D–3D และ S/V Ratio → LAB 01</div>
+    <div class="clo"><b>CLO 2</b> ควอนตัม อุโมงค์ควอนตัม การกักขังเชิงควอนตัม สมบัติเชิงแสงและแม่เหล็ก → LAB 02, 03, 08, 09</div>
+    <div class="clo"><b>CLO 3</b> การสังเคราะห์ (PVD Sputtering) และเครื่องมือวิเคราะห์ (XRD, AFM) → LAB 04, 05, 06</div>
+    <div class="clo"><b>CLO 4</b> การประยุกต์ด้านพลังงาน การเกษตร/สิ่งแวดล้อม และความปลอดภัยทางนาโน → LAB 07, 10 และคำถามท้ายทุกปฏิบัติการ</div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="mine" id="mine">
+    <h3 style="margin:0 0 6px">ผลการทดลองของฉัน</h3>
+    <div class="lk-note" id="mineBody">กำลังตรวจสอบ…</div>
+  </div>
+  <p class="lk-note" style="margin-top:14px">สำหรับอาจารย์ผู้สอน: <a href="../../admin_labs.php">ตรวจผลการทดลองและส่งออก CSV</a></p>
+  <div class="lk-credit">ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี<br>ไลบรารีและฟอนต์โฮสต์ในเซิร์ฟเวอร์รายวิชา ใช้งานออฟไลน์ได้ • <a href="../../privacy.html">ประกาศความเป็นส่วนตัว</a> • แนะนำ Chrome/Edge/Safari รุ่นล่าสุด</div>
+</div>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+const LABS = [
+  { id: 'lab01_sv_ratio', file: 'lab01_sv_ratio.html', tag: 'LAB 01', week: 1, clo: 'CLO 1', title: 'S/V Ratio อะตอมผิว และจุดหลอมเหลวอนุภาคนาโน', desc: 'สร้างอนุภาค fcc ทีละอะตอม นับอะตอมผิว วัด SSA (BET) และ Tm (DSC) หาความหนาแน่นและค่าคงที่กิบส์–ทอมสัน', tools: 'BET • DSC' },
+  { id: 'lab02_quantum_dot', file: 'lab02_quantum_dot.html', tag: 'LAB 02', week: 3, clo: 'CLO 2', title: 'การกักขังเชิงควอนตัมในจุดควอนตัม (สมการของบรูส)', desc: 'วัดสเปกตรัมการเปล่งแสงของ CdSe/CdS/InP หลายรัศมี วิเคราะห์ E กับ 1/R² หา Eg และมวลลดทอน', tools: 'หลอด UV • สเปกโทรมิเตอร์' },
+  { id: 'lab03_lspr', file: 'lab03_lspr.html', tag: 'LAB 03', week: 5, clo: 'CLO 2', title: 'พลาสมอนิกส์ LSPR และเซนเซอร์ดัชนีหักเห', desc: 'วัด UV-Vis ของ AuNPs/AgNPs ในตัวกลางต่างกัน หาความไว nm/RIU และหาดัชนีหักเหของตัวอย่างไม่ทราบค่า', tools: 'UV-Vis spectrophotometer' },
+  { id: 'lab04_sputtering', file: 'lab04_sputtering.html', tag: 'LAB 04', week: 7, clo: 'CLO 3', title: 'การเคลือบฟิล์มบาง DC Magnetron Sputtering', desc: 'ควบคุมกำลังไฟฟ้า ความดัน Ar และระยะเป้า วัดความหนาด้วย QCM หาอัตราการเคลือบและผลการกระเจิงในแก๊ส', tools: 'ห้องสุญญากาศ • QCM' },
+  { id: 'lab05_xrd', file: 'lab05_xrd.html', tag: 'LAB 05', week: 9, clo: 'CLO 3', title: 'XRD กฎของแบรกก์ ดัชนีมิลเลอร์ และขนาดผลึก', desc: 'สแกน θ–2θ คลิกวัดพีค กำหนด hkl หาค่าคงที่แลตทิซ ขนาดผลึกเชอร์เรอร์/Williamson–Hall และระบุตัวอย่างไม่ทราบชนิด', tools: 'Diffractometer Cu Kα' },
+  { id: 'lab06_afm', file: 'lab06_afm.html', tag: 'LAB 06', week: 10, clo: 'CLO 3', title: 'กล้องจุลทรรศน์แรงอะตอม (AFM) และ tip convolution', desc: 'สแกนภาพภูมิประเทศอนุภาคทองคำ วัดความสูงและ FWHM จากโพรไฟล์ หารัศมีปลายหัววัดและขนาดอนุภาคจริง', tools: 'AFM tapping mode' },
+  { id: 'lab07_lotus_contact_angle', file: 'lab07_lotus_contact_angle.html', tag: 'LAB 07', week: 12, clo: 'CLO 4', title: 'ปรากฏการณ์ใบบัวและมุมสัมผัสบนผิวนาโน', desc: 'วัดมุมสัมผัสและมุมไถลบนผิวเสานาโน ทดสอบแบบจำลองแคสซี–แบกซ์เตอร์ เชื่อมโยงการเกษตรและความปลอดภัยทางนาโน', tools: 'Contact angle goniometer' },
+  { id: 'lab08_stm_tunneling', file: 'lab08_stm_tunneling.html', tag: 'LAB 08', week: 2, clo: 'CLO 2', title: 'ปรากฏการณ์อุโมงค์ควอนตัมด้วย STM', desc: 'วัดกระแสอุโมงค์กับระยะห่างปลายหัววัด วิเคราะห์ ln I กับ d หาความสูงกำแพงศักย์และฟังก์ชันงานของตัวอย่างไม่ทราบชนิด', tools: 'Scanning tunnelling microscope' },
+  { id: 'lab09_superparamagnetism', file: 'lab09_superparamagnetism.html', tag: 'LAB 09', week: 6, clo: 'CLO 2', title: 'ภาวะซูเปอร์พาราแมกเนติกของอนุภาค Fe₃O₄', desc: 'วัดเส้นโค้ง M–H ด้วย VSM ที่อุณหภูมิต่าง ๆ วิเคราะห์ฟังก์ชันแลงเฌอแว็งหาโมเมนต์ต่ออนุภาคและขนาดแกนแม่เหล็ก', tools: 'Vibrating sample magnetometer' },
+  { id: 'lab10_dssc_photocatalysis', file: 'lab10_dssc_photocatalysis.html', tag: 'LAB 10', week: 11, clo: 'CLO 4', title: 'เซลล์ DSSC และตัวเร่งปฏิกิริยาเชิงแสง TiO₂', desc: 'วัดเส้นโค้ง I–V ของ DSSC สีย้อม N719 เทียบสีย้อมธรรมชาติจากมังคุด/อัญชัน และหาค่าคงที่อัตราการย่อยสลายเมทิลีนบลูด้วย TiO₂', tools: 'Solar simulator • UV-Vis' }
+].sort((a, b) => a.week - b.week);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const outbox = (() => { try { return JSON.parse(localStorage.getItem('nanolab_outbox') || '[]'); } catch (e) { return []; } })();
+document.getElementById('grid').innerHTML = LABS.map(l => {
+  let draft = null; try { draft = JSON.parse(localStorage.getItem(`nanolab_${l.id}_draft`) || 'null'); } catch (e) { }
+  const n = draft && draft.rows ? draft.rows.length : 0, pend = outbox.filter(p => p.lab_id === l.id).length;
+  return `<div class="lab"><div class="top"><span class="lk-badge" style="background:var(--acc);color:#04111d">${l.tag}</span><span class="lk-badge">สัปดาห์ ${l.week}</span><span class="lk-badge">${l.clo}</span></div>
+    <h3>${l.title}</h3><p>${l.desc}</p><div class="meta">เครื่องมือ: ${l.tools}</div>
+    <div class="st lk-note">${n ? `มีข้อมูลค้างในเครื่อง ${n} ค่า` : 'ยังไม่เริ่มบันทึกผล'}${pend ? ` • รอส่ง ${pend} รายการ` : ''}</div>
+    <div class="go"><a class="lk-btn" href="${l.file}">เข้าห้องปฏิบัติการ</a></div></div>`;
+}).join('');
+(async () => {
+  const el = document.getElementById('mineBody');
+  if (location.protocol === 'file:') { el.textContent = 'เปิดจากไฟล์ในเครื่อง: ผลการทดลองจะถูกเก็บในเบราว์เซอร์และส่งเมื่อเปิดผ่านเว็บไซต์รายวิชา'; return; }
+  try {
+    const j = await (await fetch('../../api/lab_submit.php?mine=1', { credentials: 'same-origin' })).json();
+    if (j.status !== 'success') { el.innerHTML = `${esc(j.message)} — <a href="../../index.html">ไปหน้าหลักรายวิชา</a> (ส่งงานได้โดยกรอกรหัสนักศึกษา แม้ไม่ได้ล็อกอิน)`; return; }
+    if (!j.results.length) { el.textContent = 'ยังไม่มีผลการทดลองที่ส่ง'; return; }
+    el.innerHTML = `<table class="lk-tbl"><thead><tr><th>วันที่ส่ง</th><th>ปฏิบัติการ</th><th>ค่าการวัด</th><th>คะแนนระบบ</th><th>คะแนนอาจารย์</th><th>ข้อเสนอแนะ</th></tr></thead><tbody>${j.results.map(r => `<tr><td>${esc(r.created_at.slice(0, 16).replace('T', ' '))}</td><td>${esc((LABS.find(l => l.id === r.lab_id) || {}).tag || r.lab_id)}</td><td>${r.n_rows}</td><td>${r.score_total}</td><td>${r.instructor_score ?? 'รอตรวจ'}</td><td style="text-align:left">${esc(r.instructor_note || '')}</td></tr>`).join('')}</tbody></table>`;
+  } catch (e) { el.textContent = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์รายวิชาได้'; }
+})();
+</script>
+</body>
+</html>

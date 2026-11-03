@@ -1,0 +1,10 @@
+# ห้ามดาวน์โหลดไฟล์ฐานข้อมูลและไฟล์ SQL โดยตรงผ่านเว็บ (สคริปต์ PHP ยังทำงานได้ตามปกติ)
+<FilesMatch "\.(sqlite3|sqlite|db|sql|sqlite3-wal|sqlite3-shm)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Voxel Science Lab & RLE Crystal Simulator | 4014971 & 4124941</title>
+  <link rel="stylesheet" href="../assets/css/tailwind.pages.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background: radial-gradient(circle at top right, #0f172a 0%, #050811 100%);
+      color: #e2e8f0;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-semibold border border-slate-700 transition">
+          ← กลับสู่หน้าหลัก (Main Portal)
+        </a>
+        <div>
+          <h1 class="text-base md:text-lg font-bold text-white">
+            3D Voxel Science Lab & Run-Length Encoding (RLE) Nanostructure Simulator
+          </h1>
+          <p class="text-xs text-slate-400">
+            บูรณาการแนวคิดเชิงคำนวณ (Abstraction & RLE) สู่การสร้างแบบจำลองผลึกและโครงสร้างนาโน 3 มิติ — ผศ.ดร.ชีวะ ทัศนา
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="loadPreset('pyramid')" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold">พีระมิดควอนตัมดอท (QD Pyramid)</button>
+        <button onclick="loadPreset('hollow')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold">กรงนาโนรูพรุน (Nanocage)</button>
+        <button onclick="loadPreset('cross')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold">เสาอากาศพลาสมอนิก (Nano-Cross)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- Left: 2D Interactive Pixel/RLE Grid (Tier 1 & Tier 2) -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-cyan-300">Tier 1 & 2: ตาราง 2D Bitmap & รหัสบีบอัด RLE (8×8 Grid)</h2>
+          <span class="text-xs text-slate-400">คลิกช่องเพื่อสลับความสูง Voxel (0–3)</span>
+        </div>
+        <div id="grid2D" class="grid grid-cols-8 gap-1.5 bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-1">
+          <div class="flex justify-between text-slate-400">
+            <span>รหัส Run-Length Encoding (RLE Stream):</span>
+            <span id="compressionBadge" class="text-emerald-400 font-bold mono">Compression: 48.4%</span>
+          </div>
+          <div id="rleOutput" class="mono text-[11px] text-amber-300 break-all leading-relaxed max-h-24 overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: 3D Volumetric Voxel Twin (Tier 3) -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+        <div class="p-3 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+          <span class="text-xs font-bold text-emerald-300">Tier 3: 3D Volumetric Digital Twin (Isometric WebGL Engine)</span>
+          <div class="flex items-center gap-2">
+            <label class="text-xs text-slate-400">ช่องว่างอะตอม (Gap):</label>
+            <input id="gapSlider" type="range" min="0" max="0.4" step="0.05" value="0.08" oninput="rebuildVoxels()" class="w-24" />
+          </div>
+        </div>
+        <div id="voxelViewport" class="w-full h-[430px] relative"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const gridData = Array.from({ length: 8 }, () => Array(8).fill(0));
+    const colors = [0x1e293b, 0x38bdf8, 0x10b981, 0xfacc15];
+
+    const vp = document.getElementById('voxelViewport');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, vp.clientWidth / vp.clientHeight, 0.1, 1000);
+    camera.position.set(14, 14, 16);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    vp.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+    const dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    dLight.position.set(12, 20, 14);
+    scene.add(dLight);
+
+    const voxelGroup = new THREE.Group();
+    scene.add(voxelGroup);
+
+    function render2DGrid() {
+      const container = document.getElementById('grid2D');
+      container.innerHTML = '';
+      let rleRows = [];
+      let totalTokens = 0;
+
+      for (let r = 0; r < 8; r++) {
+        let count = 1, curr = gridData[r][0], rowTokens = [];
+        for (let c = 0; c < 8; c++) {
+          const val = gridData[r][c];
+          const btn = document.createElement('button');
+          const bgMap = ['bg-slate-900 text-slate-500', 'bg-sky-500 text-slate-950', 'bg-emerald-500 text-slate-950', 'bg-amber-400 text-slate-950'];
+          btn.className = `h-9 rounded-lg font-bold mono text-xs border border-slate-700 transition ${bgMap[val]}`;
+          btn.textContent = val;
+          btn.onclick = () => {
+            gridData[r][c] = (gridData[r][c] + 1) % 4;
+            render2DGrid();
+            rebuildVoxels();
+          };
+          container.appendChild(btn);
+
+          if (c > 0) {
+            if (val === curr) count++;
+            else { rowTokens.push(`${count}×[${curr}]`); curr = val; count = 1; }
+          }
+        }
+        rowTokens.push(`${count}×[${curr}]`);
+        totalTokens += rowTokens.length;
+        rleRows.push(`R${r+1}: ` + rowTokens.join(' '));
+      }
+      document.getElementById('rleOutput').innerHTML = rleRows.join(' &nbsp;|&nbsp; ');
+      const ratio = ((1 - totalTokens / 64) * 100).toFixed(1);
+      document.getElementById('compressionBadge').textContent = `RLE Tokens: ${totalTokens}/64 (Saved ${ratio}%)`;
+    }
+
+    function rebuildVoxels() {
+      while (voxelGroup.children.length > 0) voxelGroup.remove(voxelGroup.children[0]);
+      const gap = parseFloat(document.getElementById('gapSlider').value);
+      const size = 1.0 - gap;
+      const boxGeom = new THREE.BoxGeometry(size, size, size);
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
+
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const h = gridData[r][c];
+          for (let z = 0; z < h; z++) {
+            const mat = new THREE.MeshStandardMaterial({ color: colors[z + 1], roughness: 0.25, metalness: 0.35 });
+            const cube = new THREE.Mesh(boxGeom, mat);
+            cube.position.set(c - 3.5, z + 0.5, r - 3.5);
+            cube.add(new THREE.LineSegments(new THREE.EdgesGeometry(boxGeom), edgeMat));
+            voxelGroup.add(cube);
+          }
+        }
+      }
+    }
+
+    function loadPreset(type) {
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (type === 'pyramid') {
+            const dist = Math.max(Math.abs(r - 3.5), Math.abs(c - 3.5));
+            gridData[r][c] = dist < 1 ? 3 : (dist < 2 ? 2 : (dist < 3 ? 1 : 0));
+          } else if (type === 'hollow') {
+            const edge = (r === 1 || r === 6 || c === 1 || c === 6) && r >= 1 && r <= 6 && c >= 1 && c <= 6;
+            gridData[r][c] = edge ? 3 : 0;
+          } else {
+            gridData[r][c] = (r === 3 || r === 4 || c === 3 || c === 4) ? 2 : 0;
+          }
+        }
+      }
+      render2DGrid();
+      rebuildVoxels();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      voxelGroup.rotation.y += 0.005;
+      renderer.render(scene, camera);
+    }
+
+    loadPreset('pyramid');
+    animate();
+  </script>
+</body>
+</html>
+

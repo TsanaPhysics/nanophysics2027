@@ -1,0 +1,149 @@
+[
+  {
+    "file": "index.html",
+    "path": "simulations/nanolab3d/index.html",
+    "prefix": "hub",
+    "category": "NanoLab 3D: ห้องปฏิบัติการเสมือน 3 มิติ (ส่งผลการทดลองได้)",
+    "title": "NanoLab 3D หน้ารวม 7 ปฏิบัติการ พร้อมผลการทดลองของฉัน"
+  },
+  {
+    "file": "lab01_sv_ratio.html",
+    "path": "simulations/nanolab3d/lab01_sv_ratio.html",
+    "prefix": "chapter01",
+    "category": "บทที่ 1: มาตราส่วนนาโน & S/V Ratio (CLO 1)",
+    "title": "LAB 01 S/V Ratio อะตอมผิว และจุดหลอมเหลวอนุภาคนาโน (BET + DSC)"
+  },
+  {
+    "file": "lab02_quantum_dot.html",
+    "path": "simulations/nanolab3d/lab02_quantum_dot.html",
+    "prefix": "chapter02",
+    "category": "บทที่ 2-5: การกักขังเชิงควอนตัม (CLO 2)",
+    "title": "LAB 02 สเปกตรัมจุดควอนตัมและสมการของบรูส"
+  },
+  {
+    "file": "lab03_lspr.html",
+    "path": "simulations/nanolab3d/lab03_lspr.html",
+    "prefix": "chapter05",
+    "category": "บทที่ 5: สมบัติเชิงแสงและพลาสมอนิกส์ (CLO 2)",
+    "title": "LAB 03 LSPR ของอนุภาคนาโนโลหะและเซนเซอร์ดัชนีหักเห"
+  },
+  {
+    "file": "lab04_sputtering.html",
+    "path": "simulations/nanolab3d/lab04_sputtering.html",
+    "prefix": "chapter07",
+    "category": "บทที่ 7: การเคลือบฟิล์มบางเชิงกายภาพ (CLO 3)",
+    "title": "LAB 04 DC Magnetron Sputtering และเครื่องวัดความหนา QCM"
+  },
+  {
+    "file": "lab05_xrd.html",
+    "path": "simulations/nanolab3d/lab05_xrd.html",
+    "prefix": "chapter09",
+    "category": "บทที่ 9: การเลี้ยวเบนรังสีเอกซ์ (CLO 3)",
+    "title": "LAB 05 XRD กฎของแบรกก์ ดัชนีมิลเลอร์ และขนาดผลึก"
+  },
+  {
+    "file": "lab06_afm.html",
+    "path": "simulations/nanolab3d/lab06_afm.html",
+    "prefix": "chapter10",
+    "category": "บทที่ 10: กล้องจุลทรรศน์หัววัดส่องกราด (CLO 3)",
+    "title": "LAB 06 AFM วัดขนาดอนุภาคและรัศมีปลายหัววัด"
+  },
+  {
+    "file": "lab07_lotus_contact_angle.html",
+    "path": "simulations/nanolab3d/lab07_lotus_contact_angle.html",
+    "prefix": "chapter12",
+    "category": "บทที่ 12: นาโนเทคโนโลยีเพื่อการเกษตรและสิ่งแวดล้อม (CLO 4)",
+    "title": "LAB 07 ปรากฏการณ์ใบบัว มุมสัมผัส และความปลอดภัยทางนาโน"
+  },
+  {
+    "file": "lab10_dssc_photocatalysis.html",
+    "path": "simulations/nanolab3d/lab10_dssc_photocatalysis.html",
+    "prefix": "chapter11",
+    "category": "บทที่ 11: นาโนเทคโนโลยีพลังงานสะอาด (CLO 4)",
+    "title": "LAB 10 เซลล์ DSSC และตัวเร่งปฏิกิริยาเชิงแสง TiO₂"
+  },
+  {
+    "file": "lab09_superparamagnetism.html",
+    "path": "simulations/nanolab3d/lab09_superparamagnetism.html",
+    "prefix": "chapter06",
+    "category": "บทที่ 6: สมบัติแม่เหล็กระดับนาโน (CLO 2)",
+    "title": "LAB 09 ภาวะซูเปอร์พาราแมกเนติกของ Fe₃O₄ (VSM)"
+  },
+  {
+    "file": "lab08_stm_tunneling.html",
+    "path": "simulations/nanolab3d/lab08_stm_tunneling.html",
+    "prefix": "chapter02",
+    "category": "บทที่ 2: ฟิสิกส์ควอนตัมและปรากฏการณ์อุโมงค์ (CLO 2)",
+    "title": "LAB 08 STM กระแสอุโมงค์และฟังก์ชันงานของพื้นผิว"
+  },
+  {
+    "file": "chapter01_sv_ratio_3d_simulator.html",
+    "path": "simulations/chapter01_sv_ratio_3d_simulator.html",
+    "prefix": "chapter01",
+    "category": "บทที่ 1: มาตราส่วนนาโน & พื้นที่ผิวต่อปริมาตร (S/V Ratio)",
+    "title": "3D Nanoscale S/V Ratio & Surface Energy Simulator (ลูกบาศก์ ทรงกลม แท่งนาโน)"
+  },
+  {
+    "file": "chapter01_lotus_sv_phenomenon.html",
+    "path": "simulations/chapter01_lotus_sv_phenomenon.html",
+    "prefix": "chapter01",
+    "category": "บทที่ 1: มาตราส่วนนาโน & พื้นที่ผิวต่อปริมาตร (S/V Ratio)",
+    "title": "Phenomenon-Based Learning: ปรากฏการณ์ใบบัว ปีกผีเสื้อมอร์โฟ และ S/V Ratio = 3/r"
+  },
+  {
+    "file": "chapter02_quantum_confinement_cnt.html",
+    "path": "simulations/chapter02_quantum_confinement_cnt.html",
+    "prefix": "chapter02",
+    "category": "บทที่ 2-5: การกักขังเชิงควอนตัม DOS และท่อนาโนคาร์บอน",
+    "title": "3D Quantum Dot Confinement (Brus Equation), DOS (0D-3D) & CNT Chiral Vector (n,m)"
+  },
+  {
+    "file": "chapter07_sputtering_pvd_lab.html",
+    "path": "simulations/chapter07_sputtering_pvd_lab.html",
+    "prefix": "chapter07",
+    "category": "บทที่ 7: การเคลือบฟิล์มบางเชิงกายภาพ (PVD & Sputtering)",
+    "title": "3D Reactive RF Magnetron Sputtering & Thin-Film Growth Simulator"
+  },
+  {
+    "file": "chapter09_xrd_crystal_bragg_lab.html",
+    "path": "simulations/chapter09_xrd_crystal_bragg_lab.html",
+    "prefix": "chapter09",
+    "category": "บทที่ 9: การเลี้ยวเบนรังสีเอกซ์ (XRD, Bragg & Scherrer)",
+    "title": "3D XRD Crystal Structure, Bragg's Law, Scherrer Equation & Binary STL 3D Print Export"
+  },
+  {
+    "file": "voxel_lab.html",
+    "path": "simulations/voxel_lab.html",
+    "prefix": "chapter14",
+    "category": "บทที่ 14: การออกแบบสื่อ 3 มิติและการพิมพ์ 3 มิติ (STL)",
+    "title": "3D Voxel Nanostructure Builder & Binary STL Exporter"
+  },
+  {
+    "file": "chapter03_inbrowser_python_sandbox.html",
+    "path": "simulations/chapter03_inbrowser_python_sandbox.html",
+    "prefix": "chapter03",
+    "category": "เครื่องมือคำนวณทางฟิสิกส์นาโน (Python Scientific Sandbox)",
+    "title": "Python 3 Live Sandbox สำหรับคำนวณฟังก์ชัน DOS, สมการบรูส และเชอร์เรอร์"
+  },
+  {
+    "file": "chapter08_matplotlib_2d_plotter.html",
+    "path": "simulations/chapter08_matplotlib_2d_plotter.html",
+    "prefix": "chapter05",
+    "category": "เครื่องมือพล็อตกราฟสเปกตรัม (Tauc Plot & XRD Peak Plotter)",
+    "title": "2D Scientific Graph Plotter สำหรับพล็อตกราฟ Tauc Plot และฮิสโทแกรมขนาดอนุภาคนาโน"
+  },
+  {
+    "file": "hand_detect.html",
+    "path": "simulations/mediapipe_hands/hand_detect.html",
+    "prefix": "mediapipe",
+    "category": "AR MediaPipe Hand Tracking (ควบคุมโครงสร้างอะตอมด้วยมือ)",
+    "title": "AR 2-Hand 21-Joint Gesture Sensor Lab"
+  },
+  {
+    "file": "ultimate.html",
+    "path": "simulations/mediapipe_hands/ultimate.html",
+    "prefix": "mediapipe",
+    "category": "AR MediaPipe Hand Tracking (ควบคุมโครงสร้างอะตอมด้วยมือ)",
+    "title": "Ultimate 3D Nanoparticle & Quantum Field Arena (MediaPipe Hands)"
+  }
+]

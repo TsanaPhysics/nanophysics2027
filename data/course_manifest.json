@@ -1,0 +1,418 @@
+{
+  "course_info": {
+    "code": "4014971",
+    "title_th": "นาโนเทคโนโลยีเชิงฟิสิกส์",
+    "title_en": "Physical Nanotechnology",
+    "credits": "3(2-2-5)",
+    "hours_breakdown": {
+      "lecture": 30,
+      "lab": 30,
+      "self_study": 75
+    },
+    "faculty": "คณะวิทยาศาสตร์และเทคโนโลยี",
+    "department": "สาขาวิชาฟิสิกส์ / สาขาวิชาวิทยาศาสตร์ทั่วไป",
+    "institution": "มหาวิทยาลัยราชภัฏรำไพพรรณี",
+    "instructor": "ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา",
+    "degree": "ครุศาสตรบัณฑิต สาขาวิชาฟิสิกส์ (ชั้นปีที่ 4 Sec. 1)",
+    "semester": "ภาคเรียนที่ 2 / 2569",
+    "room": "อาคาร 9 ห้อง 9202 ศูนย์วิทยาศาสตร์ วันอังคาร เวลา 13:30 - 17:30 น."
+  },
+  "grading_weights": [
+    {
+      "id": "participation",
+      "title": "1. แบบฝึกหัดและทดสอบย่อยวิเคราะห์มโนทัศน์ระดับนาโนตลอดภาค",
+      "weight": 10,
+      "type": "formative"
+    },
+    {
+      "id": "lab_code",
+      "title": "2. การปฏิบัติการทดลอง รายงานปฏิบัติการ และวิเคราะห์ข้อมูลชุดจำลอง 3 มิติ (12 ปฏิบัติการหลัก)",
+      "weight": 20,
+      "type": "practical"
+    },
+    {
+      "id": "midterm",
+      "title": "3. การสอบวัดผลกลางภาคเรียน (Midterm Examination)",
+      "weight": 17.5,
+      "type": "summative"
+    },
+    {
+      "id": "final_project",
+      "title": "4. โครงงานออกแบบสื่อนวัตกรรม / ชุดทดลอง / สื่อเสมือนจริงพร้อมแผนจัดการเรียนรู้",
+      "weight": 15,
+      "type": "project"
+    },
+    {
+      "id": "lesson_plan_micro",
+      "title": "5. การนำเสนอผลงานและสาธิตการจัดการเรียนรู้ (Micro-teaching)",
+      "weight": 10,
+      "type": "pedagogy"
+    },
+    {
+      "id": "nanosafety_team",
+      "title": "6. ความปลอดภัยทางนาโน ความซื่อสัตย์ทางวิชาการ และการทำงานเป็นทีม (Self & Peer Assessment)",
+      "weight": 10,
+      "type": "ethics"
+    },
+    {
+      "id": "final_exam",
+      "title": "7. การสอบวัดผลปลายภาคเรียน (Final Examination)",
+      "weight": 17.5,
+      "type": "summative"
+    }
+  ],
+  "clos": [
+    {
+      "id": "CLO1",
+      "domain": "มโนทัศน์และทฤษฎีฟิสิกส์ระดับนาโน (Analyze: C4 — 40%)",
+      "desc": "วิเคราะห์และอธิบายปรากฏการณ์เชิงขนาด อัตราส่วนพื้นที่ผิวต่อปริมาตร การกักขังเชิงควอนตัม และความแตกต่างของสมบัติทางแสง ไฟฟ้า แม่เหล็ก ความร้อน และทางกลของวัสดุนาโนเทียบกับวัสดุมหภาคได้อย่างถูกต้องตามหลักฟิสิกส์"
+    },
+    {
+      "id": "CLO2",
+      "domain": "ปฏิบัติการสังเคราะห์และวิเคราะห์ลักษณะเฉพาะวัสดุนาโน (Apply: C3/P4 — 25%)",
+      "desc": "ปฏิบัติการสังเคราะห์โครงสร้างนาโนเบื้องต้น จำลองกระบวนการเคลือบฟิล์มบางเชิงกายภาพ และคำนวณวิเคราะห์ข้อมูลลักษณะเฉพาะของวัสดุนาโน (เช่น XRD ตามกฎของแบรกก์และสมการเชอร์เรอร์, UV-Vis Tauc Plot, SEM/AFM) ได้อย่างเป็นระบบ"
+    },
+    {
+      "id": "CLO3",
+      "domain": "การสร้างสรรค์สื่อนวัตกรรมและแผนจัดการเรียนรู้ฟิสิกส์นาโน (Create: C6/P5 — 25%)",
+      "desc": "ออกแบบและสร้างสรรค์สื่อนวัตกรรมการเรียนรู้ ชุดทดลองเสมือนจริง หรือแผนจัดกิจกรรมการเรียนรู้เรื่องนาโนเทคโนโลยีเชิงฟิสิกส์ที่เชื่อมโยงกับการประยุกต์ใช้ด้านพลังงาน เซนเซอร์ เกษตรกรรม และสิ่งแวดล้อมสำหรับผู้เรียนระดับมัธยมศึกษาได้"
+    },
+    {
+      "id": "CLO4",
+      "domain": "ความปลอดภัยทางนาโน จริยธรรม และการทำงานเป็นทีม (Characterization: A5 — 10%)",
+      "desc": "แสดงออกถึงความใฝ่รู้ ความซื่อสัตย์ทางวิชาการ การปฏิบัติตามหลักความปลอดภัยทางนาโน (Nanosafety) และทำงานร่วมกันเป็นทีมในการแก้ปัญหาและสื่อสารนำเสนอผลงานวิชาการได้อย่างมืออาชีพ"
+    }
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "name": "Phase 1: รากฐานฟิสิกส์ระดับนาโนและควอนตัม",
+      "en_name": "Nanoscale Physics & Quantum Confinement",
+      "weeks_range": "สัปดาห์ที่ 1 - 4",
+      "desc": "มาตราส่วนระดับนาโน S/V Ratio พลังงานพื้นผิว อุโมงค์ควอนตัม การกักขังเชิงควอนตัม DOS (0D-3D) กราฟีน และท่อนาโนคาร์บอน",
+      "badge_color": "#10b981"
+    },
+    {
+      "id": 2,
+      "name": "Phase 2: สมบัติวัสดุนาโนและการสังเคราะห์",
+      "en_name": "Nanomaterial Properties & Synthesis (Top-Down / Bottom-Up)",
+      "weeks_range": "สัปดาห์ที่ 5 - 8",
+      "desc": "พลาสมอนิกส์ LSPR, Tauc Plot, การขนส่งแบบบอลลิสติก, ของไหลแม่เหล็กนาโน, Reactive RF Magnetron Sputtering, Green Synthesis และสอบกลางภาค",
+      "badge_color": "#3b82f6"
+    },
+    {
+      "id": 3,
+      "name": "Phase 3: การวิเคราะห์ลักษณะเฉพาะและการประยุกต์ใช้",
+      "en_name": "Characterization (XRD/SEM/AFM) & Clean Energy/Agri Applications",
+      "weeks_range": "สัปดาห์ที่ 9 - 12",
+      "desc": "การเลี้ยวเบนรังสีเอกซ์ (XRD) กฎของแบรกก์ สมการเชอร์เรอร์, SEM/TEM/AFM, โซลาร์เซลล์สีย้อมไวแสง (DSSC), นาโนเซนเซอร์ และปรากฏการณ์ใบบัว",
+      "badge_color": "#8b5cf6"
+    },
+    {
+      "id": 4,
+      "name": "Phase 4: ความปลอดภัยทางนาโนและสื่อนวัตกรรมการสอน",
+      "en_name": "Nanosafety, Pedagogical Innovation & Micro-teaching",
+      "weeks_range": "สัปดาห์ที่ 13 - 15",
+      "desc": "พิษวิทยานาโนและมาตรฐาน NanoQ, คลินิกออกแบบสื่อนวัตกรรม/ชุดทดลองฟิสิกส์นาโน, การสาธิตการสอน (Micro-teaching) และสอบปลายภาค",
+      "badge_color": "#f59e0b"
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "phase": 1,
+      "title": "บทนำสู่นาโนเทคโนโลยีเชิงฟิสิกส์ และอัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V Ratio)",
+      "subtitle": "วิวัฒนาการจากไฟน์แมน มาตราส่วนนาโน S/V Ratio = 3/r พลังงานพื้นผิว และโครงสร้างนาโนในธรรมชาติ",
+      "file": "lessons/week_01.html",
+      "icon": "fas fa-cubes",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab01_sv_ratio.html",
+      "extra_simulations": [
+        "simulations/chapter01_sv_ratio_3d_simulator.html",
+        "simulations/chapter01_lotus_sv_phenomenon.html",
+        "simulations/chapter08_multiscale_universe.html"
+      ],
+      "worksheet_url": "data/worksheets/worksheet_week01_sv_ratio.html",
+      "slide_url": "",
+      "lab_codes": [
+        "1.1.1",
+        "1.1.2"
+      ]
+    },
+    {
+      "week": 2,
+      "phase": 1,
+      "title": "ฟิสิกส์ควอนตัมพื้นฐานสำหรับโครงสร้างระดับนาโน และปรากฏการณ์อุโมงค์ควอนตัม",
+      "subtitle": "ความยาวคลื่นเดอบรอยล์ สมการชเรอดิงเงอร์ในบ่อศักย์ และ Quantum Tunneling",
+      "file": "lessons/week_02.html",
+      "icon": "fas fa-atom",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab08_stm_tunneling.html",
+      "extra_simulations": [
+        "simulations/nanolab3d/lab02_quantum_dot.html",
+        "simulations/chapter02_quantum_confinement_cnt.html",
+        "simulations/chapter08_wave_superposition.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "1.2.1",
+        "1.2.2"
+      ]
+    },
+    {
+      "week": 3,
+      "phase": 1,
+      "title": "การกักขังเชิงควอนตัมและมิติของวัสดุนาโน (0D, 1D, 2D, 3D & DOS)",
+      "subtitle": "Quantum Confinement รัศมีโบร์เอกซิตอน สมการของบรูส และความหนาแน่นของสถานะ (DOS)",
+      "file": "lessons/week_03.html",
+      "icon": "fas fa-layer-group",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab02_quantum_dot.html",
+      "extra_simulations": [
+        "simulations/chapter02_quantum_confinement_cnt.html",
+        "simulations/chapter03_inbrowser_python_sandbox.html",
+        "simulations/chapter08_matplotlib_2d_plotter.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "1.3.1",
+        "1.3.2"
+      ]
+    },
+    {
+      "week": 4,
+      "phase": 1,
+      "title": "โครงสร้างผลึกระดับนาโน วัสดุคาร์บอนนาโน และวัสดุสองมิติ (Graphene & CNTs)",
+      "subtitle": "แลตทิซ ดัชนีมิลเลอร์ ฟูลเลอรีน (C60) กราฟีน MoS2 และเวกเตอร์ไครัล (n, m) ของท่อนาโนคาร์บอน",
+      "file": "lessons/week_04.html",
+      "icon": "fas fa-project-diagram",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab05_xrd.html",
+      "extra_simulations": [
+        "simulations/chapter02_quantum_confinement_cnt.html",
+        "simulations/chapter09_xrd_crystal_bragg_lab.html",
+        "simulations/voxel_lab.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "1.4.1",
+        "1.4.2"
+      ]
+    },
+    {
+      "week": 5,
+      "phase": 2,
+      "title": "สมบัติทางแสงและพลาสมอนิกส์ระดับนาโน (Nanophotonics, LSPR & Tauc Plot)",
+      "subtitle": "การเลื่อนไปทางสีน้ำเงิน (Blue Shift) การสั่นพ้องพลาสมอนที่พื้นผิวเฉพาะที่ (LSPR) และ UV-Vis Tauc Plot",
+      "file": "lessons/week_05.html",
+      "icon": "fas fa-sun",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab03_lspr.html",
+      "extra_simulations": [
+        "simulations/chapter02_quantum_confinement_cnt.html",
+        "simulations/chapter08_matplotlib_2d_plotter.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "2.1.1",
+        "2.1.2"
+      ]
+    },
+    {
+      "week": 6,
+      "phase": 2,
+      "title": "สมบัติทางไฟฟ้า แม่เหล็ก ความร้อน และทางกลระดับนาโน (Ferrofluid & Ballistic)",
+      "subtitle": "การขนส่งอิเล็กตรอนแบบบอลลิสติก Coulomb Blockade ภาวะซูเปอร์พาราแมกเนติก และของไหลแม่เหล็กนาโน",
+      "file": "lessons/week_06.html",
+      "icon": "fas fa-magnet",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab09_superparamagnetism.html",
+      "extra_simulations": [
+        "simulations/nanolab3d/lab01_sv_ratio.html",
+        "simulations/chapter03_inbrowser_python_sandbox.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "2.2.1",
+        "2.2.2"
+      ]
+    },
+    {
+      "week": 7,
+      "phase": 2,
+      "title": "การสังเคราะห์และขึ้นรูปโครงสร้างนาโน: แนวทาง Top-Down และ PVD Sputtering",
+      "subtitle": "เปรียบเทียบ Top-Down กับ Bottom-Up, DC/RF Reactive Magnetron Sputtering และลิโทกราฟีระดับนาโน",
+      "file": "lessons/week_07.html",
+      "icon": "fas fa-bolt",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab04_sputtering.html",
+      "extra_simulations": [
+        "simulations/chapter07_sputtering_pvd_lab.html",
+        "simulations/voxel_lab.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "2.3.1",
+        "2.3.2"
+      ]
+    },
+    {
+      "week": 8,
+      "phase": 2,
+      "title": "การสังเคราะห์วัสดุนาโนแนวทาง Bottom-Up (Green Synthesis) และสอบกลางภาค",
+      "subtitle": "Sol-Gel, CVD, การสังเคราะห์อนุภาคนาโน ZnO/AgNPs ด้วยสารสกัดพืชท้องถิ่น และสอบวัดผลกลางภาคเรียน (17.5%)",
+      "file": "lessons/week_08.html",
+      "icon": "fas fa-file-signature",
+      "is_exam": true,
+      "hours": "4 ชั่วโมง (ปฏิบัติการเคมีสีเขียว + สอบกลางภาค)",
+      "simulation_url": "simulations/nanolab3d/lab03_lspr.html",
+      "extra_simulations": [
+        "simulations/chapter01_sv_ratio_3d_simulator.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "2.4.1"
+      ]
+    },
+    {
+      "week": 9,
+      "phase": 3,
+      "title": "การวิเคราะห์โครงสร้างผลึกระดับนาโนด้วยการเลี้ยวเบนรังสีเอกซ์ (XRD)",
+      "subtitle": "กฎการเลี้ยวเบนของแบรกก์ (2d sinθ = nλ) และการคำนวณขนาดผลึกนาโนด้วยสมการเชอร์เรอร์ (Scherrer Equation)",
+      "file": "lessons/week_09.html",
+      "icon": "fas fa-x-ray",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab05_xrd.html",
+      "extra_simulations": [
+        "simulations/chapter09_xrd_crystal_bragg_lab.html",
+        "simulations/chapter03_inbrowser_python_sandbox.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "3.1.1",
+        "3.1.2"
+      ]
+    },
+    {
+      "week": 10,
+      "phase": 3,
+      "title": "กล้องจุลทรรศน์อิเล็กตรอนและกล้องจุลทรรศน์หัววัดส่องกราด (SEM, TEM, STM, AFM)",
+      "subtitle": "อันตรกิริยาของลำอิเล็กตรอน การวิเคราะห์ธาตุด้วย EDS แรงแวนเดอร์วาลส์ใน AFM และการวัดการกระจายขนาดอนุภาค",
+      "file": "lessons/week_10.html",
+      "icon": "fas fa-microscope",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab06_afm.html",
+      "extra_simulations": [
+        "simulations/chapter08_matplotlib_2d_plotter.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "3.2.1",
+        "3.2.2"
+      ]
+    },
+    {
+      "week": 11,
+      "phase": 3,
+      "title": "นาโนเทคโนโลยีด้านพลังงานสะอาดและตัวเร่งปฏิกิริยาเชิงแสง (DSSC & Photocatalysis)",
+      "subtitle": "โซลาร์เซลล์สีย้อมไวแสง (DSSC) โซลาร์เซลล์เพอรอฟสไกต์ Supercapacitors และการเร่งปฏิกิริยาเชิงแสงของ TiO2/ZnO",
+      "file": "lessons/week_11.html",
+      "icon": "fas fa-solar-panel",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab10_dssc_photocatalysis.html",
+      "extra_simulations": [
+        "simulations/nanolab3d/lab02_quantum_dot.html",
+        "simulations/chapter02_quantum_confinement_cnt.html",
+        "simulations/chapter10_project_roadmap.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "3.3.1",
+        "3.3.2"
+      ]
+    },
+    {
+      "week": 12,
+      "phase": 3,
+      "title": "นาโนเซนเซอร์ และนาโนเทคโนโลยีเพื่อการเกษตรและสิ่งแวดล้อม (Lotus Effect)",
+      "subtitle": "นาโนเซนเซอร์ตรวจวัดแก๊สและชีวโมเลกุล ถ่านชีวภาพรูพรุนนาโน และการวัดมุมสัมผัสหยดน้ำ (Contact Angle)",
+      "file": "lessons/week_12.html",
+      "icon": "fas fa-seedling",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab07_lotus_contact_angle.html",
+      "extra_simulations": [
+        "simulations/chapter01_lotus_sv_phenomenon.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "3.4.1",
+        "3.4.2"
+      ]
+    },
+    {
+      "week": 13,
+      "phase": 4,
+      "title": "ความปลอดภัยทางนาโน (Nanosafety) พิษวิทยานาโน มาตรฐาน NanoQ และจริยธรรม",
+      "subtitle": "ช่องทางการรับสัมผัสอนุภาคนาโน กลไกความเป็นพิษระดับเซลล์ แนวปฏิบัติความปลอดภัย และคู่มือชุดทดลองในโรงเรียน",
+      "file": "lessons/week_13.html",
+      "icon": "fas fa-shield-virus",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/nanolab3d/lab07_lotus_contact_angle.html",
+      "extra_simulations": [],
+      "slide_url": "",
+      "lab_codes": [
+        "4.1.1",
+        "4.1.2"
+      ]
+    },
+    {
+      "week": 14,
+      "phase": 4,
+      "title": "การออกแบบสื่อนวัตกรรมและกิจกรรมการเรียนรู้ฟิสิกส์เรื่องนาโนเทคโนโลยี",
+      "subtitle": "คลินิกพัฒนาชุดทดลองต้นทุนต่ำ แบบจำลอง 3 มิติจากการพิมพ์ 3 มิติ (STL) สื่อ WebAR และแผนจัดการเรียนรู้ STEM",
+      "file": "lessons/week_14.html",
+      "icon": "fas fa-chalkboard-teacher",
+      "is_exam": false,
+      "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
+      "simulation_url": "simulations/voxel_lab.html",
+      "extra_simulations": [
+        "simulations/chapter09_xrd_crystal_bragg_lab.html",
+        "simulations/chapter10_thesis_formatter.html"
+      ],
+      "slide_url": "",
+      "lab_codes": [
+        "4.2.1",
+        "4.2.2"
+      ]
+    },
+    {
+      "week": 15,
+      "phase": 4,
+      "title": "การนำเสนอสื่อนวัตกรรมการเรียนรู้นาโนเทคโนโลยี (Micro-teaching) และสอบปลายภาค",
+      "subtitle": "สาธิตการจัดการเรียนรู้ นิทรรศการนวัตกรรมสื่อนาโนสำหรับครูฟิสิกส์ สะท้อนคิด (AAR) และสอบวัดผลปลายภาคเรียน (17.5%)",
+      "file": "lessons/week_15.html",
+      "icon": "fas fa-trophy",
+      "is_exam": true,
+      "hours": "4 ชั่วโมง (นำเสนอผลงาน Micro-teaching + สอบปลายภาค)",
+      "simulation_url": "simulations/nanolab3d/index.html",
+      "extra_simulations": [],
+      "slide_url": "",
+      "lab_codes": [
+        "4.3.1",
+        "4.3.2"
+      ]
+    }
+  ]
+}

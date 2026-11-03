@@ -1,0 +1,10 @@
+# ป้องกันการเข้าถึงไฟล์ข้อมูลส่วนบุคคลโดยตรงผ่านเว็บ (ไฟล์ JSON อื่นของรายวิชายังเปิดให้หน้าเว็บโหลดได้ตามปกติ)
+<FilesMatch "^(users|submissions|lab_results)\.json$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

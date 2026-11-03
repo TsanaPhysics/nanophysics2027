@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Quantum Confinement, Brus Equation & Carbon Nanotube Simulator | 4014971</title>
+  <link rel="stylesheet" href="../assets/css/tailwind.pages.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background: radial-gradient(circle at top right, #064e3b 0%, #090d16 55%, #020617 100%);
+      color: #e2e8f0;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    input[type="range"] { accent-color: #10b981; cursor: pointer; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-semibold border border-slate-700 transition">
+          ← กลับสู่หน้าหลัก (Main Portal)
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">WEEKS 02–05 • CLO 1, CLO 2</span>
+            <h1 class="text-base md:text-lg font-bold text-white">
+              3D Quantum Dot Confinement (Brus Equation), DOS & Carbon Nanotube (n,m) Simulator
+            </h1>
+          </div>
+          <p class="text-xs text-slate-400">
+            รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ | ผู้สอน: ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา — คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="setMode('QD')" id="btnQD" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold">0D Quantum Dot (CdSe)</button>
+        <button onclick="setMode('CNT')" id="btnCNT" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold">1D Carbon Nanotube (n,m)</button>
+        <button onclick="setMode('GRA')" id="btnGRA" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold">2D Graphene Lattice</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <section class="lg:col-span-7 flex flex-col gap-4">
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col relative">
+        <div id="qdViewport" class="w-full h-[390px] relative cursor-grab active:cursor-grabbing">
+          <div class="absolute top-3 left-3 z-10 bg-slate-950/85 border border-slate-800 rounded-xl px-3 py-2 text-xs space-y-1 pointer-events-none">
+            <div class="font-bold text-emerald-400" id="simTitleOverlay">การกักขังเชิงควอนตัมใน 0D CdSe Quantum Dot</div>
+            <div class="text-slate-300" id="simSubOverlay">เมื่อขนาด R เล็กลง ช่องว่างแถบพลังงาน E_g(R) กว้างขึ้น → แสงเรืองเลื่อนไปทางสีน้ำเงิน (Blue Shift)</div>
+          </div>
+          <div class="absolute bottom-3 right-3 z-10 bg-slate-950/85 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-right pointer-events-none">
+            <div class="text-[11px] text-slate-400">ความยาวคลื่นเรืองแสง (Emission λ)</div>
+            <div id="wavelengthBadge" class="text-lg font-bold text-emerald-400 mono">535 nm (Green)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOS & Photoluminescence Spectrum Canvas -->
+      <div class="glass-card rounded-2xl p-4">
+        <h2 class="text-sm font-bold text-emerald-300 mb-2">🌈 สเปกตรัมการเรืองแสง (Photoluminescence) และระดับพลังงานควอนตัม E_n = (n² h²) / (8 m* L²)</h2>
+        <canvas id="specCanvas" width="720" height="185" class="w-full h-[170px] bg-slate-950 rounded-xl border border-slate-800"></canvas>
+      </div>
+    </section>
+
+    <section class="lg:col-span-5 flex flex-col gap-4">
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <h2 class="text-sm font-bold text-white border-b border-slate-800 pb-2">🎛️ พารามิเตอร์ควอนตัมดอทและเวกเตอร์ไครัล (n, m)</h2>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">รัศมีควอนตัมดอท CdSe (Radius R):</span>
+            <span id="radiusLabel" class="mono font-bold text-emerald-400">2.60 nm (D = 5.20 nm)</span>
+          </div>
+          <input id="radiusSlider" type="range" min="1.5" max="6.0" step="0.1" value="2.6" oninput="updateQuantum()" class="w-full" />
+          <div class="flex justify-between text-[10px] text-slate-500 mt-0.5">
+            <span>1.5 nm (Blue ~460 nm)</span>
+            <span>6.0 nm (Red ~645 nm)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">ดัชนีไครัล n (SWCNT):</span>
+              <span id="nValLabel" class="mono font-bold text-cyan-300">6</span>
+            </div>
+            <input id="nSlider" type="range" min="3" max="12" step="1" value="6" oninput="updateQuantum()" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300">ดัชนีไครัล m (SWCNT):</span>
+              <span id="mValLabel" class="mono font-bold text-cyan-300">6</span>
+            </div>
+            <input id="mSlider" type="range" min="0" max="12" step="1" value="6" oninput="updateQuantum()" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-amber-300">🔬 ผลการคำนวณสมการของบรัส (Brus Equation) และ SWCNT</h3>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">แถบพลังงาน E_g(R)</div>
+            <div id="valEg" class="text-base font-bold text-emerald-400 mono mt-0.5">2.32 eV</div>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">พลังงานกักขัง ΔE_conf</div>
+            <div id="valDeltaE" class="text-base font-bold text-cyan-300 mono mt-0.5">+0.58 eV</div>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">โครงสร้างท่อ (n, m)</div>
+            <div id="valCNTType" class="text-sm font-bold text-amber-300 mt-0.5">(6,6) Armchair</div>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">สมบัติทางไฟฟ้า CNT</div>
+            <div id="valCNTElec" class="text-sm font-bold text-emerald-400 mt-0.5">ตัวนำโลหะ (n−m = 3k)</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 p-3 rounded-xl border-l-4 border-emerald-400 text-xs space-y-1">
+          <div class="font-bold text-emerald-300">สมการของบรัส (Effective Mass Approximation):</div>
+          <div class="mono text-amber-300 text-center py-1 bg-slate-900 rounded">
+            E_g(R) = E_g(bulk) + [h² / (8 R²)]·(1/m_e* + 1/m_h*) − 1.8 e² / (4πε_rε_0 R)
+          </div>
+          <p class="text-slate-300">
+            สำหรับท่อนาโนคาร์บอนผนังเดี่ยว (SWCNT) เงื่อนไขสภาพนำไฟฟ้าขึ้นกับเวกเตอร์ไครัล <span class="mono">(n, m)</span>: หาก <span class="mono text-emerald-300">(n − m) mod 3 = 0</span> ท่อจะมีสมบัติเป็นโลหะ (Metallic) มิฉะนั้นจะเป็นสารกึ่งตัวนำ (Semiconducting)
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const vp = document.getElementById('qdViewport');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, vp.clientWidth / vp.clientHeight, 0.1, 1000);
+    camera.position.set(0, 4, 16);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    vp.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+    const glowLight = new THREE.PointLight(0x10b981, 2.5, 35);
+    glowLight.position.set(5, 8, 10);
+    scene.add(glowLight);
+
+    const mainGroup = new THREE.Group();
+    scene.add(mainGroup);
+    let currentMode = 'QD';
+
+    function wavelengthToRGBHex(wl) {
+      let r = 0, g = 0, b = 0;
+      if (wl >= 440 && wl < 490) { r = 0; g = (wl - 440) / 50; b = 1; }
+      else if (wl >= 490 && wl < 510) { r = 0; g = 1; b = -(wl - 510) / 20; }
+      else if (wl >= 510 && wl < 580) { r = (wl - 510) / 70; g = 1; b = 0; }
+      else if (wl >= 580 && wl < 645) { r = 1; g = -(wl - 645) / 65; b = 0; }
+      else if (wl >= 645) { r = 1; g = 0; b = 0; }
+      else { r = 0.3; g = 0.2; b = 1.0; }
+      return (Math.round(r * 255) << 16) | (Math.round(g * 255) << 8) | Math.round(b * 255);
+    }
+
+    function buildGeometry(R, colorHex, n, m) {
+      while (mainGroup.children.length > 0) mainGroup.remove(mainGroup.children[0]);
+      if (currentMode === 'QD') {
+        const scale = R / 2.6;
+        const coreGeom = new THREE.IcosahedronGeometry(2.2 * scale, 2);
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: colorHex,
+          emissive: colorHex,
+          emissiveIntensity: 0.45,
+          roughness: 0.2,
+          metalness: 0.3
+        });
+        const core = new THREE.Mesh(coreGeom, coreMat);
+        const wire = new THREE.LineSegments(
+          new THREE.EdgesGeometry(coreGeom),
+          new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 })
+        );
+        core.add(wire);
+        mainGroup.add(core);
+      } else if (currentMode === 'CNT') {
+        const radius = 0.35 * Math.sqrt(n*n + n*m + m*m);
+        const atomGeom = new THREE.SphereGeometry(0.24, 14, 14);
+        const isMetal = (n - m) % 3 === 0;
+        const atomMat = new THREE.MeshStandardMaterial({
+          color: isMetal ? 0x38bdf8 : 0xfacc15,
+          metalness: 0.7,
+          roughness: 0.25
+        });
+        const rings = 10, perRing = Math.max(6, n + m);
+        for (let r = -rings/2; r <= rings/2; r++) {
+          for (let j = 0; j < perRing; j++) {
+            const angle = (j / perRing) * Math.PI * 2 + (r * 0.25);
+            const atom = new THREE.Mesh(atomGeom, atomMat);
+            atom.position.set(Math.cos(angle) * radius * 0.7, r * 0.75, Math.sin(angle) * radius * 0.7);
+            mainGroup.add(atom);
+          }
+        }
+      } else {
+        const atomGeom = new THREE.SphereGeometry(0.25, 14, 14);
+        const atomMat = new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.6, roughness: 0.3 });
+        for (let gx = -4; gx <= 4; gx++) {
+          for (let gz = -4; gz <= 4; gz++) {
+            if ((gx + gz) % 3 === 0) continue;
+            const atom = new THREE.Mesh(atomGeom, atomMat);
+            atom.position.set(gx * 0.9, Math.sin(gx * 0.5 + gz * 0.5) * 0.2, gz * 0.9);
+            mainGroup.add(atom);
+          }
+        }
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      ['btnQD', 'btnCNT', 'btnGRA'].forEach(id => {
+        document.getElementById(id).className = 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold';
+      });
+      document.getElementById('btn' + mode).className = 'px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold';
+      updateQuantum();
+    }
+
+    function updateQuantum() {
+      const R = parseFloat(document.getElementById('radiusSlider').value);
+      const n = parseInt(document.getElementById('nSlider').value, 10);
+      const m = parseInt(document.getElementById('mSlider').value, 10);
+
+      document.getElementById('radiusLabel').textContent = `${R.toFixed(2)} nm (D = ${(2*R).toFixed(2)} nm)`;
+      document.getElementById('nValLabel').textContent = n;
+      document.getElementById('mValLabel').textContent = m;
+
+      // CdSe Brus formula: Eg_bulk = 1.74 eV, confinement ~ 3.92 / R^2 eV
+      const Eg_bulk = 1.74;
+      const deltaE = Math.max(0.05, 4.15 / (R * R) - 0.12 / R);
+      const Eg_R = Eg_bulk + deltaE;
+      const wl = 1240.0 / Eg_R;
+      const hex = wavelengthToRGBHex(wl);
+
+      glowLight.color.setHex(hex);
+      document.getElementById('valEg').textContent = `${Eg_R.toFixed(2)} eV`;
+      document.getElementById('valDeltaE').textContent = `+${deltaE.toFixed(2)} eV`;
+      document.getElementById('wavelengthBadge').textContent = `${wl.toFixed(0)} nm`;
+
+      let cntType = `(${n},${m}) Chiral`;
+      if (m === 0) cntType = `(${n},0) Zigzag`;
+      else if (n === m) cntType = `(${n},${m}) Armchair`;
+      document.getElementById('valCNTType').textContent = cntType;
+
+      const isMetal = (n - m) % 3 === 0;
+      const elecEl = document.getElementById('valCNTElec');
+      elecEl.textContent = isMetal ? 'ตัวนำโลหะ (n−m = 3k)' : 'สารกึ่งตัวนำ (Semiconductor)';
+      elecEl.className = isMetal ? 'text-sm font-bold text-cyan-400 mt-0.5' : 'text-sm font-bold text-amber-400 mt-0.5';
+
+      buildGeometry(R, hex, n, m);
+      drawSpectrum(wl, hex);
+    }
+
+    function drawSpectrum(peakWl, hex) {
+      const c = document.getElementById('specCanvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const minWl = 420, maxWl = 680;
+      const colorStr = '#' + hex.toString(16).padStart(6, '0');
+
+      ctx.beginPath();
+      ctx.strokeStyle = colorStr;
+      ctx.lineWidth = 3;
+      for (let px = 50; px <= W - 20; px++) {
+        const wl = minWl + ((px - 50) / (W - 70)) * (maxWl - minWl);
+        const yVal = Math.exp(-Math.pow(wl - peakWl, 2) / (2 * 16 * 16));
+        const py = (H - 30) - yVal * (H - 55);
+        if (px === 50) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px JetBrains Mono';
+      for (let w = 450; w <= 650; w += 50) {
+        const tx = 50 + ((w - minWl) / (maxWl - minWl)) * (W - 70);
+        ctx.fillText(`${w} nm`, tx - 18, H - 10);
+      }
+      ctx.fillStyle = colorStr;
+      ctx.fillText(`λ_em = ${peakWl.toFixed(1)} nm (E_g = ${(1240/peakWl).toFixed(2)} eV)`, 60, 26);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      mainGroup.rotation.y += 0.006;
+      mainGroup.rotation.x = Math.sin(Date.now() * 0.001) * 0.15;
+      renderer.render(scene, camera);
+    }
+
+    updateQuantum();
+    animate();
+  </script>
+</body>
+</html>
+

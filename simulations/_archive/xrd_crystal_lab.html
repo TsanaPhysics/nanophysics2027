@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D XRD Crystal Structure & Bragg-Scherrer Simulator | 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background: radial-gradient(circle at top right, #0f172a 0%, #090d16 55%, #020617 100%);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    input[type="range"] { accent-color: #38bdf8; cursor: pointer; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-semibold border border-slate-700 transition">
+          ← กลับสู่หน้าหลัก (Main Portal)
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-bold rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">WEEK 09 • CLO 2</span>
+            <h1 class="text-base md:text-lg font-bold text-white">
+              3D XRD Crystal Lattice, Bragg's Law & Scherrer Nanocrystal Simulator
+            </h1>
+          </div>
+          <p class="text-xs text-slate-400">
+            รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ | ผู้สอน: ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา — คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="exportSnapshot()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition">
+          📸 Capture PNG
+        </button>
+        <button onclick="exportSTL()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+          🧊 Export Binary STL (3D Print)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- Left 7 Cols: 3D WebGL Viewport + XRD Peak Broadening Canvas -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col relative">
+        <div class="p-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-900/70">
+          <div class="flex items-center gap-2">
+            <button onclick="setLattice('FCC_Au')" id="btnFCC" class="px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950">Au (FCC) a = 0.408 nm</button>
+            <button onclick="setLattice('ZnO')" id="btnZnO" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">ZnO (Nanocrystal) a = 0.325 nm</button>
+            <button onclick="setLattice('BCC_Fe')" id="btnBCC" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">α-Fe (BCC) a = 0.287 nm</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="triggerExplode()" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs hover:bg-amber-500/30">💥 Explode</button>
+            <button onclick="triggerReassemble()" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs hover:bg-emerald-500/30">🧲 Reassemble</button>
+          </div>
+        </div>
+
+        <div id="threeViewport" class="w-full h-[360px] relative cursor-grab active:cursor-grabbing">
+          <div class="absolute top-3 left-3 z-10 bg-slate-950/85 border border-slate-800 rounded-xl px-3 py-2 text-xs space-y-1 pointer-events-none">
+            <div class="font-bold text-cyan-400">กฎการเลี้ยวเบนของแบรกก์ (Bragg's Law): 2d_hkl sin θ = nλ</div>
+            <div class="text-slate-300">แหล่งกำเนิดรังสีเอกซ์ Cu-Kα: <span class="mono text-amber-300">λ = 0.15406 nm</span></div>
+            <div class="text-slate-300" id="braggStatusText">สถานะ: เลือกมุม θ เพื่อให้เกิดการแทรกสอดแบบเสริม (Constructive)</div>
+          </div>
+          <div class="absolute bottom-3 right-3 z-10 bg-slate-950/85 border border-cyan-500/40 rounded-xl px-3 py-2 text-right pointer-events-none">
+            <div class="text-[11px] text-slate-400">ความต่างเฟส (Path Difference 2d sin θ)</div>
+            <div id="pathDiffBadge" class="text-base font-bold text-cyan-300 mono">0.154 nm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2D XRD Diffractogram & Scherrer Broadening Visualizer -->
+      <div class="glass-card rounded-2xl p-4 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-cyan-300">📈 กราฟจำลองสเปกตรัมการเลี้ยวเบนรังสีเอกซ์ (XRD Pattern) และการขยายกว้างของพีคตามสมการเชอร์เรอร์</h2>
+          <span class="text-xs mono text-amber-300" id="fwhmReadout">FWHM β = 0.85° (0.0148 rad)</span>
+        </div>
+        <canvas id="xrdCanvas" width="720" height="210" class="w-full h-[190px] bg-slate-950 rounded-xl border border-slate-800"></canvas>
+      </div>
+    </section>
+
+    <!-- Right 5 Cols: Controls, Scherrer Calculator & Theory -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <h2 class="text-sm font-bold text-white border-b border-slate-800 pb-2">🎛️ แผงควบคุมพารามิเตอร์ผลึกนาโนและรังสีเอกซ์</h2>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">ระนาบผลึกดัชนีมิลเลอร์ (Miller Indices hkl):</span>
+            <span id="hklLabel" class="mono font-bold text-cyan-300">(111)</span>
+          </div>
+          <select id="hklSelect" onchange="updateSimulation()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+            <option value="1,1,1" selected>ระนาบ (111) — ระนาบหนาแน่นสุดใน FCC</option>
+            <option value="2,0,0">ระนาบ (200) — ขอบลูกบาศก์</option>
+            <option value="2,2,0">ระนาบ (220) — แนวทแยงหน้า</option>
+            <option value="3,1,1">ระนาบ (311) — ระนาบลำดับสูง</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">ขนาดเกรนผลึกนาโนเฉลี่ย (Crystallite Size, D):</span>
+            <span id="sizeDLabel" class="mono font-bold text-emerald-400">10.0 nm</span>
+          </div>
+          <input id="sizeDSlider" type="range" min="2" max="80" step="0.5" value="10" oninput="updateSimulation()" class="w-full" />
+          <div class="flex justify-between text-[10px] text-slate-500 mt-0.5">
+            <span>2 nm (Quantum Dot / พีคกว้างมาก)</span>
+            <span>80 nm (เข้าใกล้ Bulk / พีคแคบแหลม)</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">มุมตกกระทบรังสีเอกซ์ θ (Bragg Angle):</span>
+            <span id="thetaLabel" class="mono font-bold text-amber-300">19.09° (2θ = 38.18°)</span>
+          </div>
+          <input id="thetaSlider" type="range" min="10" max="45" step="0.05" value="19.09" oninput="updateSimulation()" class="w-full" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="snapToBraggAngle()" class="px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition">
+            🎯 ล็อกมุมแบรกก์พอดี (Snap θ_B)
+          </button>
+          <button onclick="toggleWireframe()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">
+            🕸️ สลับเส้นขอบแลตทิซ
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Physics Metrics Table -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-amber-300">📊 ผลการคำนวณเชิงฟิสิกส์ (Bragg & Scherrer Equations)</h3>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">ระยะห่างระนาบผลึก d_hkl</div>
+            <div id="valDhkl" class="text-base font-bold text-white mono mt-0.5">0.2355 nm</div>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">มุมเลี้ยวเบนแบรกก์ 2θ_B</div>
+            <div id="val2ThetaB" class="text-base font-bold text-cyan-400 mono mt-0.5">38.18°</div>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">ความกว้างครึ่งพีค β (FWHM)</div>
+            <div id="valBeta" class="text-base font-bold text-amber-400 mono mt-0.5">0.840°</div>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">ขนาดผลึกคำนวณ D (K=0.9)</div>
+            <div id="valScherrerD" class="text-base font-bold text-emerald-400 mono mt-0.5">10.00 nm</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 p-3 rounded-xl border-l-4 border-cyan-400 text-xs space-y-1.5">
+          <div class="font-bold text-cyan-300">สมการของเชอร์เรอร์ (Scherrer Equation):</div>
+          <div class="mono text-amber-300 text-sm text-center py-1 bg-slate-900 rounded-lg">
+            D = (K · λ) / (β · cos θ)
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            เมื่อผลึกมีขนาดเล็กลงในระดับนาโน (<span class="mono text-emerald-300">D &lt; 50 nm</span>) จำนวนระนาบอะตอมที่ร่วมแทรกสอดแบบทำลายที่มุมใกล้เคียง <span class="mono">θ_B</span> มีไม่เพียงพอ ทำให้พีคการเลี้ยวเบนขยายกว้างขึ้น (<span class="mono text-amber-300">β</span> เพิ่มขึ้นแปรผกผันกับ <span class="mono text-emerald-300">D</span>)
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const LAMBDA = 0.15406; // Cu K-alpha (nm)
+    const K_SCHERRER = 0.9;
+    let currentMaterial = { name: 'Au (FCC)', type: 'FCC', a: 0.408, color: 0xfacc15 };
+    let showEdges = true;
+    let isExploded = false;
+
+    // Three.js Scene Setup
+    const container = document.getElementById('threeViewport');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+    camera.position.set(16, 14, 20);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+    scene.add(ambientLight);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+    dirLight.position.set(15, 25, 20);
+    scene.add(dirLight);
+
+    const latticeGroup = new THREE.Group();
+    scene.add(latticeGroup);
+    const beamGroup = new THREE.Group();
+    scene.add(beamGroup);
+
+    let atoms = [];
+
+    function buildCrystalLattice() {
+      while (latticeGroup.children.length > 0) latticeGroup.remove(latticeGroup.children[0]);
+      atoms = [];
+      const spacing = 2.6;
+      const cells = 2;
+      const sphereGeom = new THREE.SphereGeometry(0.42, 20, 20);
+      const mat = new THREE.MeshStandardMaterial({
+        color: currentMaterial.color,
+        roughness: 0.25,
+        metalness: 0.75
+      });
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 });
+
+      const basis = [[0,0,0]];
+      if (currentMaterial.type === 'FCC') {
+        basis.push([0.5,0.5,0], [0.5,0,0.5], [0,0.5,0.5]);
+      } else if (currentMaterial.type === 'BCC') {
+        basis.push([0.5,0.5,0.5]);
+      } else {
+        basis.push([0.5,0.5,0], [0.33,0.66,0.5]);
+      }
+
+      for (let ix = -1; ix < cells; ix++) {
+        for (let iy = -1; iy < cells; iy++) {
+          for (let iz = -1; iz < cells; iz++) {
+            basis.forEach(b => {
+              const px = (ix + b[0] - 0.25) * spacing;
+              const py = (iy + b[1] - 0.25) * spacing;
+              const pz = (iz + b[2] - 0.25) * spacing;
+              const mesh = new THREE.Mesh(sphereGeom, mat);
+              mesh.position.set(px, py, pz);
+              mesh.userData.origPos = new THREE.Vector3(px, py, pz);
+              mesh.userData.vel = new THREE.Vector3(
+                (Math.random() - 0.5) * 14,
+                (Math.random() - 0.5) * 14,
+                (Math.random() - 0.5) * 14
+              );
+              if (showEdges) {
+                const edges = new THREE.LineSegments(new THREE.EdgesGeometry(sphereGeom), edgeMat);
+                mesh.add(edges);
+              }
+              latticeGroup.add(mesh);
+              atoms.push(mesh);
+            });
+          }
+        }
+      }
+
+      // Add Bragg crystallographic planes
+      const planeGeom = new THREE.PlaneGeometry(9, 9);
+      const planeMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.22
+      });
+      [-2.2, 0, 2.2].forEach(yPos => {
+        const p = new THREE.Mesh(planeGeom, planeMat);
+        p.rotation.x = Math.PI / 2;
+        p.position.y = yPos;
+        latticeGroup.add(p);
+      });
+    }
+
+    function updateXRayBeams(thetaDeg, isConstructive) {
+      while (beamGroup.children.length > 0) beamGroup.remove(beamGroup.children[0]);
+      const rad = thetaDeg * Math.PI / 180;
+      const beamColor = isConstructive ? 0x10b981 : 0xf43f5e;
+      const mat = new THREE.LineBasicMaterial({ color: beamColor, linewidth: 3 });
+
+      [-1.1, 1.1].forEach(offsetY => {
+        const start = new THREE.Vector3(-9 * Math.cos(rad), offsetY + 9 * Math.sin(rad), 0);
+        const mid = new THREE.Vector3(0, offsetY, 0);
+        const end = new THREE.Vector3(9 * Math.cos(rad), offsetY + 9 * Math.sin(rad), 0);
+        const geom = new THREE.BufferGeometry().setFromPoints([start, mid, end]);
+        beamGroup.add(new THREE.Line(geom, mat));
+      });
+    }
+
+    function getHKL() {
+      return document.getElementById('hklSelect').value.split(',').map(Number);
+    }
+
+    function updateSimulation() {
+      const [h, k, l] = getHKL();
+      document.getElementById('hklLabel').textContent = `(${h}${k}${l})`;
+      const d_hkl = currentMaterial.a / Math.sqrt(h*h + k*k + l*l);
+      const sinThetaB = Math.min(0.99, LAMBDA / (2 * d_hkl));
+      const thetaB_rad = Math.asin(sinThetaB);
+      const thetaB_deg = thetaB_rad * 180 / Math.PI;
+
+      const D_nm = parseFloat(document.getElementById('sizeDSlider').value);
+      const thetaUser_deg = parseFloat(document.getElementById('thetaSlider').value);
+      const thetaUser_rad = thetaUser_deg * Math.PI / 180;
+
+      document.getElementById('sizeDLabel').textContent = `${D_nm.toFixed(1)} nm`;
+      document.getElementById('thetaLabel').textContent = `${thetaUser_deg.toFixed(2)}° (2θ = ${(thetaUser_deg*2).toFixed(2)}°)`;
+
+      const beta_rad = (K_SCHERRER * LAMBDA) / (D_nm * Math.cos(thetaB_rad));
+      const beta_deg = beta_rad * 180 / Math.PI;
+
+      const pathDiff = 2 * d_hkl * Math.sin(thetaUser_rad);
+      const isConstructive = Math.abs(thetaUser_deg - thetaB_deg) < 0.6;
+
+      document.getElementById('valDhkl').textContent = `${d_hkl.toFixed(4)} nm`;
+      document.getElementById('val2ThetaB').textContent = `${(2 * thetaB_deg).toFixed(2)}°`;
+      document.getElementById('valBeta').textContent = `${beta_deg.toFixed(3)}°`;
+      document.getElementById('valScherrerD').textContent = `${D_nm.toFixed(2)} nm`;
+      document.getElementById('pathDiffBadge').textContent = `${pathDiff.toFixed(4)} nm`;
+      document.getElementById('fwhmReadout').textContent = `FWHM β = ${beta_deg.toFixed(3)}° (${beta_rad.toFixed(4)} rad)`;
+
+      const statusEl = document.getElementById('braggStatusText');
+      if (isConstructive) {
+        statusEl.innerHTML = `<span class="text-emerald-400 font-bold">✓ แทรกสอดแบบเสริม (Bragg Peak Match! 2d sin θ = λ)</span>`;
+      } else {
+        statusEl.innerHTML = `<span class="text-rose-400">✗ นอกเงื่อนไขแบรกก์ (|θ - θ_B| = ${Math.abs(thetaUser_deg - thetaB_deg).toFixed(2)}°)</span>`;
+      }
+
+      updateXRayBeams(thetaUser_deg, isConstructive);
+      drawXRDPattern(2 * thetaB_deg, beta_deg, 2 * thetaUser_deg);
+    }
+
+    function snapToBraggAngle() {
+      const [h, k, l] = getHKL();
+      const d_hkl = currentMaterial.a / Math.sqrt(h*h + k*k + l*l);
+      const thetaB_deg = Math.asin(Math.min(0.99, LAMBDA / (2 * d_hkl))) * 180 / Math.PI;
+      document.getElementById('thetaSlider').value = thetaB_deg.toFixed(2);
+      updateSimulation();
+    }
+
+    function setLattice(key) {
+      ['btnFCC', 'btnZnO', 'btnBCC'].forEach(id => {
+        document.getElementById(id).className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700';
+      });
+      if (key === 'FCC_Au') {
+        currentMaterial = { name: 'Au (FCC)', type: 'FCC', a: 0.408, color: 0xfacc15 };
+        document.getElementById('btnFCC').className = 'px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950';
+      } else if (key === 'ZnO') {
+        currentMaterial = { name: 'ZnO', type: 'ZnO', a: 0.325, color: 0x38bdf8 };
+        document.getElementById('btnZnO').className = 'px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950';
+      } else {
+        currentMaterial = { name: 'α-Fe (BCC)', type: 'BCC', a: 0.287, color: 0xf97316 };
+        document.getElementById('btnBCC').className = 'px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950';
+      }
+      buildCrystalLattice();
+      snapToBraggAngle();
+    }
+
+    function drawXRDPattern(peak2Theta, fwhmDeg, cursor2Theta) {
+      const canvas = document.getElementById('xrdCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Grid
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let x = 50; x < W - 20; x += 60) {
+        ctx.beginPath(); ctx.moveTo(x, 15); ctx.lineTo(x, H - 30); ctx.stroke();
+      }
+
+      const min2T = 20, max2T = 90;
+      const sigma = Math.max(0.18, fwhmDeg / 2.355);
+
+      // Draw Gaussian/Lorentzian Pseudo-Voigt XRD Curve
+      ctx.beginPath();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      for (let px = 50; px <= W - 20; px++) {
+        const twoTheta = min2T + ((px - 50) / (W - 70)) * (max2T - min2T);
+        const diff = twoTheta - peak2Theta;
+        const intensity = Math.exp(-(diff * diff) / (2 * sigma * sigma));
+        const py = (H - 32) - intensity * (H - 60);
+        if (px === 50) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Cursor line for current user 2theta
+      const cursorX = 50 + ((cursor2Theta - min2T) / (max2T - min2T)) * (W - 70);
+      ctx.strokeStyle = '#facc15';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(cursorX, 15); ctx.lineTo(cursorX, H - 30); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Labels
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px JetBrains Mono';
+      for (let t = 20; t <= 90; t += 10) {
+        const tx = 50 + ((t - min2T) / (max2T - min2T)) * (W - 70);
+        ctx.fillText(`${t}°`, tx - 10, H - 10);
+      }
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText(`Peak 2θ_B = ${peak2Theta.toFixed(2)}°`, 60, 28);
+    }
+
+    function triggerExplode() { isExploded = true; }
+    function triggerReassemble() { isExploded = false; }
+    function toggleWireframe() { showEdges = !showEdges; buildCrystalLattice(); }
+
+    // Mouse Drag Orbit
+    let isDragging = false, prevX = 0, prevY = 0;
+    container.addEventListener('mousedown', e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    window.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      latticeGroup.rotation.y += (e.clientX - prevX) * 0.01;
+      latticeGroup.rotation.x += (e.clientY - prevY) * 0.01;
+      prevX = e.clientX; prevY = e.clientY;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!isDragging) latticeGroup.rotation.y += 0.003;
+      atoms.forEach(a => {
+        const target = isExploded ? a.userData.origPos.clone().add(a.userData.vel) : a.userData.origPos;
+        a.position.lerp(target, 0.08);
+      });
+      renderer.render(scene, camera);
+    }
+
+    function exportSnapshot() {
+      renderer.render(scene, camera);
+      const link = document.createElement('a');
+      link.download = 'XRD_Crystal_3D_4014971.png';
+      link.href = renderer.domElement.toDataURL('image/png');
+      link.click();
+    }
+
+    function exportSTL() {
+      let triangles = [];
+      atoms.forEach(mesh => {
+        const geom = mesh.geometry.clone();
+        geom.applyMatrix4(mesh.matrixWorld);
+        const pos = geom.attributes.position;
+        const index = geom.index;
+        if (index) {
+          for (let i = 0; i < index.count; i += 3) {
+            triangles.push([
+              new THREE.Vector3().fromBufferAttribute(pos, index.getX(i)),
+              new THREE.Vector3().fromBufferAttribute(pos, index.getX(i+1)),
+              new THREE.Vector3().fromBufferAttribute(pos, index.getX(i+2))
+            ]);
+          }
+        }
+      });
+      const buffer = new ArrayBuffer(84 + triangles.length * 50);
+      const view = new DataView(buffer);
+      view.setUint32(80, triangles.length, true);
+      let offset = 84;
+      triangles.forEach(tri => {
+        [0,0,0, tri[0].x, tri[0].y, tri[0].z, tri[1].x, tri[1].y, tri[1].z, tri[2].x, tri[2].y, tri[2].z].forEach((val, idx) => {
+          view.setFloat32(offset + idx * 4, val, true);
+        });
+        view.setUint16(offset + 48, 0, true);
+        offset += 50;
+      });
+      const blob = new Blob([buffer], { type: 'application/octet-stream' });
+      const link = document.createElement('a');
+      link.download = 'Nanocrystal_Lattice_4014971.stl';
+      link.href = URL.createObjectURL(blob);
+      link.click();
+    }
+
+    buildCrystalLattice();
+    updateSimulation();
+    animate();
+  </script>
+</body>
+</html>
+

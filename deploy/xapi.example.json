@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "endpoint": "https://lrs.example.ac.th/xapi",
+  "username": "LRS_KEY",
+  "password": "LRS_SECRET",
+  "account_home": "https://www.rbru.ac.th",
+  "activity_base": "https://chewa.rbru.ac.th/nanophysics/simulations/nanolab3d/"
+}

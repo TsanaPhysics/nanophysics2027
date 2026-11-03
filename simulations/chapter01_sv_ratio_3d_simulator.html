@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Nanoscale S/V Ratio & Surface Physics Simulator | 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</title>
+  <link rel="stylesheet" href="../assets/css/tailwind.pages.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/LINESeedSansTH/LINESeedSansTH.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'LINE Seed Sans TH', 'IBM Plex Sans Thai', sans-serif;
+      background: radial-gradient(circle at top right, #132238 0%, #090d16 55%, #05080f 100%);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    input[type="range"] {
+      accent-color: #eab308;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+      color: #0f172a;
+      font-weight: 700;
+      border-color: #fde047;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #052e16;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-yellow-500 to-emerald-500 flex items-center justify-center text-slate-950 font-bold text-lg shadow-lg">
+          S/V
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">4014971</span>
+            <h1 class="text-base md:text-lg font-bold text-white tracking-tight">
+              ห้องปฏิบัติการจำลอง 3 มิติ: อัตราส่วนพื้นที่ผิวต่อปริมาตร ($S/V$) และฟิสิกส์พื้นผิวระดับนาโน
+            </h1>
+          </div>
+          <p class="text-xs text-slate-400">
+            รายวิชานาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology) | ผู้รับผิดชอบรายวิชาและผู้สอน: ผศ.ดร.ชีวะ ทัศนา — มหาวิทยาลัยราชภัฏรำไพพรรณี
+          </p>
+        </div>
+      </div>
+
+      <!-- Material Selector -->
+      <div class="flex items-center gap-2">
+        <label class="text-xs text-slate-400">วัสดุจำลอง:</label>
+        <select id="materialSelect" class="bg-slate-900 border border-slate-700 text-slate-100 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-amber-400">
+          <option value="Au" selected>ทองคำบริสุทธิ์ (Au) — γ = 1.50 J/m², dₐ = 0.288 nm</option>
+          <option value="Ag">เงินบริสุทธิ์ (Ag) — γ = 1.25 J/m², dₐ = 0.289 nm</option>
+          <option value="ZnO">ซิงก์ออกไซด์ (ZnO) — γ = 0.90 J/m², dₐ = 0.325 nm</option>
+          <option value="Si">ซิลิคอนผลึก (Si) — γ = 1.24 J/m², dₐ = 0.235 nm</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- Left / Center Column: 3D WebGL Viewport + Visual Controls (7 cols) -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col relative">
+        <!-- Mode Switcher Bar -->
+        <div class="p-3 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 bg-slate-900/60">
+          <div class="flex items-center gap-2">
+            <button id="btnModeCube" onclick="switch3DMode('cube')" class="mode-btn active text-xs px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-200 transition">
+              1) โหมดผ่าแบ่งลูกบาศก์ 3 มิติ (Subdivision)
+            </button>
+            <button id="btnModeCluster" onclick="switch3DMode('cluster')" class="mode-btn text-xs px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-200 transition">
+              2) โหมดคลัสเตอร์อะตอมนาโน (Core-Shell Atoms)
+            </button>
+          </div>
+          <span class="text-[11px] text-slate-400">ลากเมาส์เพื่อหมุน 360° • เลื่อนล้อเมาส์เพื่อซูม</span>
+        </div>
+
+        <!-- 3D Canvas Container -->
+        <div id="threeContainer" class="w-full h-[380px] md:h-[430px] relative cursor-grab active:cursor-grabbing">
+          <!-- Floating Legend Overlay -->
+          <div id="legendOverlay" class="absolute top-3 left-3 z-10 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 text-xs space-y-1 pointer-events-none">
+            <div class="font-semibold text-amber-300" id="legendTitle">การผ่าแบ่งลูกบาศก์ปริมาตรคงที่ V₀ = 1 cm³</div>
+            <div class="flex items-center gap-2 text-slate-300" id="legendItem1">
+              <span class="w-3 h-3 rounded-sm inline-block bg-amber-400"></span> พื้นผิวเดิมด้านนอก (Original Outer Surface)
+            </div>
+            <div class="flex items-center gap-2 text-slate-300" id="legendItem2">
+              <span class="w-3 h-3 rounded-sm inline-block bg-cyan-400"></span> พื้นผิวใหม่ที่ถูกเปิดออกด้านใน (Newly Exposed Surface)
+            </div>
+          </div>
+
+          <!-- Floating Live Badge -->
+          <div class="absolute bottom-3 right-3 z-10 bg-slate-950/85 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-right pointer-events-none">
+            <div class="text-[11px] text-slate-400">พื้นที่ผิวรวมเพิ่มขึ้นเทียบกับก้อนเริ่มต้น</div>
+            <div id="areaMultiplierBadge" class="text-lg font-bold text-emerald-400 mono">× 1 เท่า</div>
+          </div>
+        </div>
+
+        <!-- Sub-controls specific to current 3D Mode -->
+        <div id="cubeControls" class="p-3.5 bg-slate-900/80 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300 font-medium">จำนวนการผ่าแบ่งต่อด้าน (n × n × n):</span>
+              <span id="subdivLabel" class="mono text-amber-400 font-semibold">n = 2 (8 ก้อนย่อย)</span>
+            </div>
+            <input id="subdivSlider" type="range" min="1" max="7" step="1" value="2" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300 font-medium">ระยะแยกชิ้นส่วนดูพื้นผิวด้านใน (Explode View):</span>
+              <span id="explodeLabel" class="mono text-cyan-400 font-semibold">35%</span>
+            </div>
+            <input id="explodeSlider" type="range" min="0" max="100" step="1" value="35" class="w-full" />
+          </div>
+        </div>
+
+        <div id="clusterControls" class="hidden p-3.5 bg-slate-900/80 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-300 font-medium">เส้นผ่านศูนย์กลางคลัสเตอร์ 3 มิติที่แสดงผล:</span>
+              <span id="clusterDiaLabel" class="mono text-amber-400 font-semibold">3.0 nm</span>
+            </div>
+            <input id="clusterDiaSlider" type="range" min="1.2" max="6.0" step="0.2" value="3.0" class="w-full" />
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
+              <input id="cutawayToggle" type="checkbox" checked class="rounded border-slate-600 text-emerald-500 focus:ring-0 w-4 h-4" />
+              ผ่าซีกแสดงอะตอมแกนกลาง (Cross-Section Cutaway)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-World Analogy Banner -->
+      <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-400 flex items-center justify-between gap-4">
+        <div>
+          <div class="text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-0.5">
+            ภาพเปรียบเทียบพื้นที่ผิวรวมเชิงประจักษ์ (ลูกบาศก์ตั้งต้น 1 cm³)
+          </div>
+          <p id="analogyText" class="text-sm md:text-base text-slate-100 font-medium">
+            พื้นที่ผิวรวม 6.00 cm² — เทียบเท่าขนาดหน้าตัดของเหรียญกษาปณ์หรือลูกเต๋าขนาดเล็ก 1 ลูก
+          </p>
+        </div>
+        <div id="regimeBadge" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
+          Macroscale
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Logarithmic Nanoscale Calculator + Live Graph (5 cols) -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- Logarithmic Scale Controller matching Lab Sheet Table 1.1 -->
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-amber-300">ตัวควบคุมมาตราส่วนลอการิทึม (1 cm → 1 nm)</h2>
+          <span id="currentSizeDisplay" class="mono text-sm font-bold px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            L = 10.0 nm
+          </span>
+        </div>
+
+        <input id="logSizeSlider" type="range" min="-9" max="-2" step="0.02" value="-8" class="w-full" />
+        <div class="flex justify-between text-[11px] text-slate-400 mono">
+          <span>1 nm (10⁻⁹ m)</span>
+          <span>100 nm</span>
+          <span>10 μm</span>
+          <span>1 mm</span>
+          <span>1 cm (10⁻² m)</span>
+        </div>
+
+        <!-- Quick Presets matching Table 1.1 in Word Lab Sheet -->
+        <div>
+          <div class="text-[11px] text-slate-400 mb-1.5">ปุ่มลัดตามตารางบันทึกผลที่ 1.1 ในใบงานปฏิบัติการ:</div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+            <button onclick="setLogPreset(-2, this)" class="preset-btn text-xs py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-amber-400 transition">1 cm</button>
+            <button onclick="setLogPreset(-3, this)" class="preset-btn text-xs py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-amber-400 transition">1 mm</button>
+            <button onclick="setLogPreset(-5, this)" class="preset-btn text-xs py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-amber-400 transition">10 μm</button>
+            <button onclick="setLogPreset(-7, this)" class="preset-btn text-xs py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-amber-400 transition">100 nm</button>
+            <button onclick="setLogPreset(-8, this)" class="preset-btn active text-xs py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-amber-400 transition">10 nm</button>
+            <button onclick="setLogPreset(-8.69897, this)" class="preset-btn text-xs py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:border-amber-400 transition">2 nm</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Physics KPI Readout Cards -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="glass-card rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">จำนวนอนุภาคทั้งหมด (N)</div>
+          <div id="kpiN" class="mono text-base font-bold text-white mt-0.5">1.00 × 10¹⁸</div>
+          <div class="text-[10px] text-slate-500">อนุภาค (จาก V₀ = 1 cm³)</div>
+        </div>
+        <div class="glass-card rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">อัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V)</div>
+          <div id="kpiSV" class="mono text-base font-bold text-cyan-400 mt-0.5">6.00 × 10⁸ m⁻¹</div>
+          <div class="text-[10px] text-slate-500">สมการ S/V = 6 / L</div>
+        </div>
+        <div class="glass-card rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">พื้นที่ผิวรวมทั้งหมด (S_total)</div>
+          <div id="kpiStotal" class="mono text-base font-bold text-emerald-400 mt-0.5">6.00 × 10² m²</div>
+          <div id="kpiStotalCm" class="text-[10px] text-slate-500">= 6,000,000 cm²</div>
+        </div>
+        <div class="glass-card rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">พลังงานอิสระพื้นผิวรวม (E_s)</div>
+          <div id="kpiEs" class="mono text-base font-bold text-amber-300 mt-0.5">9.00 × 10² J</div>
+          <div class="text-[10px] text-slate-500">E_s = γ · S_total</div>
+        </div>
+        <div class="glass-card rounded-xl p-3 border-amber-500/30">
+          <div class="text-[11px] text-slate-400">สัดส่วนอะตอมพื้นผิว (f_s)</div>
+          <div id="kpiFs" class="mono text-base font-bold text-amber-400 mt-0.5">16.30 %</div>
+          <div class="text-[10px] text-slate-500">N_surface / N_total</div>
+        </div>
+        <div class="glass-card rounded-xl p-3 border-rose-500/30">
+          <div class="text-[11px] text-slate-400">จุดหลอมเหลวประมาณค่า (T_m)</div>
+          <div id="kpiTm" class="mono text-base font-bold text-rose-400 mt-0.5">910 °C</div>
+          <div id="kpiTmBulk" class="text-[10px] text-slate-500">เทียบกับ Bulk: 1,064 °C</div>
+        </div>
+      </div>
+
+      <!-- Live 2D Scientific Chart -->
+      <div class="glass-card rounded-2xl p-3.5 flex-1 flex flex-col">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-slate-200">กราฟวิเคราะห์ในช่วงนาโน (1–100 nm): สัดส่วนอะตอมพื้นผิว & จุดหลอมเหลว</span>
+          <span class="text-[10px] text-emerald-400 mono">Live Plot</span>
+        </div>
+        <canvas id="physicsChart" width="520" height="210" class="w-full h-auto rounded-lg bg-slate-950/70 border border-slate-800"></canvas>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. MATERIAL DATABASE
+    // =========================================================================
+    const MATERIALS = {
+      Au: { name: "ทองคำ (Au)", gamma: 1.50, da: 0.288, TmBulkC: 1064.18, alphaNm: 1.15, outerColor: 0xfacc15, innerColor: 0x22d3ee, coreColor: 0x1d4ed8 },
+      Ag: { name: "เงิน (Ag)", gamma: 1.25, da: 0.289, TmBulkC: 961.78, alphaNm: 1.05, outerColor: 0xe2e8f0, innerColor: 0x38bdf8, coreColor: 0x334155 },
+      ZnO: { name: "ซิงก์ออกไซด์ (ZnO)", gamma: 0.90, da: 0.325, TmBulkC: 1975.0, alphaNm: 0.95, outerColor: 0x34d399, innerColor: 0xfde047, coreColor: 0x065f46 },
+      Si: { name: "ซิลิคอน (Si)", gamma: 1.24, da: 0.235, TmBulkC: 1414.0, alphaNm: 1.00, outerColor: 0x818cf8, innerColor: 0x2dd4bf, coreColor: 0x1e1b4b }
+    };
+
+    let currentMatKey = "Au";
+    let mode3D = "cube"; // 'cube' | 'cluster'
+    let logLMeters = -8.0; // 10^-8 m = 10 nm
+
+    const L0 = 1.0e-2; // 1 cm
+    const V0 = 1.0e-6; // 1 cm^3 in m^3
+
+    // =========================================================================
+    // 2. THREE.JS SCENE INITIALIZATION & BUILT-IN ORBIT CONTROLLER
+    // =========================================================================
+    const container = document.getElementById("threeContainer");
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+    let camRadius = 6.2, camTheta = 0.68, camPhi = 1.05;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.62);
+    scene.add(ambientLight);
+
+    const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.95);
+    dirLight1.position.set(6, 9, 7);
+    scene.add(dirLight1);
+
+    const dirLight2 = new THREE.DirectionalLight(0x38bdf8, 0.45);
+    dirLight2.position.set(-6, -4, -5);
+    scene.add(dirLight2);
+
+    // Subtle reference grid
+    const gridHelper = new THREE.GridHelper(8, 16, 0x1e293b, 0x0f172a);
+    gridHelper.position.y = -2.1;
+    scene.add(gridHelper);
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    function updateCameraPosition() {
+      camera.position.x = camRadius * Math.sin(camPhi) * Math.sin(camTheta);
+      camera.position.y = camRadius * Math.cos(camPhi);
+      camera.position.z = camRadius * Math.sin(camPhi) * Math.cos(camTheta);
+      camera.lookAt(0, 0, 0);
+    }
+    updateCameraPosition();
+
+    // Pointer drag & wheel zoom
+    let isDragging = false, prevX = 0, prevY = 0;
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { isDragging = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - prevX;
+      const dy = e.clientY - prevY;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      camTheta -= dx * 0.008;
+      camPhi = Math.max(0.25, Math.min(Math.PI - 0.25, camPhi - dy * 0.008));
+      updateCameraPosition();
+    });
+    renderer.domElement.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      camRadius = Math.max(3.0, Math.min(13.0, camRadius + e.deltaY * 0.004));
+      updateCameraPosition();
+    }, { passive: false });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    // Clear 3D group safely
+    function clearRootGroup() {
+      while (rootGroup.children.length > 0) {
+        const obj = rootGroup.children[0];
+        rootGroup.remove(obj);
+        if (obj.geometry) obj.geometry.dispose();
+        if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+        else if (obj.material) obj.material.dispose();
+      }
+    }
+
+    // =========================================================================
+    // 3. BUILD 3D SUBDIVIDED CUBE (MODE 1)
+    // =========================================================================
+    function buildSubdividedCube() {
+      clearRootGroup();
+      const matInfo = MATERIALS[currentMatKey];
+      const n = parseInt(document.getElementById("subdivSlider").value, 10);
+      const explodePct = parseInt(document.getElementById("explodeSlider").value, 10) / 100.0;
+
+      document.getElementById("subdivLabel").textContent = `n = ${n} (${n*n*n} ก้อนย่อย)`;
+      document.getElementById("explodeLabel").textContent = `${Math.round(explodePct * 100)}%`;
+
+      const baseTotalSize = 2.2;
+      const subSize = baseTotalSize / n;
+      const maxGap = 0.55 / Math.max(1, n * 0.45);
+      const gap = (n === 1) ? 0 : explodePct * maxGap;
+
+      const outerMat = new THREE.MeshStandardMaterial({
+        color: matInfo.outerColor,
+        metalness: 0.55,
+        roughness: 0.28
+      });
+      const innerMat = new THREE.MeshStandardMaterial({
+        color: matInfo.innerColor,
+        metalness: 0.25,
+        roughness: 0.35,
+        emissive: matInfo.innerColor,
+        emissiveIntensity: 0.18
+      });
+
+      const boxGeo = new THREE.BoxGeometry(subSize * 0.97, subSize * 0.97, subSize * 0.97);
+      const offset = (n - 1) / 2.0;
+
+      for (let ix = 0; ix < n; ix++) {
+        for (let iy = 0; iy < n; iy++) {
+          for (let iz = 0; iz < n; iz++) {
+            // Six faces of BoxGeometry: +X, -X, +Y, -Y, +Z, -Z
+            const faceMats = [
+              (ix === n - 1) ? outerMat : innerMat,
+              (ix === 0)     ? outerMat : innerMat,
+              (iy === n - 1) ? outerMat : innerMat,
+              (iy === 0)     ? outerMat : innerMat,
+              (iz === n - 1) ? outerMat : innerMat,
+              (iz === 0)     ? outerMat : innerMat
+            ];
+            const mesh = new THREE.Mesh(boxGeo, faceMats);
+            const step = subSize + gap;
+            mesh.position.set(
+              (ix - offset) * step,
+              (iy - offset) * step,
+              (iz - offset) * step
+            );
+            rootGroup.add(mesh);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. BUILD 3D CORE-SHELL NANOCLUSTER (MODE 2)
+    // =========================================================================
+    function buildAtomCluster() {
+      clearRootGroup();
+      const matInfo = MATERIALS[currentMatKey];
+      const diaNm = parseFloat(document.getElementById("clusterDiaSlider").value);
+      const cutaway = document.getElementById("cutawayToggle").checked;
+      document.getElementById("clusterDiaLabel").textContent = `${diaNm.toFixed(1)} nm`;
+
+      const da = matInfo.da;
+      const radiusNm = diaNm / 2.0;
+      const latticeStep = da * 1.02;
+      const maxIdx = Math.ceil(radiusNm / latticeStep);
+
+      const positionsSurf = [];
+      const positionsCore = [];
+
+      for (let i = -maxIdx; i <= maxIdx; i++) {
+        for (let j = -maxIdx; j <= maxIdx; j++) {
+          for (let k = -maxIdx; k <= maxIdx; k++) {
+            const x = i * latticeStep;
+            const y = j * latticeStep;
+            const z = k * latticeStep;
+            const dist = Math.sqrt(x*x + y*y + z*z);
+            if (dist <= radiusNm) {
+              if (cutaway && x > 0.01 && z > 0.01) continue;
+              if (dist >= radiusNm - da) {
+                positionsSurf.push(x, y, z);
+              } else {
+                positionsCore.push(x, y, z);
+              }
+            }
+          }
+        }
+      }
+
+      // Scale visual cluster nicely to viewport
+      const visualScale = 1.65 / radiusNm;
+      const atomRadius = da * 0.46 * visualScale;
+      const sphereGeo = new THREE.SphereGeometry(atomRadius, 12, 12);
+
+      const surfMat = new THREE.MeshStandardMaterial({
+        color: matInfo.outerColor,
+        metalness: 0.5,
+        roughness: 0.25
+      });
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: matInfo.coreColor,
+        metalness: 0.3,
+        roughness: 0.45
+      });
+
+      const countSurf = positionsSurf.length / 3;
+      const countCore = positionsCore.length / 3;
+
+      if (countSurf > 0) {
+        const instSurf = new THREE.InstancedMesh(sphereGeo, surfMat, countSurf);
+        const dummy = new THREE.Object3D();
+        for (let idx = 0; idx < countSurf; idx++) {
+          dummy.position.set(
+            positionsSurf[idx*3] * visualScale,
+            positionsSurf[idx*3+1] * visualScale,
+            positionsSurf[idx*3+2] * visualScale
+          );
+          dummy.updateMatrix();
+          instSurf.setMatrixAt(idx, dummy.matrix);
+        }
+        rootGroup.add(instSurf);
+      }
+
+      if (countCore > 0) {
+        const instCore = new THREE.InstancedMesh(sphereGeo, coreMat, countCore);
+        const dummy = new THREE.Object3D();
+        for (let idx = 0; idx < countCore; idx++) {
+          dummy.position.set(
+            positionsCore[idx*3] * visualScale,
+            positionsCore[idx*3+1] * visualScale,
+            positionsCore[idx*3+2] * visualScale
+          );
+          dummy.updateMatrix();
+          instCore.setMatrixAt(idx, dummy.matrix);
+        }
+        rootGroup.add(instCore);
+      }
+    }
+
+    function switch3DMode(targetMode) {
+      mode3D = targetMode;
+      document.getElementById("btnModeCube").classList.toggle("active", mode3D === "cube");
+      document.getElementById("btnModeCluster").classList.toggle("active", mode3D === "cluster");
+      document.getElementById("cubeControls").classList.toggle("hidden", mode3D !== "cube");
+      document.getElementById("clusterControls").classList.toggle("hidden", mode3D !== "cluster");
+
+      if (mode3D === "cube") {
+        document.getElementById("legendTitle").textContent = "การผ่าแบ่งลูกบาศก์ปริมาตรคงที่ V₀ = 1 cm³";
+        document.getElementById("legendItem1").innerHTML = '<span class="w-3 h-3 rounded-sm inline-block bg-amber-400"></span> พื้นผิวเดิมด้านนอก (Original Surface)';
+        document.getElementById("legendItem2").innerHTML = '<span class="w-3 h-3 rounded-sm inline-block bg-cyan-400"></span> พื้นผิวใหม่ที่ถูกเปิดออกด้านใน (New Surface)';
+        buildSubdividedCube();
+      } else {
+        document.getElementById("legendTitle").textContent = "โครงสร้างคลัสเตอร์อะตอมระดับนาโน (Core-Shell)";
+        document.getElementById("legendItem1").innerHTML = '<span class="w-3 h-3 rounded-full inline-block bg-amber-400"></span> อะตอมพื้นผิวนอกสุด (Surface Atoms — พันธะไม่อิ่มตัว)';
+        document.getElementById("legendItem2").innerHTML = '<span class="w-3 h-3 rounded-full inline-block bg-blue-600"></span> อะตอมแกนกลางภายในผลึก (Core Bulk Atoms)';
+        buildAtomCluster();
+      }
+    }
+
+    // =========================================================================
+    // 5. SCIENTIFIC FORMATTING & PHYSICS CALCULATIONS
+    // =========================================================================
+    function formatSci(val, digits = 2) {
+      if (val === 0) return "0";
+      if (val >= 1 && val < 1000) return val.toFixed(digits);
+      const exp = Math.floor(Math.log10(Math.abs(val)));
+      const mant = (val / Math.pow(10, exp)).toFixed(digits);
+      const supMap = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+      const expStr = String(exp).split("").map(ch => supMap[ch] || ch).join("");
+      return `${mant} × 10${expStr}`;
+    }
+
+    function formatLengthSmart(L_m) {
+      if (L_m >= 1e-2) return `${(L_m * 1e2).toFixed(2)} cm`;
+      if (L_m >= 1e-3) return `${(L_m * 1e3).toFixed(2)} mm`;
+      if (L_m >= 1e-6) return `${(L_m * 1e6).toFixed(1)} μm`;
+      return `${(L_m * 1e9).toFixed(2)} nm`;
+    }
+
+    function getRealWorldAnalogy(s_total_m2) {
+      if (s_total_m2 < 0.005) return `พื้นที่ผิวรวม ${(s_total_m2 * 1e4).toFixed(2)} cm² — เทียบเท่าลูกเต๋าขนาด 1 cm เพียง 1 ลูก`;
+      if (s_total_m2 < 0.1) return `พื้นที่ผิวรวม ${(s_total_m2 * 1e4).toFixed(0)} cm² — เทียบเท่ากระดาษโน้ตหรือหน้าจอสมาร์ทโฟน`;
+      if (s_total_m2 < 2.0) return `พื้นที่ผิวรวม ${s_total_m2.toFixed(2)} m² — เทียบเท่าโต๊ะปฏิบัติการวิทยาศาสตร์ 1 ตัว`;
+      if (s_total_m2 < 80.0) return `พื้นที่ผิวรวม ${s_total_m2.toFixed(1)} m² — เทียบเท่าพื้นที่ห้องเรียนขนาดมาตรฐาน`;
+      if (s_total_m2 < 800.0) return `พื้นที่ผิวรวม ${s_total_m2.toFixed(0)} m² — เทียบเท่าสนามบาสเกตบอล/คอร์ตแบดมินตันหลายสนามรวมกัน!`;
+      return `พื้นที่ผิวรวม ${s_total_m2.toLocaleString("en-US", { maximumFractionDigits: 0 })} m² — เทียบเท่าสนามฟุตบอลขนาดมาตรฐาน แม้มีปริมาตรรวมเพียง 1 cm³!`;
+    }
+
+    function updatePhysicsAndChart() {
+      const mat = MATERIALS[currentMatKey];
+      const L_m = Math.pow(10, logLMeters);
+      const L_nm = L_m * 1e9;
+
+      const N = Math.pow(L0 / L_m, 3);
+      const SV = 6.0 / L_m;
+      const S_total = 6.0 * V0 / L_m;
+      const E_s = mat.gamma * S_total;
+
+      const ratio = 2.0 * mat.da / L_nm;
+      const fs = (ratio >= 1.0) ? 100.0 : (1.0 - Math.pow(1.0 - ratio, 3)) * 100.0;
+
+      const TmBulkK = mat.TmBulkC + 273.15;
+      const TmCurrC = Math.max(25.0, TmBulkK * (1.0 - mat.alphaNm / Math.max(1.3, L_nm)) - 273.15);
+
+      document.getElementById("currentSizeDisplay").textContent = `L = ${formatLengthSmart(L_m)}`;
+      document.getElementById("kpiN").textContent = (N < 10) ? N.toFixed(0) : formatSci(N, 2);
+      document.getElementById("kpiSV").textContent = `${formatSci(SV, 2)} m⁻¹`;
+      document.getElementById("kpiStotal").textContent = `${formatSci(S_total, 2)} m²`;
+      document.getElementById("kpiStotalCm").textContent = `= ${formatSci(S_total * 1e4, 2)} cm²`;
+      document.getElementById("kpiEs").textContent = `${formatSci(E_s, 2)} J`;
+      document.getElementById("kpiFs").textContent = (fs < 0.01) ? `${fs.toExponential(2)} %` : `${fs.toFixed(2)} %`;
+      document.getElementById("kpiTm").textContent = `${TmCurrC.toFixed(0)} °C`;
+      document.getElementById("kpiTmBulk").textContent = `เทียบกับ Bulk: ${mat.TmBulkC.toFixed(0)} °C`;
+
+      const mult = L0 / L_m;
+      document.getElementById("areaMultiplierBadge").textContent = `× ${mult < 1000 ? mult.toFixed(0) : formatSci(mult, 1)} เท่า`;
+      document.getElementById("analogyText").textContent = getRealWorldAnalogy(S_total);
+
+      const badge = document.getElementById("regimeBadge");
+      if (L_nm <= 100.5) {
+        badge.textContent = "Nanoscale (1–100 nm)";
+        badge.className = "shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+      } else if (L_nm <= 1e5) {
+        badge.textContent = "Microscale";
+        badge.className = "shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40";
+      } else {
+        badge.textContent = "Macroscale (Bulk)";
+        badge.className = "shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700";
+      }
+
+      draw2DChart(L_nm, fs, TmCurrC, mat);
+    }
+
+    // =========================================================================
+    // 6. 2D CANVAS SCIENTIFIC CHART
+    // =========================================================================
+    function draw2DChart(currD_nm, currFs, currTmC, mat) {
+      const canvas = document.getElementById("physicsChart");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const padL = 44, padR = 48, padT = 18, padB = 32;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Grid lines
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+      }
+
+      // Axes labels
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11px 'JetBrains Mono', sans-serif";
+      ctx.textAlign = "center";
+      [1, 20, 40, 60, 80, 100].forEach(dVal => {
+        const x = padL + ((dVal - 1) / 99) * plotW;
+        ctx.fillText(`${dVal}`, x, H - 10);
+      });
+      ctx.fillText("ขนาดอนุภาค D (nm)", padL + plotW / 2, H - 1);
+
+      // Left Y-axis: f_s (%)
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#facc15";
+      [0, 50, 100].forEach(v => {
+        const y = padT + plotH - (v / 100) * plotH;
+        ctx.fillText(`${v}%`, padL - 6, y + 4);
+      });
+
+      // Right Y-axis: T_m (°C)
+      const maxT = mat.TmBulkC * 1.05;
+      const minT = Math.max(0, mat.TmBulkC * 0.2);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#fb7185";
+      [minT, (minT + maxT) / 2, maxT].forEach(tVal => {
+        const y = padT + plotH - ((tVal - minT) / (maxT - minT)) * plotH;
+        ctx.fillText(`${tVal.toFixed(0)}°`, padL + plotW + 5, y + 4);
+      });
+
+      // Plot f_s(D) curve (Gold)
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px += 2) {
+        const d = 1.0 + (px / plotW) * 99.0;
+        const r = (2.0 * mat.da) / d;
+        const fsVal = (r >= 1.0) ? 100.0 : (1.0 - Math.pow(1.0 - r, 3)) * 100.0;
+        const y = padT + plotH - (fsVal / 100.0) * plotH;
+        if (px === 0) ctx.moveTo(padL + px, y);
+        else ctx.lineTo(padL + px, y);
+      }
+      ctx.stroke();
+
+      // Plot T_m(D) curve (Rose dashed)
+      ctx.strokeStyle = "#fb7185";
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      const TmBulkK = mat.TmBulkC + 273.15;
+      for (let px = 0; px <= plotW; px += 2) {
+        const d = 1.0 + (px / plotW) * 99.0;
+        const tC = Math.max(minT, TmBulkK * (1.0 - mat.alphaNm / Math.max(1.3, d)) - 273.15);
+        const y = padT + plotH - ((tC - minT) / (maxT - minT)) * plotH;
+        if (px === 0) ctx.moveTo(padL + px, y);
+        else ctx.lineTo(padL + px, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Highlight operating point if inside 1-100 nm
+      if (currD_nm <= 100.5) {
+        const clampedD = Math.max(1.0, Math.min(100.0, currD_nm));
+        const cx = padL + ((clampedD - 1.0) / 99.0) * plotW;
+        const cyFs = padT + plotH - (currFs / 100.0) * plotH;
+
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.5)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, padT);
+        ctx.lineTo(cx, padT + plotH);
+        ctx.stroke();
+
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(cx, cyFs, 5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+        ctx.fillRect(padL + 40, padT + 25, plotW - 80, 34);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.textAlign = "center";
+        ctx.fillText("เลื่อนสไลเดอร์เข้าสู่ช่วง ≤ 100 nm เพื่อดูจุดทำงานบนกราฟนาโน", padL + plotW / 2, padT + 46);
+      }
+    }
+
+    // =========================================================================
+    // 7. EVENT BINDINGS & ANIMATION LOOP
+    // =========================================================================
+    function setLogPreset(expVal, btnEl) {
+      logLMeters = expVal;
+      document.getElementById("logSizeSlider").value = expVal;
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      updatePhysicsAndChart();
+    }
+
+    document.getElementById("logSizeSlider").addEventListener("input", (e) => {
+      logLMeters = parseFloat(e.target.value);
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      updatePhysicsAndChart();
+    });
+
+    document.getElementById("subdivSlider").addEventListener("input", buildSubdividedCube);
+    document.getElementById("explodeSlider").addEventListener("input", buildSubdividedCube);
+    document.getElementById("clusterDiaSlider").addEventListener("input", buildAtomCluster);
+    document.getElementById("cutawayToggle").addEventListener("change", buildAtomCluster);
+
+    document.getElementById("materialSelect").addEventListener("change", (e) => {
+      currentMatKey = e.target.value;
+      if (mode3D === "cube") buildSubdividedCube();
+      else buildAtomCluster();
+      updatePhysicsAndChart();
+    });
+
+    // Gentle auto-rotation when idle
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!isDragging) {
+        rootGroup.rotation.y += 0.0035;
+      }
+      renderer.render(scene, camera);
+    }
+
+    // Initial launch
+    buildSubdividedCube();
+    updatePhysicsAndChart();
+    animate();
+  </script>
+</body>
+</html>

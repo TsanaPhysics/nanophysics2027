@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 1: บทนำสู่นาโนเทคโนโลยี | Interactive Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #151f32;
+      --card-hover: #1e2d4a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.4);
+      --purple: #8b5cf6;
+      --gold: #fbbf24;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Sarabun', sans-serif;
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(6, 182, 212, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 25%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 0 0 15px 0;
+      background: linear-gradient(to right, #fff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .meta-info {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .meta-info span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sections */
+    .section-title {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 24px;
+      background: var(--cyan);
+      border-radius: 2px;
+    }
+
+    /* Phenomenon Cards */
+    .phenomenon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+
+    .pheno-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pheno-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .pheno-card.active {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px var(--cyan-glow);
+    }
+
+    .pheno-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .pheno-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .pheno-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pheno-hidden {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      margin-top: 0;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .pheno-card.active .pheno-hidden {
+      max-height: 50px;
+      opacity: 1;
+      margin-top: 15px;
+    }
+
+    /* Simulator Section */
+    .simulator-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin-bottom: 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .sim-layout { grid-template-columns: 1fr; }
+      .meta-info { flex-direction: column; gap: 10px; align-items: center; }
+    }
+
+    /* Visualizer */
+    .visualizer-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 300px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 12px;
+      border: 1px dashed rgba(255,255,255,0.1);
+      position: relative;
+    }
+
+    #nanoParticle {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), var(--cyan) 20%, #0369a1 80%);
+      box-shadow: 0 0 40px var(--cyan-glow), inset -10px -10px 20px rgba(0,0,0,0.5);
+      transition: width 0.1s, height 0.1s, box-shadow 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .slider-group label span {
+      color: var(--cyan);
+      font-size: 1.2rem;
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      background: var(--cyan);
+      cursor: pointer;
+      margin-top: -8px;
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 8px;
+      cursor: pointer;
+      background: #334155;
+      border-radius: 5px;
+    }
+
+    /* Data Output */
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .data-box {
+      background: rgba(0,0,0,0.2);
+      padding: 15px;
+      border-radius: 10px;
+      border-left: 4px solid var(--purple);
+    }
+
+    .data-box.highlight {
+      border-left-color: var(--gold);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .data-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .data-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .data-box.highlight .data-value {
+      color: var(--gold);
+    }
+
+    .conclusion {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    /* Lab Section */
+    .lab-box {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(6, 182, 212, 0.1));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .lab-box h3 { color: var(--gold); margin-top: 0; }
+    .lab-box ul { padding-left: 20px; color: var(--muted); }
+    .lab-box li { margin-bottom: 10px; }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:20px; padding:12px 18px; background:rgba(30,41,59,0.85); border:1px solid rgba(255,255,255,0.1); border-radius:12px;">
+    <a href="deepseek_html_20261103_c76aea.html" style="color:#38bdf8; text-decoration:none; font-weight:700; font-size:0.95rem;">← กลับหน้า มคอ.3 (4014971 นาโนเทคโนโลยีเชิงฟิสิกส์)</a>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <a href="Nanoscale_SV_3D_Simulator_4014971.html" style="background:rgba(6,182,212,0.2); border:1px solid rgba(6,182,212,0.45); color:#67e8f9; text-decoration:none; padding:6px 12px; border-radius:8px; font-size:0.88rem; font-weight:700;">🧊 เปิด 3D S/V Simulator</a>
+      <a href="worksheets/lab_01_sv_ratio.html" style="background:rgba(251,191,36,0.18); border:1px solid rgba(251,191,36,0.45); color:#fde68a; text-decoration:none; padding:6px 12px; border-radius:8px; font-size:0.88rem; font-weight:700;">📄 ใบงานปฏิบัติการที่ 1 + เฉลย</a>
+      <a href="lessons/week_01.html" style="background:rgba(139,92,246,0.2); border:1px solid rgba(139,92,246,0.45); color:#ddd6fe; text-decoration:none; padding:6px 12px; border-radius:8px; font-size:0.88rem; font-weight:700;">📖 เนื้อหาสัปดาห์ที่ 1</a>
+    </div>
+  </nav>
+  <header>
+    <div class="badge">สัปดาห์ที่ 1 • CLO 1 & CLO 4</div>
+    <h1>บทนำสู่นาโนเทคโนโลยีเชิงฟิสิกส์</h1>
+    <div class="meta-info">
+      <span>⏱️ เวลา: 2 ชม. บรรยาย / 2 ชม. ปฏิบัติ</span>
+      <span>🎯 หัวข้อ: S/V Ratio & พลังงานพื้นผิว</span>
+    </div>
+  </header>
+
+  <!-- ส่วนที่ 1: Phenomenon-Based Learning -->
+  <h2 class="section-title">กิจกรรม: ปรากฏการณ์นาโนในธรรมชาติ</h2>
+  <p style="color: var(--muted); margin-bottom: 20px;">คลิกที่การ์ดด้านล่างเพื่อดูคำอธิบายทางฟิสิกส์</p>
+  
+  <div class="phenomenon-grid">
+    <div class="pheno-card" onclick="this.classList.toggle('active')">
+      <div class="pheno-icon">🪷</div>
+      <div class="pheno-title">ปรากฏการณ์ใบบัว (Lotus Effect)</div>
+      <div class="pheno-desc">น้ำไม่เกาะผิวใบ กลิ้งเป็นหยดและชะล้างฝุ่นออกไป</div>
+      <div class="pheno-hidden">👉 เกิดจากโครงสร้างนาโน (Micro/Nano-structures) ร่วมกับสารขี้ผึ้ง ทำให้พื้นที่ผิวสัมผัสระหว่างน้ำกับใบไม้น้อยมาก แรงตึงผิวจึงดันน้ำให้กลายเป็นทรงกลม</div>
+    </div>
+
+    <div class="pheno-card" onclick="this.classList.toggle('active')">
+      <div class="pheno-icon">🦋</div>
+      <div class="pheno-title">ปีกผีเสื้อมอร์โฟ (Morpho Butterfly)</div>
+      <div class="pheno-desc">ปีกสีฟ้าสดใสแวววาว ไม่ได้เกิดจากเม็ดสี</div>
+      <div class="pheno-hidden">👉 เกิดจาก "สีเชิงโครงสร้าง" (Structural Color) เมื่อแสงตกกระทบโครงสร้างนาโนบนเกล็ดปีก จะเกิดการแทรกสอดและการเลี้ยวเบนของแสง (Interference & Diffraction) สะท้อนแสงสีน้ำเงินออกมา</div>
+    </div>
+  </div>
+
+  <!-- ส่วนที่ 2: S/V Ratio Simulator -->
+  <h2 class="section-title">ปฏิบัติการที่ 1: จำลองอัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V Ratio)</h2>
+  
+  <div class="simulator-card">
+    <div class="sim-layout">
+      
+      <!-- ฝั่งซ้าย: ภาพจำลอง -->
+      <div class="visualizer-container">
+        <div id="nanoParticle">10 nm</div>
+      </div>
+
+      <!-- ฝั่งขวา: แผงควบคุม -->
+      <div class="controls">
+        <div class="slider-group">
+          <label>ปรับขนาดรัศมีอนุภาคนาโน (r) <span id="rVal">10</span> nm</label>
+          <input type="range" id="radiusSlider" min="1" max="50" value="10" step="1">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-top:5px;">
+            <span>1 nm (นาโน)</span>
+            <span>50 nm (กึ่งมหภาค)</span>
+          </div>
+        </div>
+
+        <div class="data-grid">
+          <div class="data-box">
+            <div class="data-label">พื้นที่ผิว (Surface Area: 4πr²)</div>
+            <div class="data-value"><span id="areaVal">0</span> nm²</div>
+          </div>
+          <div class="data-box">
+            <div class="data-label">ปริมาตร (Volume: 4/3πr³)</div>
+            <div class="data-value"><span id="volVal">0</span> nm³</div>
+          </div>
+        </div>
+
+        <div class="data-box highlight" style="margin-top: 5px;">
+          <div class="data-label">อัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V Ratio = 3/r)</div>
+          <div class="data-value"><span id="svVal">0.00</span> nm⁻¹</div>
+        </div>
+
+        <div class="conclusion" id="conclusionText">
+          💡 สังเกต: เมื่อรัศมีเล็กลง สัดส่วนของอะตอมที่อยู่บนผิวจะมีมากขึ้น
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ส่วนที่ 3: รายละเอียดแล็บ -->
+  <h2 class="section-title">ภาระงานปฏิบัติการ (Lab 1)</h2>
+  <div class="lab-box">
+    <h3>🎯 วัตถุประสงค์การเรียนรู้</h3>
+    <ul>
+      <li>คำนวณหาอัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V Ratio) ของวัสดุระดับนาโน</li>
+      <li>อธิบายความสัมพันธ์ระหว่าง S/V Ratio ที่เพิ่มขึ้น กับอัตราการเกิดปฏิกิริยาเคมีและพลังงานพื้นผิว</li>
+    </ul>
+    <h3 style="margin-top: 20px;">📝 กิจกรรมในห้องปฏิบัติการ</h3>
+    <ul>
+      <li>ให้นักศึกษาสร้างแบบจำลองลูกบาศก์ขนาดต่าง ๆ (1x1x1 cm, 2x2x2 cm, 4x4x4 cm) เพื่อเปรียบเทียบพื้นที่ผิวและปริมาตร</li>
+      <li>ทดลองหยดน้ำบนวัสดุที่มีความหยาบระดับนาโน (ตัวแทนของปรากฏการณ์ใบบัว) เทียบกับวัสดุเรียบ</li>
+      <li>อภิปรายกลุ่ม: ทำไมตัวเร่งปฏิกิริยานาโน (Nanocatalyst) จึงมีประสิทธิภาพสูงกว่าวัสดุมหภาค?</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  // ดึง elements จาก DOM
+  const slider = document.getElementById('radiusSlider');
+  const rVal = document.getElementById('rVal');
+  const nanoParticle = document.getElementById('nanoParticle');
+  const areaVal = document.getElementById('areaVal');
+  const volVal = document.getElementById('volVal');
+  const svVal = document.getElementById('svVal');
+  const conclusionText = document.getElementById('conclusionText');
+
+  // ฟังก์ชันอัปเดตข้อมูลแบบ Realtime
+  function updateSimulator() {
+    // 1. ดึงค่าจาก Slider
+    const r = parseFloat(slider.value);
+    
+    // 2. คำนวณทางคณิตศาสตร์ (ทรงกลม)
+    const area = 4 * Math.PI * Math.pow(r, 2);     // 4πr²
+    const volume = (4/3) * Math.PI * Math.pow(r, 3); // 4/3πr³
+    const svRatio = area / volume;                 // 3/r
+
+    // 3. อัปเดตตัวเลขบนหน้าจอ
+    rVal.innerText = r;
+    nanoParticle.innerText = r + " nm";
+    
+    // จัดรูปแบบตัวเลขให้อ่านง่าย
+    areaVal.innerText = area.toFixed(1);
+    volVal.innerText = volume.toFixed(1);
+    svVal.innerText = svRatio.toFixed(2);
+
+    // 4. อัปเดตขนาดของภาพจำลอง (Visualizer)
+    // สเกลขนาด 1nm - 50nm ให้มีขนาด 40px - 250px
+    const visualSize = 40 + ((r - 1) / 49) * 210; 
+    nanoParticle.style.width = visualSize + 'px';
+    nanoParticle.style.height = visualSize + 'px';
+    
+    // เปลี่ยนสี Glow ตามขนาด (ยิ่งเล็กยิ่งเรืองแสงจัด)
+    const glowIntensity = (1 - (r / 50)) * 50 + 10;
+    nanoParticle.style.boxShadow = `0 0 ${glowIntensity}px var(--cyan-glow), inset -10px -10px 20px rgba(0,0,0,0.5)`;
+
+    // 5. อัปเดตข้อความสรุป (Conclusion)
+    if (r <= 5) {
+      conclusionText.innerHTML = "🔥 <b>ระดับนาโน (Quantum Dot):</b> S/V Ratio สูงมาก! อะตอมเกือบทั้งหมดอยู่บนผิวหน้า ส่งผลให้มีพลังงานพื้นผิวสูงและว่องไวต่อปฏิกิริยาอย่างมาก";
+      conclusionText.style.background = "rgba(251, 191, 36, 0.15)";
+      conclusionText.style.borderColor = "var(--gold)";
+    } else if (r <= 20) {
+      conclusionText.innerHTML = "⚡ <b>ระดับนาโนตอนกลาง:</b> เริ่มเห็นผลของขนาด (Size Effect) พื้นที่ผิวเพิ่มขึ้นอย่างมีนัยสำคัญเมื่อเทียบกับปริมาตร";
+      conclusionText.style.background = "rgba(6, 182, 212, 0.1)";
+      conclusionText.style.borderColor = "var(--cyan)";
+    } else {
+      conclusionText.innerHTML = "📦 <b>ใกล้เคียงวัสดุมหภาค (Bulk):</b> S/V Ratio ลดลง อะตอมส่วนใหญ่อยู่ภายในเนื้อวัสดุ สมบัติจึงใกล้เคียงวัสดุทั่วไป";
+      conclusionText.style.background = "rgba(148, 163, 184, 0.1)";
+      conclusionText.style.borderColor = "var(--muted)";
+    }
+  }
+
+  // ผูก Event ให้ฟังก์ชันทำงานเมื่อเลื่อน Slider
+  slider.addEventListener('input', updateSimulator);
+
+  // เรียกใช้งานฟังก์ชัน 1 ครั้งเมื่อโหลดหน้าเว็บเสร็จ
+  updateSimulator();
+</script>
+
+</body>
+</html>

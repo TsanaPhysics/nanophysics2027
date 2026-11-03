@@ -1,0 +1,83 @@
+# รายงานการตรวจสอบและพัฒนาห้องปฏิบัติการเสมือน 3 มิติ (NanoLab 3D)
+รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ — อ้างอิงแกนหลักจาก `course.md` (CLO 1–4)
+วันที่ 3 พฤศจิกายน 2569
+
+## 1. ข้อผิดพลาดที่ตรวจพบ
+### 1.1 ซิมูเลเตอร์ไม่ตรงกับเนื้อหารายวิชา (อ้างอิง `data/course_manifest.json`, `simulations/*.html`)
+- `chapter10_bloch_sphere_qubit.html` เนื้อหาจริงคือ “แกลเลอรีจัดแสดงโครงงานนวัตกรรม” แต่ผูกกับสัปดาห์ที่ 6 (สมบัติแม่เหล็ก)
+- `chapter10_quantum_entanglement.html` เนื้อหาจริงคือ “ตัวสแกนความปลอดภัยโค้ด” แต่ผูกกับสัปดาห์ที่ 2 (ควอนตัม)
+- `chapter01_sec0_ar_metrology.html` เนื้อหาจริงคือ “ปริศนาข้ามแม่น้ำ” แต่ผูกกับสัปดาห์ที่ 10 (SEM/TEM/AFM)
+- ไฟล์ `chapter03_*`, `chapter08_*`, `chapter10_*` หลายไฟล์ยกมาจากรายวิชา 4124941 (cs2027) ชื่อเรื่องยังเป็นวิทยาการคำนวณ
+- สัปดาห์ที่ 3, 4, 5, 11 ใช้ซิมูเลเตอร์ตัวเดียวกัน (`chapter02_quantum_confinement_cnt.html`) สัปดาห์ที่ 8 ใช้ตัวเดียวกับสัปดาห์ที่ 1
+
+### 1.2 ไฟล์ซ้ำซ้อน (MD5 เหมือนกันทุกไบต์)
+- `sputtering_lab.html` = `chapter07_sputtering_pvd_lab.html`
+- `xrd_crystal_lab.html` = `chapter09_xrd_crystal_bragg_lab.html`
+- `quantum_nanolab.html` = `chapter02_quantum_confinement_cnt.html`
+- `chapter10_project_roadmap.html` = `chapter10_project_roadmap_generator.html`
+
+### 1.3 ระบบหลังบ้านยังเป็นของรายวิชา cs2027
+- `api/submit_and_evaluate.php` ประเมินด้วยเกณฑ์การคิดเชิงคำนวณ (decomp/pattern/abstr/algo) ไม่รองรับข้อมูลการทดลองนาโน
+- `database/db.php` ชื่อฐานข้อมูล MySQL `rbru_cs2027_db` • `database/schema_sqlite.sql` หัวไฟล์ระบุรายวิชา 4124941
+- `assets/js/auth.js` ใช้คีย์ `cs2027_auth_user` • `config/google_sheets_settings.json` ชีต `CT_Submissions_2027`
+- ไม่มีช่องทางให้ซิมูเลเตอร์ส่งข้อมูลการวัดเข้าระบบ
+
+### 1.4 ความปลอดภัย
+- `admin.php` ไม่มีการตรวจสิทธิ์ ผู้ใดเปิดก็เห็นสมุดคะแนนและส่งออก CSV ได้
+- `data/users.json` (มีรหัสผ่านแบบแฮช) และ `database/course_database.sqlite3` ดาวน์โหลดตรงผ่านเว็บได้
+- `config/google_sheets_settings.json` เปิดเผย URL Webhook
+
+### 1.5 เอกสาร
+- `README.md` บรรทัด 50 มีอักขระภาษาอื่นปน (“интерак티브”) • โฟลเดอร์ `assets/slides/` ว่าง
+
+## 2. สิ่งที่พัฒนาใหม่ (ไฟล์ใหม่ทั้งหมด ไม่ได้แก้ไขไฟล์เดิม)
+### 2.1 `simulations/nanolab3d/` ห้องปฏิบัติการเสมือน 3 มิติ 7 ปฏิบัติการ
+| ปฏิบัติการ | สัปดาห์ | CLO | แบบจำลองทางฟิสิกส์ | ผลการวิเคราะห์ที่นักศึกษาต้องหา |
+|---|---|---|---|---|
+| LAB 01 `lab01_sv_ratio.html` | 1 | 1 | อนุภาค fcc สร้างทีละอะตอม นับอะตอมผิวจากเลขโคออร์ดิเนชัน, BET, กิบส์–ทอมสัน | Tb, β, ความหนาแน่นจาก SSA, % อะตอมผิว |
+| LAB 02 `lab02_quantum_dot.html` | 3 | 2 | สมการของบรูส CdSe/CdS/InP, การกระจายขนาด 5% | Eg, ความชัน, μ*, รัศมีตามพลังงานที่กำหนด |
+| LAB 03 `lab03_lspr.html` | 5 | 2 | LSPR ตาม Haiss et al. (2007), ความไว nm/RIU | ความไว S, ดัชนีหักเหตัวอย่างไม่ทราบค่า |
+| LAB 04 `lab04_sputtering.html` | 7 | 3 | อัตราเคลือบ ∝ Y·Ω·P/D²·exp(−pD/(pD)₀), QCM | อัตราต่อวัตต์, (pD)₀, เวลาเคลือบ 100 nm |
+| LAB 05 `lab05_xrd.html` | 9 | 3 | แบรกก์ + เชอร์เรอร์ + ความกว้างเครื่องมือ, 5 เฟส | ค่า a, ระบุสารไม่ทราบชนิด, ขนาดผลึก |
+| LAB 06 `lab06_afm.html` | 10 | 3 | tip dilation หัววัดทรงกลม (FWHM² = D² + 4DRt) | รัศมีปลายหัววัด, ขนาดอนุภาคเฉลี่ย |
+| LAB 07 `lab07_lotus_contact_angle.html` | 12 | 4 | แคสซี–แบกซ์เตอร์, ฝาทรงกลม, มุมไถล | θY, ค่า f สำหรับ 150°, การเกษตร + Nanosafety |
+
+ทุกปฏิบัติการมี: ฉาก 3 มิติของเครื่องมือจริง • ค่าการวัดมีความคลาดเคลื่อนของเครื่องมือ • ตารางบันทึกผล (บันทึกร่างอัตโนมัติ) • กราฟพร้อมการถดถอยเชิงเส้น (ความชัน ± SE, R²) • คำถามท้ายการทดลอง • คะแนนเบื้องต้น (ข้อมูล 30 / วิเคราะห์ 50 / สรุปผล 20) • ส่งออก CSV/JSON • คิวส่งงานเมื่อออฟไลน์
+- `labkit.js`, `labkit.css` โมดูลกลาง • `index.html` หน้ารวมปฏิบัติการ + “ผลการทดลองของฉัน”
+- ตัวอย่างไม่ทราบค่า (LAB 03, 05, 06) สุ่มแยกตามเบราว์เซอร์ ลดการลอกคำตอบ
+
+### 2.2 ระบบส่งและตรวจผล
+- `api/lab_submit.php` รับผล (ตรวจรูปแบบ จำกัดขนาด ใช้รหัสจากเซสชันเมื่อล็อกอิน) เก็บในตาราง `lab_results` (สร้างอัตโนมัติ) สำรองเป็น `data/lab_results.json`
+- `admin_labs.php` หน้าอาจารย์ (ต้องล็อกอินบัญชี role = instructor): ดูข้อมูลดิบ ผลถดถอย คำตอบ ให้คะแนนตรวจทาน ส่งออก CSV
+- `data/.htaccess`, `database/.htaccess`, `config/.htaccess` ปิดการดาวน์โหลดไฟล์ข้อมูลส่วนบุคคล/ฐานข้อมูล/การตั้งค่า
+
+### 2.3 การทดสอบ
+- เปิดทุกหน้าใน Chromium ไม่มีข้อผิดพลาด JavaScript
+- ทดสอบครบวงจร LAB 01: บันทึก 7 ค่า → วิเคราะห์ → ตอบ → ส่ง → บันทึกในฐานข้อมูล → อาจารย์ให้คะแนน → ส่งออก CSV → นักศึกษาเห็นคะแนน (PHP 8.3 + SQLite)
+
+## 3. งานแก้ไขไฟล์เดิม (อนุมัติแล้ว ดำเนินการเมื่อ 3 พ.ย. 2569)
+สำรองไฟล์เดิมทั้ง 21 ไฟล์ไว้ที่ `_backup_before_nanolab3d/` (โครงสร้างโฟลเดอร์เดิม) ก่อนแก้
+1. `data/course_manifest.json` — ปฏิบัติการหลักของสัปดาห์ 1–13 และ 15 ชี้ไปยัง NanoLab 3D ซิมูเลเตอร์เดิมที่ตรงหัวข้อย้ายไปอยู่ใน `extra_simulations` (สัปดาห์ 14 คง `voxel_lab.html`)
+2. `data/simulators_catalog.json` — เพิ่ม NanoLab 3D 8 รายการ ตัดรายการที่ย้ายไปเก็บถาวร
+3. `lessons/week_02,03,04,05,07,08,09,10.html` — ลิงก์/iframe ที่ชี้ไฟล์ซ้ำเปลี่ยนเป็นปฏิบัติการ NanoLab 3D ของสัปดาห์นั้น • `tqf3.html` เปลี่ยนชื่อไฟล์ซ้ำเป็นไฟล์หลัก
+4. `index.html` — การ์ด “AR Metrology Caliper 3D” (ไฟล์จริงเป็นปริศนาข้ามแม่น้ำ) เปลี่ยนเป็น “NanoLab 3D Virtual Lab” • ปุ่ม Python Sandbox ชี้ `chapter03_inbrowser_python_sandbox.html`
+5. `admin.php` — เพิ่มการตรวจสิทธิ์ role = instructor (ไม่ใช่อาจารย์ได้ HTTP 403)
+6. ชื่อรายวิชา cs2027/4124941 ในหัวไฟล์ `database/db.php`, `database/schema_*.sql`, `database/init_db.php`, `api/auth.php`, `api/google_sheets_sync.php`, `api/submit_and_evaluate.php` เปลี่ยนเป็น 4014971 • ชื่อฐานข้อมูล MySQL เป็น `rbru_nanophysics2027_db` (ระบบใช้ SQLite เป็นค่าเริ่มต้น จึงไม่กระทบ)
+7. ย้าย 11 ไฟล์ไป `simulations/_archive/`: ไฟล์ซ้ำ 4 ไฟล์ + ไฟล์จากรายวิชา cs2027 7 ไฟล์ (bloch_sphere_qubit, quantum_entanglement, sec0_ar_metrology, innovation_gallery, poster_pitch_exam, python_live_sandbox, mediapipe_vision) ตรวจแล้วไม่มีไฟล์ใดอ้างอิงถึง
+8. `README.md` — แก้อักขระปนบรรทัด 50 เพิ่มโครงสร้าง `nanolab3d/`, `lab_submit.php`, `admin_labs.php`
+
+### ไม่ได้แก้ (ตั้งใจ)
+- คีย์ `cs2027_auth_user` ใน `assets/js/auth.js` — เปลี่ยนแล้วผู้ใช้ทุกคนจะหลุดจากระบบ และ NanoLab 3D ใช้คีย์นี้ดึงรหัสนักศึกษา
+- ชื่อชีต `CT_Submissions_2027` ใน `config/google_sheets_settings.json` — เป็นชีตจริงบน Google Drive
+- สคริปต์ `scratch/gen_data_json.py`, `scratch/render_portals.py` ยังสร้างลิงก์แบบเดิม **ห้ามรันซ้ำ** มิฉะนั้นจะเขียนทับ `course_manifest.json` และหน้าบทเรียน
+
+### ข้อสังเกตเพิ่มเติม
+- `assets/js/app.js` มีฟังก์ชัน `renderSimulatorsHub()` แต่ `index.html` ไม่มีกล่อง `#simsGrid` คลังซิมูเลเตอร์จาก `simulators_catalog.json` จึงไม่แสดงบนหน้าหลัก (ปัญหาเดิม) การ์ดสัปดาห์ใน `#weeksGrid` แสดงลิงก์ใหม่ครบ 15 สัปดาห์แล้ว
+
+## 4. ข้อจำกัด
+- คะแนนเบื้องต้นคำนวณฝั่งเบราว์เซอร์ อาจารย์ควรตรวจทานจากข้อมูลดิบในหน้า `admin_labs.php`
+- ต้องใช้อินเทอร์เน็ตโหลด Three.js r160 จาก jsDelivr
+- ค่าพารามิเตอร์บางตัวเป็นแบบจำลองเชิงการสอน (เช่น β ของกิบส์–ทอมสัน, (pD)₀) ไม่ใช่ค่าจากเครื่องจริงของห้องปฏิบัติการ
+
+---
+ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี

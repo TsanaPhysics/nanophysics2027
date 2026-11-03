@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Reactive RF Magnetron Sputtering Simulator | 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</title>
+  <link rel="stylesheet" href="../assets/css/tailwind.pages.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, #090d16 55%, #020617 100%);
+      color: #e2e8f0;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    input[type="range"] { accent-color: #a855f7; cursor: pointer; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-violet-300 text-xs font-semibold border border-slate-700 transition">
+          ← กลับสู่หน้าหลัก (Main Portal)
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-bold rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">WEEK 07 • CLO 1, CLO 2</span>
+            <h1 class="text-base md:text-lg font-bold text-white">
+              3D Reactive RF Magnetron Sputtering & Thin-Film Growth Simulator
+            </h1>
+          </div>
+          <p class="text-xs text-slate-400">
+            รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ | ผู้สอน: ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา — คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="text-xs text-slate-400">วัสดุเป้าสปัตเตอร์ (Target):</label>
+        <select id="targetSelect" onchange="updateSputterParams()" class="bg-slate-900 border border-slate-700 text-white text-xs rounded-lg px-3 py-1.5">
+          <option value="TiO2" selected>เป้าไทเทเนียม (Ti) + Ar/O₂ → ฟิล์มบางนาโน TiO₂</option>
+          <option value="ZnO">เป้าสังกะสี (Zn) + Ar/O₂ → ฟิล์มบางนาโน ZnO</option>
+          <option value="TiN">เป้าไทเทเนียม (Ti) + Ar/N₂ → ฟิล์มแข็งสีทอง TiN</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <section class="lg:col-span-7 flex flex-col gap-4">
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col relative">
+        <div id="sputterViewport" class="w-full h-[410px] relative cursor-grab active:cursor-grabbing">
+          <div class="absolute top-3 left-3 z-10 bg-slate-950/85 border border-slate-800 rounded-xl px-3 py-2 text-xs space-y-1 pointer-events-none">
+            <div class="font-bold text-violet-300">ห้องสุญญากาศ PVD & พลาสมาแมกนีตรอน (E × B Drift)</div>
+            <div class="flex items-center gap-2 text-slate-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400 inline-block"></span> ไอออน Ar⁺ พุ่งชนเป้า (Cathode Target ด้านล่าง)
+            </div>
+            <div class="flex items-center gap-2 text-slate-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> อะตอมที่ถูกสปัตเตอร์พุ่งขึ้นไปควบแน่นบนแผ่นรองรับ (Substrate ด้านบน)
+            </div>
+          </div>
+          <div class="absolute bottom-3 right-3 z-10 bg-slate-950/85 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-right pointer-events-none">
+            <div class="text-[11px] text-slate-400">ความหนาฟิล์มบางสะสม (Film Thickness)</div>
+            <div id="thicknessBadge" class="text-lg font-bold text-emerald-400 mono">85.4 nm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deposition Rate & Mean Free Path Chart -->
+      <div class="glass-card rounded-2xl p-4">
+        <h2 class="text-sm font-bold text-violet-300 mb-2">📈 กราฟความสัมพันธ์ระหว่างความดันแก๊สรวม (P) กับระยะทางอิสระเฉลี่ย (Mean Free Path, λ_mfp) และอัตราการเคลือบ</h2>
+        <canvas id="mfpCanvas" width="720" height="175" class="w-full h-[160px] bg-slate-950 rounded-xl border border-slate-800"></canvas>
+      </div>
+    </section>
+
+    <section class="lg:col-span-5 flex flex-col gap-4">
+      <div class="glass-card rounded-2xl p-4 space-y-4">
+        <h2 class="text-sm font-bold text-white border-b border-slate-800 pb-2">🎛️ แผงควบคุมพารามิเตอร์ RF Magnetron Sputtering</h2>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">กำลังไฟฟ้าความถี่วิทยุ (RF Power, P_RF):</span>
+            <span id="powerLabel" class="mono font-bold text-violet-300">150 W</span>
+          </div>
+          <input id="powerSlider" type="range" min="50" max="300" step="10" value="150" oninput="updateSputterParams()" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">ความดันแก๊สในห้องเคลือบ (Working Pressure, p):</span>
+            <span id="pressLabel" class="mono font-bold text-cyan-300">0.80 Pa (6.0 mTorr)</span>
+          </div>
+          <input id="pressSlider" type="range" min="0.2" max="5.0" step="0.1" value="0.8" oninput="updateSputterParams()" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">สัดส่วนแก๊สไวปฏิกิริยา O₂ / (Ar + O₂):</span>
+            <span id="o2Label" class="mono font-bold text-amber-300">15 %</span>
+          </div>
+          <input id="o2Slider" type="range" min="0" max="50" step="1" value="15" oninput="updateSputterParams()" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">เวลาในการเคลือบฟิล์มบาง (Deposition Time, t):</span>
+            <span id="timeLabel" class="mono font-bold text-emerald-400">15 นาที</span>
+          </div>
+          <input id="timeSlider" type="range" min="1" max="60" step="1" value="15" oninput="updateSputterParams()" class="w-full" />
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-amber-300">⚡ พารามิเตอร์พลาสมาและจลนศาสตร์ของแก๊ส</h3>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">ระยะทางอิสระเฉลี่ย λ_mfp</div>
+            <div id="valMFP" class="text-base font-bold text-cyan-300 mono mt-0.5">8.29 mm</div>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">อัตราการเคลือบฟิล์ม R_dep</div>
+            <div id="valRate" class="text-base font-bold text-violet-300 mono mt-0.5">5.69 nm/min</div>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">โหมดการทำงานของเป้า</div>
+            <div id="valMode" class="text-sm font-bold text-emerald-400 mt-0.5">Transition (Optimal)</div>
+          </div>
+          <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-slate-400">ความขรุขระพื้นผิว RMS</div>
+            <div id="valRough" class="text-base font-bold text-amber-300 mono mt-0.5">1.45 nm</div>
+          </div>
+        </div>
+        <div class="bg-slate-950 p-3 rounded-xl border-l-4 border-violet-400 text-xs space-y-1">
+          <div class="font-bold text-violet-300">สมการระยะทางอิสระเฉลี่ย (Mean Free Path):</div>
+          <div class="mono text-amber-300 text-center py-1 bg-slate-900 rounded">
+            λ_mfp = (k_B · T) / (√2 · π · d² · p)
+          </div>
+          <p class="text-slate-300">
+            เมื่อความดัน <span class="mono">p</span> สูงเกินไป ระยะ <span class="mono">λ_mfp</span> จะสั้นลงจนอะตอมที่สปัตเตอร์ชนกับแก๊สอาร์กอนกลางทาง (Gas Scattering) ทำให้อัตราการเคลือบลดลง และเมื่อสัดส่วน <span class="mono">O₂</span> สูงเกินไปจะเกิดภาวะพิษที่ผิวเป้า (Target Poisoning)
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const vp = document.getElementById('sputterViewport');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, vp.clientWidth / vp.clientHeight, 0.1, 1000);
+    camera.position.set(0, 2, 18);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    vp.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const pLight = new THREE.PointLight(0xd946ef, 2.2, 30);
+    pLight.position.set(0, -1.5, 0);
+    scene.add(pLight);
+
+    const chamberGroup = new THREE.Group();
+    scene.add(chamberGroup);
+
+    // Target Cathode (Bottom)
+    const targetMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(4.2, 4.5, 0.8, 36),
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.2 })
+    );
+    targetMesh.position.y = -4.2;
+    chamberGroup.add(targetMesh);
+
+    // Plasma Glow Torus (Magnetron Racetrack)
+    const plasmaTorus = new THREE.Mesh(
+      new THREE.TorusGeometry(2.4, 0.65, 16, 48),
+      new THREE.MeshBasicMaterial({ color: 0xd946ef, transparent: true, opacity: 0.55 })
+    );
+    plasmaTorus.rotation.x = Math.PI / 2;
+    plasmaTorus.position.y = -3.3;
+    chamberGroup.add(plasmaTorus);
+
+    // Substrate Holder (Top) & Growing Nanofilm
+    const subHolder = new THREE.Mesh(
+      new THREE.CylinderGeometry(4.5, 4.5, 0.5, 36),
+      new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 })
+    );
+    subHolder.position.y = 4.4;
+    chamberGroup.add(subHolder);
+
+    const filmMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(4.0, 4.0, 0.25, 36),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.4, roughness: 0.15 })
+    );
+    filmMesh.position.y = 4.0;
+    chamberGroup.add(filmMesh);
+
+    // Particles (Ar+ going down, Sputtered atoms going up)
+    const particles = [];
+    const pGeom = new THREE.SphereGeometry(0.14, 10, 10);
+    for (let i = 0; i < 90; i++) {
+      const isAr = i < 40;
+      const mat = new THREE.MeshBasicMaterial({ color: isAr ? 0xe879f9 : 0x38bdf8 });
+      const m = new THREE.Mesh(pGeom, mat);
+      m.position.set((Math.random() - 0.5) * 6.5, (Math.random() - 0.5) * 7.5, (Math.random() - 0.5) * 6.5);
+      m.userData = { isAr, speed: 0.04 + Math.random() * 0.06 };
+      chamberGroup.add(m);
+      particles.push(m);
+    }
+
+    let speedFactor = 1.0;
+
+    function updateSputterParams() {
+      const power = parseFloat(document.getElementById('powerSlider').value);
+      const press = parseFloat(document.getElementById('pressSlider').value);
+      const o2 = parseFloat(document.getElementById('o2Slider').value);
+      const timeMin = parseFloat(document.getElementById('timeSlider').value);
+      const target = document.getElementById('targetSelect').value;
+
+      document.getElementById('powerLabel').textContent = `${power} W`;
+      document.getElementById('pressLabel').textContent = `${press.toFixed(2)} Pa (${(press * 7.5).toFixed(1)} mTorr)`;
+      document.getElementById('o2Label').textContent = `${o2} %`;
+      document.getElementById('timeLabel').textContent = `${timeMin} นาที`;
+
+      // k_B T / (sqrt(2) pi d^2 p) for Ar at 300K (d = 0.34e-9 m) -> ~ 6.63 / p (mm*Pa)
+      const mfp_mm = 6.63 / press;
+      // Target poisoning factor
+      const poisonFactor = 1.0 / (1.0 + Math.pow(o2 / 22.0, 2.5));
+      // Scattering loss at high pressure
+      const scatterFactor = Math.exp(-press / 2.2);
+      const baseYield = target === 'ZnO' ? 1.25 : (target === 'TiN' ? 0.85 : 1.0);
+      const rate = (power / 150.0) * 9.5 * poisonFactor * scatterFactor * baseYield;
+      const thickness = rate * timeMin;
+      const roughness = 0.6 + (press * 0.55) + (power / 250.0);
+
+      speedFactor = (power / 150.0) * scatterFactor;
+      plasmaTorus.material.opacity = Math.min(0.85, 0.25 + (power / 350.0));
+      filmMesh.scale.y = Math.max(0.4, Math.min(4.0, thickness / 60.0));
+      filmMesh.material.color.setHex(target === 'TiN' ? 0xfacc15 : (target === 'ZnO' ? 0x34d399 : 0x38bdf8));
+
+      document.getElementById('valMFP').textContent = `${mfp_mm.toFixed(2)} mm`;
+      document.getElementById('valRate').textContent = `${rate.toFixed(2)} nm/min`;
+      document.getElementById('thicknessBadge').textContent = `${thickness.toFixed(1)} nm`;
+      document.getElementById('valRough').textContent = `${roughness.toFixed(2)} nm`;
+
+      const modeEl = document.getElementById('valMode');
+      if (o2 < 8) {
+        modeEl.textContent = 'Metallic Mode (ขาดออกซิเจน)';
+        modeEl.className = 'text-sm font-bold text-amber-400 mt-0.5';
+      } else if (o2 <= 24) {
+        modeEl.textContent = 'Transition (Stoichiometric)';
+        modeEl.className = 'text-sm font-bold text-emerald-400 mt-0.5';
+      } else {
+        modeEl.textContent = 'Poisoned Mode (อัตราเคลือบตก)';
+        modeEl.className = 'text-sm font-bold text-rose-400 mt-0.5';
+      }
+
+      drawMFPChart(press, power, o2, baseYield);
+    }
+
+    function drawMFPChart(currPress, power, o2, baseYield) {
+      const c = document.getElementById('mfpCanvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#1e293b';
+      for (let x = 50; x < W - 20; x += 65) {
+        ctx.beginPath(); ctx.moveTo(x, 15); ctx.lineTo(x, H - 25); ctx.stroke();
+      }
+
+      // Curve 1: Mean Free Path (Cyan)
+      ctx.beginPath();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      for (let px = 50; px <= W - 20; px++) {
+        const p = 0.2 + ((px - 50) / (W - 70)) * 4.8;
+        const mfp = Math.min(35, 6.63 / p);
+        const py = (H - 28) - (mfp / 35.0) * (H - 48);
+        if (px === 50) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Curve 2: Deposition Rate (Violet)
+      const poisonFactor = 1.0 / (1.0 + Math.pow(o2 / 22.0, 2.5));
+      ctx.beginPath();
+      ctx.strokeStyle = '#a855f7';
+      ctx.lineWidth = 2.5;
+      for (let px = 50; px <= W - 20; px++) {
+        const p = 0.2 + ((px - 50) / (W - 70)) * 4.8;
+        const r = (power / 150.0) * 9.5 * poisonFactor * Math.exp(-p / 2.2) * baseYield;
+        const py = (H - 28) - Math.min(1.0, r / 18.0) * (H - 48);
+        if (px === 50) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      const curX = 50 + ((currPress - 0.2) / 4.8) * (W - 70);
+      ctx.strokeStyle = '#facc15';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(curX, 15); ctx.lineTo(curX, H - 25); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.font = '11px JetBrains Mono';
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('— Mean Free Path λ_mfp (mm)', 60, 25);
+      ctx.fillStyle = '#a855f7'; ctx.fillText('— Deposition Rate R_dep (nm/min)', 270, 25);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      chamberGroup.rotation.y += 0.004;
+      particles.forEach(p => {
+        if (p.userData.isAr) {
+          p.position.y -= p.userData.speed * (0.6 + speedFactor);
+          if (p.position.y < -3.6) p.position.y = 0.5;
+        } else {
+          p.position.y += p.userData.speed * (0.5 + speedFactor);
+          if (p.position.y > 3.8) p.position.y = -3.5;
+        }
+      });
+      renderer.render(scene, camera);
+    }
+
+    updateSputterParams();
+    animate();
+  </script>
+</body>
+</html>
+

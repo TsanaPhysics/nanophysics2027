@@ -1,0 +1,18 @@
+/* Design tokens กลางของรายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์
+ * ใช้ร่วมกันระหว่างพอร์ทัล (Tailwind build), NanoLab 3D, หน้าอาจารย์ และหน้าประกาศความเป็นส่วนตัว
+ * คอนทราสต์ข้อความหลัก/พื้นหลังผ่านเกณฑ์ WCAG 2.2 AA (≥ 4.5:1)
+ * ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+ */
+@import url('../vendor/fonts/fonts.css');
+:root{
+  /* สีพื้น */
+  --nx-bg:#0b1020; --nx-surface:#111a2e; --nx-surface-2:#17223b; --nx-line:#2b3c63;
+  /* ข้อความ */
+  --nx-text:#e6ecff; --nx-text-2:#c3cdea; --nx-muted:#a3b1d4;
+  /* สีแบรนด์และสถานะ */
+  --nx-brand:#38bdf8; --nx-brand-ink:#04111d; --nx-accent:#a78bfa; --nx-ok:#22c55e; --nx-warn:#f59e0b; --nx-bad:#f87171; --nx-gold:#f5c542;
+  /* ตัวอักษร */
+  --nx-font:'Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif; --nx-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  /* รูปทรง */
+  --nx-r-sm:6px; --nx-r:10px; --nx-r-lg:14px; --nx-focus:0 0 0 3px #fde047;
+}

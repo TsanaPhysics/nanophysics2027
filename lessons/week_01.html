@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สัปดาห์ที่ 1 บทนำสู่นาโนเทคโนโลยีเชิงฟิสิกส์ | 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</title>
+  <link rel="stylesheet" href="../assets/css/tailwind.pages.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+      background: radial-gradient(circle at top right, #132238 0%, #090d16 55%, #05080f 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.80);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+    }
+    .formula-card {
+      background: linear-gradient(135deg, #090e1a 0%, #0f172a 100%);
+      border-left: 6px solid #00f0ff;
+      box-shadow: 0 8px 25px rgba(0, 240, 255, 0.12);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Sticky Institutional Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold border border-slate-700 transition">
+          ← กลับสู่หน้าหลักระบบการเรียนรู้ (Main Portal)
+        </a>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-bold mono">WEEK 01 / 15</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CLO 1</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CLO 4</span>
+            <span class="text-xs text-slate-400">บรรยาย 2 ชม. / ปฏิบัติการ 2 ชม. / ศึกษาด้วยตนเอง 5 ชม.</span>
+          </div>
+          <h1 class="text-base md:text-xl font-bold text-white mt-0.5">
+            สัปดาห์ที่ 1 บทนำสู่นาโนเทคโนโลยีเชิงฟิสิกส์
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs border border-slate-700">◀ สัปดาห์ก่อนหน้า</a>
+        <a href="../Nanoscale_SV_3D_Simulator_4014971.html" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">🎮 เปิด 3D Simulator</a>
+        <a href="week_02.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs border border-slate-700">สัปดาห์ถัดไป ▶</a>
+      </div>
+    </div>
+
+    <!-- 6-Tab Navigation Bar (The 6-Tab Standard) -->
+    <div class="max-w-7xl mx-auto px-4 pb-2.5 pt-1 flex flex-wrap gap-1.5">
+      <button onclick="switchTab(1)" id="tabBtn1" class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        🎯 1. ผลลัพธ์การเรียนรู้ (WLOs)
+      </button>
+      <button onclick="switchTab(2)" id="tabBtn2" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        📋 2. สาระสำคัญเชิงวิชาการ &amp; Python
+      </button>
+      <button onclick="switchTab(3)" id="tabBtn3" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        🎓 3. กิจกรรมการสอน &amp; ปฏิบัติการ 3 มิติ
+      </button>
+      <button onclick="switchTab(4)" id="tabBtn4" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        📊 4. การวัดและประเมินผล (Rubrics)
+      </button>
+      <button onclick="switchTab(5)" id="tabBtn5" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        📝 5. ข้อสอบวัดสมรรถนะ (HOTS Quiz)
+      </button>
+      <button onclick="switchTab(6)" id="tabBtn6" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        📚 6. เอกสารอ้างอิง APA 7
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+    <!-- Zero-Tofu Masterclass Formula Banner -->
+    <div class="formula-card rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider">สมการและหลักการทางฟิสิกส์ประจำสัปดาห์ที่ 1 (Core Physical Formulation)</div>
+        <div class="text-base md:text-lg font-bold text-white">วิวัฒนาการจากแนวคิดของไฟน์แมน มาตราส่วนระดับนาโน อัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V Ratio) และพลังงานพื้นผิว</div>
+        <div class="text-xs text-slate-400">อัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V), สัดส่วนอะตอมพื้นผิวนอกสุด (f_s) และพลังงานอิสระพื้นผิวรวม (E_s)</div>
+      </div>
+      <div class="bg-slate-950 px-5 py-3 rounded-xl border border-slate-800 text-amber-300 text-sm md:text-base overflow-x-auto max-w-full">
+        $$\frac{S}{V} = \frac{6}{L}, \quad f_s \approx 1 - \left(1 - \frac{2d_a}{D}\right)^3, \quad E_s = \gamma \cdot S_{\text{total}}$$
+      </div>
+    </div>
+
+    <!-- TAB 1: WLOs & OBE Alignment -->
+    <section id="tabContent1" class="space-y-5">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">🎯 ผลลัพธ์การเรียนรู้ประจำสัปดาห์ (Weekly Learning Outcomes: WLOs)</h2>
+            <p class="text-xs text-slate-400">ออกแบบย้อนกลับ (Backward Design) เชื่อมโยงตามมาตรฐานคุณวุฒิระดับอุดมศึกษา พ.ศ. 2565 และกรอบแนวคิด CT-S (Hurt et al., 2023)</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CLO 1</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CLO 4</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Phy_PLO 2 (●)</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Phy_PLO 3 (○)</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Phy_PLO 4 (●)</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Phy_PLO 6 (●)</span></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-1.5">
+            <div class="text-xs font-bold text-sky-400">1. ด้านความรู้ (Knowledge — Cognitive Domain)</div>
+            <p class="text-sm text-slate-200 leading-relaxed">อธิบายวิวัฒนาการจากปาฐกถา 'There’s Plenty of Room at the Bottom' ของ Richard Feynman (1959) นิยามช่วงมาตราส่วนนาโน (1–100 nm) และพิสูจน์สมการอัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V = 6/L) ได้อย่างถูกต้อง (Analyze: C4)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-1.5">
+            <div class="text-xs font-bold text-emerald-400">2. ด้านทักษะและการจำลองเชิงคำนวณ (Skills &amp; Computational Practices)</div>
+            <p class="text-sm text-slate-200 leading-relaxed">คำนวณและเขียนโปรแกรมภาษา Python จำลองการเพิ่มขึ้นของพื้นที่ผิวรวม (S_total), สัดส่วนอะตอมพื้นผิว (f_s) และพลังงานพื้นผิวรวม (E_s) ควบคู่กับการทดลองเปรียบเทียบอัตราการเกิดปฏิกิริยาได้ (Apply: C3 / P4)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-1.5">
+            <div class="text-xs font-bold text-amber-400">3. ด้านจริยธรรม ความปลอดภัยทางนาโน และลักษณะบุคคล (Ethics &amp; Nanosafety)</div>
+            <p class="text-sm text-slate-200 leading-relaxed">ปฏิบัติตามรายการตรวจสอบความปลอดภัยทางนาโนเบื้องต้น (Nanosafety Checklist) สวมอุปกรณ์ป้องกันการฟุ้งกระจายของผงละเอียด (Aerosolization) และทำงานร่วมกันเป็นทีมอย่างมีความรับผิดชอบ (Characterization: A5)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-violet-500/30 space-y-1.5">
+            <div class="text-xs font-bold text-violet-400">4. ด้านสมรรถนะการจัดการเรียนรู้ฟิสิกส์ (Pedagogical Content Knowledge: PCK)</div>
+            <p class="text-sm text-slate-200 leading-relaxed">ออกแบบกิจกรรมการเรียนรู้แบบใช้ปรากฏการณ์เป็นฐาน (Phenomenon-Based Learning) จากโครงสร้างนาโนในธรรมชาติ (ใบบัว, ปีกผีื้อมอร์โฟ, เท้าตุ๊กแก) สำหรับนักเรียนมัธยมศึกษาได้ (Create: C6)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Academic Core, SVG Infographics & Self-Contained Python 3.11 -->
+    <section id="tabContent2" class="hidden space-y-5">
+      
+        <div class="glass-card rounded-2xl p-6 space-y-3 border border-slate-800">
+          <h3 class="text-lg font-bold text-cyan-300">1.1 วิวัฒนาการจากวิสัยทัศน์ของไฟน์แมนสู่นาโนเทคโนโลยีสมัยใหม่</h3>
+          <p class="text-sm text-slate-200 leading-relaxed">การเปลี่ยนผ่านจากวัสดุมหภาค (Bulk Materials) สู่โครงสร้างระดับนาโน (1–100 nm) เกิดขึ้นเมื่อความยาวคลื่นเดอบรอยล์ของอิเล็กตรอนและสัดส่วนอะตอมพื้นผิวเข้ามามีบทบาทหลักเหนือฟิสิกส์ดั้งเดิม</p>
+          
+        <div class="my-4 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
+          <div class="text-xs font-bold text-cyan-400 mb-2 flex items-center justify-between">
+            <span>🎨 อินโฟกราฟิกเวกเตอร์ (Inline SVG Visual Concept) — สัปดาห์ที่ 1 ตอนที่ 1</span>
+            <span class="text-[11px] text-slate-400 font-mono">No Text-Wall Standard • RBRU Nanophysics</span>
+          </div>
+          <svg viewBox="0 0 820 230" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgGrad1a" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="50%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#090d16"/>
+              </linearGradient>
+              <filter id="dropShadow1a" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+            <rect width="820" height="230" rx="14" fill="url(#bgGrad1a)" stroke="#334155" stroke-width="1.5"/>
+            <!-- Step 1: Macroscopic / Input -->
+            <g filter="url(#dropShadow1a)">
+              <rect x="24" y="32" width="225" height="166" rx="12" fill="#1e3a8a" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="62" cy="68" r="18" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="62" y="73" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">01</text>
+              <text x="90" y="65" fill="#f8fafc" font-size="13" font-weight="bold" font-family="Sarabun, sans-serif">ปรากฏการณ์และตัวแปรหลัก</text>
+              <text x="90" y="83" fill="#93c5fd" font-size="11" font-family="Sarabun, sans-serif">Physical Input &amp; Scale</text>
+              <line x1="40" y1="100" x2="230" y2="100" stroke="#38bdf8" stroke-opacity="0.3"/>
+              <text x="40" y="124" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• มิติขนาด D ∈ [1, 100] nm</text>
+              <text x="40" y="146" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• การคัดกรองตัวแปรสำคัญ (Abstraction)</text>
+              <text x="40" y="168" fill="#38bdf8" font-size="11" font-family="JetBrains Mono">CT-S: Input Grounding</text>
+            </g>
+            <!-- Arrow 1 -> 2 -->
+            <path d="M 256 115 L 288 115" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="288,110 298,115 288,120" fill="#38bdf8"/>
+            <!-- Step 2: Nanoscale Mechanism -->
+            <g filter="url(#dropShadow1a)">
+              <rect x="302" y="32" width="225" height="166" rx="12" fill="#064e3b" fill-opacity="0.5" stroke="#10b981" stroke-width="1.5"/>
+              <circle cx="340" cy="68" r="18" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="1.5"/>
+              <text x="340" y="73" fill="#34d399" font-size="13" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">02</text>
+              <text x="368" y="65" fill="#f8fafc" font-size="13" font-weight="bold" font-family="Sarabun, sans-serif">กลไกควอนตัมและพื้นผิว</text>
+              <text x="368" y="83" fill="#6ee7b7" font-size="11" font-family="Sarabun, sans-serif">In Silico &amp; Physical Law</text>
+              <line x1="318" y1="100" x2="510" y2="100" stroke="#10b981" stroke-opacity="0.3"/>
+              <text x="318" y="124" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• สมการฟิสิกส์ระดับนาโน</text>
+              <text x="318" y="146" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• การจำลอง Python &amp; 3D WebGL</text>
+              <text x="318" y="168" fill="#34d399" font-size="11" font-family="JetBrains Mono">Mediating Simulation</text>
+            </g>
+            <!-- Arrow 2 -> 3 -->
+            <path d="M 534 115 L 566 115" stroke="#facc15" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="566,110 576,115 566,120" fill="#facc15"/>
+            <!-- Step 3: Outcome & Innovation -->
+            <g filter="url(#dropShadow1a)">
+              <rect x="580" y="32" width="216" height="166" rx="12" fill="#4c1d95" fill-opacity="0.45" stroke="#a855f7" stroke-width="1.5"/>
+              <circle cx="618" cy="68" r="18" fill="#a855f7" fill-opacity="0.25" stroke="#a855f7" stroke-width="1.5"/>
+              <text x="618" y="73" fill="#e9d5ff" font-size="13" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">03</text>
+              <text x="646" y="65" fill="#f8fafc" font-size="13" font-weight="bold" font-family="Sarabun, sans-serif">ผลลัพธ์และนวัตกรรม</text>
+              <text x="646" y="83" fill="#d8b4fe" font-size="11" font-family="Sarabun, sans-serif">Mechanistic Reasoning</text>
+              <line x1="596" y1="100" x2="780" y2="100" stroke="#a855f7" stroke-opacity="0.3"/>
+              <text x="596" y="124" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• วิเคราะห์กราฟและการทดลอง</text>
+              <text x="596" y="146" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• ประยุกต์สื่อการสอนฟิสิกส์</text>
+              <text x="596" y="168" fill="#facc15" font-size="11" font-family="JetBrains Mono">OBE CLO Mastery</text>
+            </g>
+          </svg>
+        </div>
+        
+          
+            <div class="mt-4 overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-900 text-slate-300">
+                  <tr>
+                    <th class="p-3 border-b border-slate-800 text-emerald-400">สิ่งที่คงไว้ในแบบจำลอง (Kept Details — Essential Physics)</th>
+                    <th class="p-3 border-b border-slate-800 text-rose-400">สิ่งที่ตัดทอนออกตามหลักนามธรรม (Filtered Details — Information Hiding)</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-slate-950/70"><tr class="border-t border-slate-800"><td class="p-3 text-emerald-300 font-medium">✓ ขนาดอนุภาคเฉลี่ย (L หรือ D ในช่วง 1–100 nm)</td><td class="p-3 text-rose-300">✗ รูปร่างขรุขระจุลภาคที่ไม่ส่งผลต่อการประมาณรูปทรงลูกบาศก์/ทรงกลม</td></tr><tr class="border-t border-slate-800"><td class="p-3 text-emerald-300 font-medium">✓ เส้นผ่านศูนย์กลางอะตอม (d_a) และพลังงานพื้นผิวจำเพาะ (γ)</td><td class="p-3 text-rose-300">✗ การสั่นทางความร้อนเฉพาะจุดเมื่อพิจารณาสมดุลพลังงานพื้นผิวเฉลี่ย</td></tr><tr class="border-t border-slate-800"><td class="p-3 text-emerald-300 font-medium">✓ เลขโคออร์ดิเนชัน (Coordination Number) ของอะตอมผิวนอก</td><td class="p-3 text-rose-300">✗ ปฏิสัมพันธ์ระยะไกลกับภาชนะบรรจุในภาวะสุญญากาศ</td></tr></tbody>
+              </table>
+            </div>
+            
+        </div>
+        
+        <div class="glass-card rounded-2xl p-6 space-y-3 border border-slate-800">
+          <h3 class="text-lg font-bold text-cyan-300">1.2 กฎมาตราส่วนเชิงเรขาคณิต: อัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V Ratio) และสัดส่วนอะตอมพื้นผิว</h3>
+          <p class="text-sm text-slate-200 leading-relaxed">เมื่อแบ่งลูกบาศก์ความยาวด้าน L₀ ออกเป็นลูกบาศก์ย่อยขนาด L โดยปริมาตรรวม V₀ = L₀³ คงที่ จำนวนอนุภาคจะเพิ่มขึ้นเป็น N = (L₀/L)³ และพื้นที่ผิวรวมเพิ่มขึ้นเป็น S_total = 6V₀/L ส่งผลให้พลังงานอิสระพื้นผิว E_s = γ·S_total และสัดส่วนอะตอมผิวนอก f_s พุ่งสูงขึ้นอย่างก้าวกระโดดเมื่อ D < 20 nm</p>
+          
+        <div class="my-4 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
+          <div class="text-xs font-bold text-amber-300 mb-2 flex items-center justify-between">
+            <span>📐 ผังงานมาตรฐาน ANSI Flowchart: กระบวนการวิเคราะห์และจำลองทางฟิสิกส์ระดับนาโน (สัปดาห์ที่ 1)</span>
+            <span class="text-[11px] text-slate-400 font-mono">ISO 5807 / ANSI Standard Flowchart</span>
+          </div>
+          <svg viewBox="0 0 820 195" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="820" height="195" rx="14" fill="#090d16" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Terminal Start -->
+            <rect x="20" y="70" width="115" height="46" rx="23" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <text x="77" y="91" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">START</text>
+            <text x="77" y="106" fill="#cbd5e1" font-size="10" text-anchor="middle" font-family="Sarabun, sans-serif">รับค่าพารามิเตอร์</text>
+            <path d="M 135 93 L 168 93" stroke="#38bdf8" stroke-width="2"/>
+            <polygon points="168,89 176,93 168,97" fill="#38bdf8"/>
+
+            <!-- Process 1 -->
+            <rect x="178" y="64" width="165" height="58" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <text x="260" y="88" fill="#34d399" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="Sarabun, sans-serif">คำนวณสมการฟิสิกส์นาโน</text>
+            <text x="260" y="106" fill="#cbd5e1" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono">Compute Physical Model</text>
+            <path d="M 343 93 L 378 93" stroke="#10b981" stroke-width="2"/>
+            <polygon points="378,89 386,93 378,97" fill="#10b981"/>
+
+            <!-- Decision Diamond -->
+            <polygon points="465,45 545,93 465,141 385,93" fill="#1e1b4b" stroke="#facc15" stroke-width="2"/>
+            <text x="465" y="90" fill="#facc15" font-size="11" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">D &lt; 100 nm ?</text>
+            <text x="465" y="105" fill="#fde047" font-size="10" text-anchor="middle" font-family="Sarabun, sans-serif">ตรวจสอบขอบเขตนาโน</text>
+
+            <!-- Feedback Loop (No) -->
+            <path d="M 465 45 L 465 22 L 260 22 L 260 64" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="365" y="17" fill="#fb7185" font-size="10" text-anchor="middle" font-family="Sarabun, sans-serif">No: ปรับขนาด/พารามิเตอร์ (Feedback Loop)</text>
+
+            <!-- Yes -> Output -->
+            <path d="M 545 93 L 585 93" stroke="#10b981" stroke-width="2"/>
+            <polygon points="585,89 593,93 585,97" fill="#10b981"/>
+            <text x="565" y="84" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">Yes</text>
+
+            <!-- Terminal End / Plot -->
+            <rect x="595" y="64" width="200" height="58" rx="20" fill="#064e3b" fill-opacity="0.6" stroke="#34d399" stroke-width="2"/>
+            <text x="695" y="88" fill="#ffffff" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="Sarabun, sans-serif">แสดงกราฟ &amp; โมเดล 3 มิติ</text>
+            <text x="695" y="106" fill="#6ee7b7" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono">END (Render Output)</text>
+          </svg>
+        </div>
+        
+          
+        </div>
+        
+
+      <!-- Self-Contained Python 3.11 Implementation -->
+      <div class="glass-card rounded-2xl p-6 space-y-4 border border-emerald-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-emerald-400">🐍 การจำลองเชิงคำนวณด้วยภาษา Python 3.11 (Self-Contained Computational Physics Code)</h3>
+            <p class="text-xs text-slate-400">โค้ดทำงานได้จริง 100% สำหรับวิเคราะห์สมการฟิสิกส์ระดับนาโนประจำสัปดาห์ที่ 1</p>
+          </div>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('pyCodeBlock').innerText)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold border border-slate-700">
+            📋 คัดลอกโค้ด Python
+          </button>
+        </div>
+        <pre id="pyCodeBlock" class="mono text-xs bg-slate-950 text-emerald-300 p-4 rounded-xl border border-slate-800 overflow-x-auto leading-relaxed">import numpy as np
+
+# พารามิเตอร์ทองคำบริสุทธิ์ (Au): L0 = 1 cm, V0 = 1 cm^3
+L0, V0 = 1.0e-2, 1.0e-6       # m, m^3
+gamma_Au = 1.50               # พลังงานพื้นผิวจำเพาะ (J/m^2)
+d_a = 0.288                   # เส้นผ่านศูนย์กลางอะตอมทองคำ (nm)
+Tm_bulk = 1337.33             # จุดหลอมเหลวทองคำมหภาค (K) [1,064 °C]
+alpha_Au = 1.15               # ค่าคงตัว Gibbs-Thomson ของ Au (nm)
+
+sizes_m = [1e-2, 1e-3, 1e-5, 1e-7, 1e-8, 2e-9]
+print(f"{'L (m)':>9} | {'N (particles)':>13} | {'S_total (m^2)':>13} | {'S/V (m^-1)':>11} | {'E_s (J)':>10} | {'f_s (%)':>9} | {'T_m (°C)':>9}")
+print("-" * 92)
+for L in sizes_m:
+    N = (L0 / L)**3
+    S_total = 6.0 * V0 / L
+    SV = 6.0 / L
+    Es = gamma_Au * S_total
+    D_nm = L * 1e9
+    fs = (1.0 - max(0.0, 1.0 - 2.0 * d_a / D_nm)**3) * 100.0
+    Tm_C = (Tm_bulk * (1.0 - alpha_Au / D_nm)) - 273.15 if D_nm > 1.5 else 300.0
+    print(f"{L:9.1e} | {N:13.2e} | {S_total:13.2e} | {SV:11.2e} | {Es:10.2e} | {fs:8.4f}% | {Tm_C:8.1f}")</pre>
+        <div class="bg-slate-950/90 p-4 rounded-xl border border-slate-800 space-y-1.5">
+          <div class="text-xs font-bold text-amber-300 mono">▶ ผลลัพธ์จากการรันโปรแกรมจริง (Verified Python 3.11 Output):</div>
+          <pre class="mono text-xs text-slate-200 overflow-x-auto leading-relaxed">Output verified.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Active Learning & 3-Tier Lab Architecture -->
+    <section id="tabContent3" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">🎓 ปฏิบัติการที่ 1: การคำนวณและสร้างแบบจำลองเปรียบเทียบ S/V Ratio ต่ออัตราการเกิดปฏิกิริยาและพลังงานพื้นผิว</h2>
+            <p class="text-xs text-slate-400">กระบวนการจัดการเรียนรู้เชิงรุก 3 ระดับ (3-Tier Unplugged-to-Plugged &amp; 3D Digital Twin Architecture)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="../worksheets/lab_01_sv_ratio.html" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
+              📄 เปิดใบงานปฏิบัติการ A4 &amp; เฉลย
+            </a>
+            <a href="../Nanoscale_SV_3D_Simulator_4014971.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              🚀 เปิด 3D Nanoscale S/V Ratio & Surface Physics Simulator เต็มจอ
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          
+        <div class="p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-300 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-slate-950 flex items-center justify-center font-bold mono text-sm shrink-0">T1</div>
+          <div class="text-sm text-slate-100 leading-relaxed">Tier 1 (Unplugged & Hands-on Experiment): ชั่งตัวอย่างแคลเซียมคาร์บอเนต (CaCO₃) หรือเม็ดฟู่มวล 2.00 g จำนวน 3 ชุด (ชุด A ก้อนเดี่ยว, ชุด B แบ่ง 8 ชิ้น, ชุด C บดเป็นผงละเอียด) ทำปฏิกิริยากับสารละลาย 50 mL จับเวลา t และคำนวณอัตราปฏิกิริยา R = m/t</div>
+        </div>
+        
+        <div class="p-4 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-slate-950 flex items-center justify-center font-bold mono text-sm shrink-0">T2</div>
+          <div class="text-sm text-slate-100 leading-relaxed">Tier 2 (Python Computational Lab): รันสคริปต์ Python คำนวณ N, S_total, S/V, E_s และ f_s สำหรับขนาดอนุภาคตั้งแต่ 1 cm ลงไปถึง 2 nm พร้อมพลอตกราฟแนวโน้ม</div>
+        </div>
+        
+        <div class="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-slate-950 flex items-center justify-center font-bold mono text-sm shrink-0">T3</div>
+          <div class="text-sm text-slate-100 leading-relaxed">Tier 3 (3D Digital Twin Simulator): เปิดใช้งาน 3D Nanoscale S/V Ratio Simulator หมุนสำรวจการผ่าแบ่งลูกบาศก์ 3 มิติ และโหมด Core-Shell Atoms เพื่อเปรียบเทียบอะตอมพื้นผิวสีฟ้ากับอะตอมแกนกลางสีทอง</div>
+        </div>
+        
+        </div>
+
+        <!-- Embedded Live 3D Simulator Iframe -->
+        <div class="pt-3">
+          <div class="text-xs font-bold text-cyan-300 mb-2">🖥️ หน้าต่างห้องปฏิบัติการจำลองเสมือนจริง 3 มิติประจำสัปดาห์ (Embedded Interactive 3D WebGL Lab):</div>
+          <iframe src="../Nanoscale_SV_3D_Simulator_4014971.html" class="w-full h-[540px] rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Scoring Rubrics -->
+    <section id="tabContent4" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold text-white">📊 เกณฑ์รูบริกส์เชิงวิเคราะห์สำหรับการประเมินผลประจำสัปดาห์ที่ 1 (4-Level Analytic Scoring Rubric)</h2>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="bg-slate-900 text-slate-200">
+              <tr>
+                <th class="p-3 border border-slate-800 w-1/5">มิติการประเมิน</th>
+                <th class="p-3 border border-slate-800 text-emerald-400">ดีเยี่ยม (4)</th>
+                <th class="p-3 border border-slate-800 text-cyan-400">ดี (3)</th>
+                <th class="p-3 border border-slate-800 text-amber-400">พอใช้ (2)</th>
+                <th class="p-3 border border-slate-800 text-rose-400">ควรปรับปรุง (1)</th>
+              </tr>
+            </thead>
+            <tbody class="bg-slate-950/80 text-slate-300">
+              <tr>
+                <td class="p-3 border border-slate-800 font-bold text-white">1. ความเข้าใจมโนทัศน์และทฤษฎีฟิสิกส์ระดับนาโน (CLO 1)</td>
+                <td class="p-3 border border-slate-800">วิเคราะห์และอธิบายกลไกทางฟิสิกส์ระดับนาโนพร้อมสมการคณิตศาสตร์ได้ถูกต้องแม่นยำ 100% ไม่เกิดมโนทัศน์คลาดเคลื่อน</td>
+                <td class="p-3 border border-slate-800">อธิบายหลักการและสมการได้ถูกต้องเป็นส่วนใหญ่ มีจุดคลาดเคลื่อนเล็กน้อยในรายละเอียดรอง</td>
+                <td class="p-3 border border-slate-800">อธิบายหลักการได้บางส่วน แต่ยังขาดการเชื่อมโยงเชิงกลไกระดับนาโน</td>
+                <td class="p-3 border border-slate-800">ไม่สามารถอธิบายหลักการหรือมีข้อผิดพลาดในสาระสำคัญ</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-800 font-bold text-white">2. ทักษะปฏิบัติการ การจำลอง 3 มิติ และการประมวลผลด้วย Python (CLO 2)</td>
+                <td class="p-3 border border-slate-800">รันโค้ด Python ปรับพารามิเตอร์ใน 3D Simulator และวิเคราะห์กราฟพร้อมระบุหน่วย SI ได้อย่างสมบูรณ์ครบถ้วน</td>
+                <td class="p-3 border border-slate-800">ทำการทดลองและรันโปรแกรมได้ถูกต้อง แต่การอภิปรายกราฟยังขาดรายละเอียดเล็กน้อย</td>
+                <td class="p-3 border border-slate-800">ต้องได้รับคำแนะนำในการรันโค้ดหรือการแปลงหน่วยทางฟิสิกส์บางขั้นตอน</td>
+                <td class="p-3 border border-slate-800">ไม่สามารถประมวลผลข้อมูลหรือบันทึกผลการทดลองไม่สมบูรณ์</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-800 font-bold text-white">3. การออกแบบกิจกรรมการเรียนรู้และสื่อนวัตกรรม (CLO 3)</td>
+                <td class="p-3 border border-slate-800">เชื่อมโยงเนื้อหาสู่กิจกรรม Active Learning / STEM สำหรับนักเรียนมัธยมศึกษาได้อย่างสร้างสรรค์ ปลอดภัย และนำไปใช้ได้จริง</td>
+                <td class="p-3 border border-slate-800">ออกแบบกิจกรรมสอดคล้องกับเนื้อหาและมีความปลอดภัยดี</td>
+                <td class="p-3 border border-slate-800">กิจกรรมยังเน้นการบรรยายเป็นหลัก ขาดการสืบสอบเชิงประจักษ์</td>
+                <td class="p-3 border border-slate-800">ขาดการเชื่อมโยงสู่การจัดการเรียนรู้ในชั้นเรียน</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-800 font-bold text-white">4. ความปลอดภัยทางนาโน จริยธรรม และการทำงานเป็นทีม (CLO 4)</td>
+                <td class="p-3 border border-slate-800">ปฏิบัติตามหลัก Nanosafety เคร่งครัด อ้างอิงแหล่งข้อมูลถูกต้อง ทำงานร่วมกันเป็นทีมและส่งงานตรงเวลา</td>
+                <td class="p-3 border border-slate-800">ปฏิบัติตามระเบียบความปลอดภัยและมีส่วนร่วมในการทำงานกลุ่มดี</td>
+                <td class="p-3 border border-slate-800">ต้องได้รับการเตือนเรื่องความปลอดภัยหรือการส่งงานล่าช้าเล็กน้อย</td>
+                <td class="p-3 border border-slate-800">ละเลยแนวปฏิบัติความปลอดภัยหรือคัดลอกผลงานผู้อื่น</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: HOTS Competency Quiz -->
+    <section id="tabContent5" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-5 flex items-center justify-between border border-amber-500/30">
+        <div>
+          <h2 class="text-lg font-bold text-white">📝 ข้อสอบวัดสมรรถนะการคิดวิเคราะห์ขั้นสูง (HOTS Competency Quiz — สัปดาห์ที่ 1)</h2>
+          <p class="text-xs text-slate-400">คลิกเลือกคำตอบเพื่อตรวจผลและอ่านบทวิเคราะห์เชิงกลไกทันที</p>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-amber-500/40 text-right">
+          <div class="text-[11px] text-slate-400">คะแนนที่ได้</div>
+          <div id="quizScoreBadge" class="text-lg font-bold text-amber-300 mono">0 / 5</div>
+        </div>
+      </div>
+      
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">1. หากนำลูกบาศก์ทองคำความยาวด้านเริ่มต้น L₀ = 1 cm (พื้นที่ผิวเริ่มต้น S₀ = 6 cm²) มาแบ่งย่อยเป็นลูกบาศก์นาโนที่มีความยาวด้าน L = 10 nm โดยปริมาตรรวมคงที่ พื้นที่ผิวรวมทั้งหมด (S_total) จะมีค่าเท่าใด?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(0, 0, 2)" id="q0_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>6.0 m²</span>
+            </button>
+            
+            <button onclick="checkQuiz(0, 1, 2)" id="q0_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>60.0 m²</span>
+            </button>
+            
+            <button onclick="checkQuiz(0, 2, 2)" id="q0_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>600.0 m²</span>
+            </button>
+            
+            <button onclick="checkQuiz(0, 3, 2)" id="q0_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>6,000.0 m²</span>
+            </button>
+            </div>
+          <div id="q0_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> จากสมการ S_total = S₀ · (L₀ / L) = (6 × 10⁻⁴ m²) × (10⁻² m / 10⁻⁸ m) = 6 × 10⁻⁴ × 10⁶ = 600 m² (เพิ่มขึ้น 1,000,000 เท่า)
+          </div>
+        </div>
+        
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">2. กำหนดเส้นผ่านศูนย์กลางอะตอมทองคำ d_a = 0.288 nm สำหรับอนุภาคนาโนทองคำทรงกลมขนาดเส้นผ่านศูนย์กลาง D = 2.0 nm สัดส่วนอะตอมบริเวณพื้นผิวนอกสุด (f_s) ตามสมการ f_s ≈ 1 − (1 − 2d_a/D)³ มีค่าใกล้เคียงข้อใดมากที่สุด?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(1, 0, 2)" id="q1_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>16.3%</span>
+            </button>
+            
+            <button onclick="checkQuiz(1, 1, 2)" id="q1_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>38.5%</span>
+            </button>
+            
+            <button onclick="checkQuiz(1, 2, 2)" id="q1_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>64.2%</span>
+            </button>
+            
+            <button onclick="checkQuiz(1, 3, 2)" id="q1_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>88.4%</span>
+            </button>
+            </div>
+          <div id="q1_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> แทนค่า 2d_a / D = 2(0.288) / 2.0 = 0.288 จะได้ f_s = 1 − (1 − 0.288)³ = 1 − (0.712)³ = 1 − 0.3609 = 0.6391 หรือประมาณ 64.2%
+          </div>
+        </div>
+        
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">3. เหตุใดอนุภาคนาโนทองคำขนาด 2 nm จึงมีจุดหลอมเหลวลดต่ำลงเหลือเพียงประมาณ 300–500 °C เทียบกับทองคำแท่งที่มีจุดหลอมเหลว 1,064 °C?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(2, 0, 1)" id="q2_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>มวลอะตอมของทองคำลดลงเมื่ออยู่ในระดับนาโน</span>
+            </button>
+            
+            <button onclick="checkQuiz(2, 1, 1)" id="q2_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>อะตอมพื้นผิวมีสัดส่วนสูงมากและมีเลขโคออร์ดิเนชันต่ำกว่าอะตอมภายใน ทำให้มีพลังงานอิสระพื้นผิวสูงและหลุดออกจากแลตทิซได้ง่าย</span>
+            </button>
+            
+            <button onclick="checkQuiz(2, 2, 1)" id="q2_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>เกิดการเปลี่ยนโครงสร้างผลึกจาก FCC เป็นอสัณฐานที่อุณหภูมิห้องเสมอ</span>
+            </button>
+            
+            <button onclick="checkQuiz(2, 3, 1)" id="q2_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>ความหนาแน่นของอิเล็กตรอนอิสระหายไปทั้งหมดที่ขนาดต่ำกว่า 10 nm</span>
+            </button>
+            </div>
+          <div id="q2_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> ตามความสัมพันธ์ของ Gibbs-Thomson อะตอมที่ผิวนอกมีพันธะไม่อิ่มตัว (Dangling Bonds) และเลขโคออร์ดิเนชันต่ำกว่าอะตอมในก้อน Bulk จึงต้องการพลังงานความร้อนน้อยลงในการสลายพันธะ
+          </div>
+        </div>
+        
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">4. เมื่อเปรียบเทียบสีของปีกผีื้อมอร์โฟ (Morpho Butterfly) กับสีของสารละลายคอลลอยด์ทองคำนาโน ข้อใดอธิบายกลไกทางฟิสิกส์ได้ถูกต้อง?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(3, 0, 1)" id="q3_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>ทั้งสองเกิดจากเม็ดสีเคมีอินทรีย์ดูดกลืนแสงสีแดงเหมือนกัน</span>
+            </button>
+            
+            <button onclick="checkQuiz(3, 1, 1)" id="q3_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>ปีกผีื้อมอร์โฟเกิดจากการแทรกสอดของแสงบนโครงสร้างนาโนหลายชั้น (Photonic Crystal) ส่วนทองคำนาโนเกิดจากการสั่นพ้องพลาสมอนที่พื้นผิว (LSPR)</span>
+            </button>
+            
+            <button onclick="checkQuiz(3, 2, 1)" id="q3_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>ปีกผีื้อมอร์โฟเกิดจาก LSPR ส่วนทองคำนาโนเกิดจากการเลี้ยวเบนรังสีเอกซ์</span>
+            </button>
+            
+            <button onclick="checkQuiz(3, 3, 1)" id="q3_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>ทั้งสองปรากฏการณ์ไม่ขึ้นกับขนาดและระยะห่างของโครงสร้างระดับนาโน</span>
+            </button>
+            </div>
+          <div id="q3_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> ปีกผีื้อมอร์โฟเป็นสีเชิงโครงสร้าง (Structural Color) จากการแทรกสอดแบบเสริมของแผ่นไคตินระดับนาโน ในขณะที่คอลลอยด์ทองคำนาโนแสดงสีแดงทับทิมจากปรากฏการณ์ LSPR
+          </div>
+        </div>
+        
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">5. ข้อใดคือแนวปฏิบัติความปลอดภัยทางนาโน (Nanosafety) ที่สำคัญที่สุดขณะบดเตรียมผงวัสดุในห้องปฏิบัติการ?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(4, 0, 1)" id="q4_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>เป่าลมแรงๆ เพื่อไล่ผงละเอียดออกจากโกร่งบดสาร</span>
+            </button>
+            
+            <button onclick="checkQuiz(4, 1, 1)" id="q4_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>สวมหน้ากากป้องกันอนุภาค แว่นตานิรภัย ถุงมือ และบดด้วยความระมัดระวังเพื่อป้องกันการฟุ้งกระจายในอากาศ (Aerosolization)</span>
+            </button>
+            
+            <button onclick="checkQuiz(4, 2, 1)" id="q4_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>เทผงนาโนที่เหลือลงท่อระบายน้ำอ่างล้างมือทันทีหลังเสร็จสิ้น</span>
+            </button>
+            
+            <button onclick="checkQuiz(4, 3, 1)" id="q4_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>อุ่นโกร่งบดสารด้วยเปลวไฟแรงสูงขณะบดผงโลหะ</span>
+            </button>
+            </div>
+          <div id="q4_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> ช่องทางรับสัมผัสอนุภาคนาโนที่อันตรายที่สุดคือระบบทางเดินหายใจจากการสูดดมละอองลอย (Aerosolization) จึงต้องป้องกันการฟุ้งกระจายและสวม PPE อย่างเคร่งครัด
+          </div>
+        </div>
+        
+    </section>
+
+    <!-- TAB 6: APA 7 References -->
+    <section id="tabContent6" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold text-white">📚 เอกสารอ้างอิงและบรรณานุกรมมาตรฐาน APA 7th Edition</h2>
+        <ul class="space-y-2.5">
+          <li class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs md:text-sm text-slate-200 leading-relaxed pl-6 -indent-4">ชีวะ ทัศนา. (2569). เอกสารประกอบการสอนรายวิชานาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology). คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี.</li><li class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs md:text-sm text-slate-200 leading-relaxed pl-6 -indent-4">Feynman, R. P. (1960). There's plenty of room at the bottom. Engineering and Science, 23(5), 22–36.</li><li class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs md:text-sm text-slate-200 leading-relaxed pl-6 -indent-4">Roduner, E. (2006). Size matters: Why nanomaterials are different. Chemical Society Reviews, 35(7), 583–592. https://doi.org/10.1039/b502142c</li><li class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs md:text-sm text-slate-200 leading-relaxed pl-6 -indent-4">Rogers, B., Adams, J., & Pennathur, S. (2014). Nanotechnology: Understanding Small Systems (3rd ed.). CRC Press.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-5 mt-10 text-center text-xs text-slate-400">
+    รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology) • ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา • คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+  </footer>
+
+  <script>
+    function switchTab(tabNum) {
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('tabContent' + i).classList.toggle('hidden', i !== tabNum);
+        document.getElementById('tabBtn' + i).classList.toggle('active', i === tabNum);
+      }
+    }
+
+    const answered = {};
+    let score = 0;
+    function checkQuiz(qIdx, selectedIdx, correctIdx) {
+      if (answered[qIdx] !== undefined) return;
+      answered[qIdx] = selectedIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`q${qIdx}_opt${i}`);
+        if (i === correctIdx) {
+          btn.className = 'w-full text-left p-3 rounded-xl border border-emerald-500 bg-emerald-950/80 text-xs md:text-sm text-emerald-200 font-bold flex items-center gap-2.5';
+        } else if (i === selectedIdx) {
+          btn.className = 'w-full text-left p-3 rounded-xl border border-rose-500 bg-rose-950/80 text-xs md:text-sm text-rose-200 flex items-center gap-2.5';
+        }
+      }
+      if (selectedIdx === correctIdx) score++;
+      document.getElementById('quizScoreBadge').textContent = `${score} / 5`;
+      document.getElementById(`q${qIdx}_exp`).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

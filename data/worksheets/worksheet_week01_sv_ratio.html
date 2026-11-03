@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใบงานปฏิบัติการที่ 1 (A4 Printable Worksheet & Answer Key) | 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</title>
+  <link rel="stylesheet" href="../../assets/css/tailwind.pages.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Sarabun', sans-serif; background: #0f172a; color: #1e293b; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 16mm 18mm;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      border-radius: 6px;
+    }
+    .ans-key { display: none; color: #047857; font-weight: 600; background: #ecfdf5; padding: 2px 6px; border-radius: 4px; }
+    body.show-answers .ans-key { display: inline-block; }
+    body.show-answers .ans-block { display: block; }
+    .ans-block { display: none; background: #ecfdf5; border-left: 4px solid #059669; padding: 10px 12px; margin-top: 6px; color: #065f46; font-size: 0.9rem; border-radius: 4px; }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .a4-page { margin: 0; box-shadow: none; width: 100%; padding: 10mm; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Action Bar (No Print) -->
+  <div class="no-print sticky top-0 z-30 bg-slate-950/95 border-b border-slate-800 px-4 py-3 text-slate-100">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold border border-slate-700">
+          ← กลับสู่หน้าหลัก (Main Portal)
+        </a>
+        <a href="../lessons/week_01.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700">
+          📖 บทเรียนสัปดาห์ที่ 1
+        </a>
+        <a href="../Nanoscale_SV_3D_Simulator_4014971.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+          🎮 เปิด 3D S/V Ratio Simulator
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="document.body.classList.toggle('show-answers')" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
+          🔑 สลับแสดง/ซ่อนเฉลยอาจารย์ (Dynamic Answer Key)
+        </button>
+        <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+          🖨️ สั่งพิมพ์ใบงาน A4 / บันทึก PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 Printable Sheet -->
+  <div class="a4-page space-y-4">
+    <div class="border-2 border-slate-800 p-3 flex justify-between items-center bg-slate-50">
+      <div>
+        <div class="text-base font-bold text-slate-900">ใบงานปฏิบัติการที่ 1 (Laboratory Worksheet 01)</div>
+        <div class="text-sm font-semibold text-slate-700">เรื่อง อัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V Ratio) พลังงานพื้นผิว และอัตราการเกิดปฏิกิริยา</div>
+        <div class="text-xs text-slate-600 mt-0.5">รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology) | ผู้สอน: ผศ.ดร.ชีวะ ทัศนา — มหาวิทยาลัยราชภัฏรำไพพรรณี</div>
+      </div>
+      <div class="border border-slate-700 px-3 py-2 text-center bg-white rounded">
+        <div class="text-xs font-bold text-slate-700">คะแนนที่ได้ (10 คะแนน)</div>
+        <div class="text-sm font-bold text-slate-900 mt-0.5">......... / 10</div>
+        <div class="text-[10px] text-slate-500">CLO 1 (8) | CLO 4 (2)</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2 text-xs border border-slate-400 p-2.5 bg-slate-50/50">
+      <div><strong>กลุ่มปฏิบัติการที่:</strong> ....................</div>
+      <div><strong>หมู่เรียน:</strong> ....................</div>
+      <div><strong>วันที่ทำการทดลอง:</strong> ....../....../2569</div>
+      <div class="col-span-3"><strong>รายชื่อสมาชิก:</strong> 1) ...................................................... 2) ...................................................... 3) ......................................................</div>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold bg-slate-800 text-white px-3 py-1">1. จุดประสงค์เชิงพฤติกรรมและหลักการทางฟิสิกส์ระดับนาโน</h2>
+      <ul class="list-disc list-inside text-xs space-y-1 mt-2 text-slate-800">
+        <li><strong>1.1</strong> คำนวณและสร้างกราฟจำลองความสัมพันธ์ระหว่างขนาดอนุภาค (L หรือ D) กับอัตราส่วนพื้นที่ผิวต่อปริมาตร (S/V Ratio) พื้นที่ผิวรวม (S_total) สัดส่วนอะตอมพื้นผิว (f_s) และพลังงานอิสระพื้นผิวรวม (E_s) ด้วยภาษา Python ได้อย่างถูกต้อง (CLO 1)</li>
+        <li><strong>1.2</strong> ปฏิบัติการทดลองเปรียบเทียบผลของพื้นที่ผิวจำเพาะต่ออัตราการเกิดปฏิกิริยาเคมี-กายภาพ และอธิบายเชื่อมโยงสู่พฤติกรรมของวัสดุระดับนาโนได้ (CLO 1)</li>
+        <li><strong>1.3</strong> ปฏิบัติตามหลักความปลอดภัยทางนาโนเบื้องต้น (Nanosafety) และทำงานร่วมกันเป็นทีมได้อย่างมีประสิทธิภาพ (CLO 4)</li>
+      </ul>
+      <div class="grid grid-cols-2 gap-3 mt-2 text-xs border border-slate-300 p-2.5 bg-slate-50">
+        <div>
+          <strong>1) การขยายตัวของพื้นที่ผิวและพลังงานพื้นผิว:</strong><br>
+          • จำนวนอนุภาคเมื่อแบ่งย่อย: <span class="mono">N = (L₀ / L)³</span><br>
+          • อัตราส่วนพื้นที่ผิวต่อปริมาตร: <span class="mono">S / V = 6 / L</span> (หรือ <span class="mono">6 / D</span>)<br>
+          • พื้นที่ผิวรวมทั้งหมด: <span class="mono">S_total = 6 V₀ / L = S₀ (L₀ / L)</span><br>
+          • พลังงานอิสระพื้นผิวรวม: <span class="mono">E_s = γ · S_total</span>
+        </div>
+        <div>
+          <strong>2) สัดส่วนอะตอมบริเวณพื้นผิวนอกสุด (Surface Atom Fraction):</strong><br>
+          • สำหรับอนุภาคนาโนขนาด <span class="mono">D</span> ที่ประกอบด้วยอะตอมขนาด <span class="mono">d_a</span>:<br>
+          <span class="mono font-bold">f_s = N_surface / N_total ≈ 1 − (1 − 2d_a / D)³</span><br>
+          • เมื่อ <span class="mono">D &lt; 20 nm</span> ค่า <span class="mono">f_s</span> จะพุ่งสูงขึ้นอย่างก้าวกระโดด เกิดพันธะไม่อิ่มตัว (Dangling Bonds) สูง
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold bg-slate-800 text-white px-3 py-1">2. ตอนที่ 1: การจำลองเชิงตัวเลขด้วยภาษา Python (ลูกบาศก์ทองคำบริสุทธิ์ Au: L₀ = 1 cm, V₀ = 10⁻⁶ m³, γ_Au = 1.50 J/m², d_a = 0.288 nm)</h2>
+      <pre class="mono text-[11px] bg-slate-900 text-emerald-300 p-2.5 rounded mt-2 overflow-x-auto">import numpy as np
+L0, V0, gamma_Au, d_a = 1.0e-2, 1.0e-6, 1.50, 0.288  # m, m^3, J/m^2, nm
+sample_L = [1e-2, 1e-3, 1e-5, 1e-7, 1e-8, 2e-9]      # ความยาวด้าน L (m)
+for L in sample_L:
+    N = (L0 / L)**3
+    S_total = 6.0 * V0 / L
+    SV_ratio = 6.0 / L
+    E_s = gamma_Au * S_total
+    f_s = (1.0 - max(0.0, 1.0 - 2.0 * d_a / (L * 1e9))**3) * 100.0
+    print(f"L={L:.1e} m | N={N:.2e} | S_tot={S_total:.2e} m^2 | S/V={SV_ratio:.2e} m^-1 | Es={E_s:.2e} J | fs={f_s:.4f}%")</pre>
+
+      <div class="text-xs font-bold mt-2 mb-1">ตารางบันทึกผลที่ 1.1 ผลการจำลองพารามิเตอร์ทางฟิสิกส์เมื่อย่อขนาดวัสดุจากระดับเซนติเมตรสู่ระดับนาโน</div>
+      <table class="w-full text-xs border-collapse border border-slate-400 text-center">
+        <thead class="bg-slate-200 font-bold">
+          <tr>
+            <th class="border border-slate-400 p-1.5">ขนาดด้าน L</th>
+            <th class="border border-slate-400 p-1.5">L (m)</th>
+            <th class="border border-slate-400 p-1.5">จำนวนอนุภาค N</th>
+            <th class="border border-slate-400 p-1.5">พื้นที่ผิวรวม S_total (m²)</th>
+            <th class="border border-slate-400 p-1.5">อัตราส่วน S/V (m⁻¹)</th>
+            <th class="border border-slate-400 p-1.5">พลังงานพื้นผิว E_s (J)</th>
+            <th class="border border-slate-400 p-1.5">สัดส่วนอะตอมผิว f_s (%)</th>
+          </tr>
+        </thead>
+        <tbody class="mono">
+          <tr>
+            <td class="border border-slate-400 p-1.5">1 cm (ตัวอย่าง)</td>
+            <td class="border border-slate-400 p-1.5">1.0 × 10⁻²</td>
+            <td class="border border-slate-400 p-1.5">1</td>
+            <td class="border border-slate-400 p-1.5">6.00 × 10⁻⁴</td>
+            <td class="border border-slate-400 p-1.5">6.00 × 10²</td>
+            <td class="border border-slate-400 p-1.5">9.00 × 10⁻⁴</td>
+            <td class="border border-slate-400 p-1.5">0.0002 %</td>
+          </tr>
+          <tr>
+            <td class="border border-slate-400 p-1.5">1 mm</td>
+            <td class="border border-slate-400 p-1.5">1.0 × 10⁻³</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">1.00 × 10³</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">6.00 × 10⁻³</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">6.00 × 10³</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">9.00 × 10⁻³</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">0.0017 %</span></td>
+          </tr>
+          <tr>
+            <td class="border border-slate-400 p-1.5">10 μm</td>
+            <td class="border border-slate-400 p-1.5">1.0 × 10⁻⁵</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">1.00 × 10⁹</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">6.00 × 10⁻¹</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">6.00 × 10⁵</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">9.00 × 10⁻¹</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">0.1727 %</span></td>
+          </tr>
+          <tr>
+            <td class="border border-slate-400 p-1.5">100 nm</td>
+            <td class="border border-slate-400 p-1.5">1.0 × 10⁻⁷</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">1.00 × 10¹⁵</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">6.00 × 10¹</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">6.00 × 10⁷</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">9.00 × 10¹</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">1.7181 %</span></td>
+          </tr>
+          <tr>
+            <td class="border border-slate-400 p-1.5">10 nm</td>
+            <td class="border border-slate-400 p-1.5">1.0 × 10⁻⁸</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">1.00 × 10¹⁸</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">6.00 × 10²</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">6.00 × 10⁸</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">9.00 × 10²</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">16.2981 %</span></td>
+          </tr>
+          <tr>
+            <td class="border border-slate-400 p-1.5">2 nm</td>
+            <td class="border border-slate-400 p-1.5">2.0 × 10⁻⁹</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">1.25 × 10²⁰</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">3.00 × 10³</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">3.00 × 10⁹</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">4.50 × 10³</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">64.2089 %</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold bg-slate-800 text-white px-3 py-1">3. ตอนที่ 2: การทดลองผลของขนาดอนุภาคต่ออัตราการเกิดปฏิกิริยา (CaCO₃ / เม็ดฟู่ มวลชุดละ 2.00 g)</h2>
+      <table class="w-full text-xs border-collapse border border-slate-400 text-center mt-2">
+        <thead class="bg-slate-200 font-bold">
+          <tr>
+            <th class="border border-slate-400 p-1.5">ชุดทดลอง</th>
+            <th class="border border-slate-400 p-1.5">ลักษณะทางกายภาพ</th>
+            <th class="border border-slate-400 p-1.5">ขนาดเฉลี่ย (mm)</th>
+            <th class="border border-slate-400 p-1.5">มวล m (g)</th>
+            <th class="border border-slate-400 p-1.5">เวลาสิ้นสุด t (s)</th>
+            <th class="border border-slate-400 p-1.5">อัตรา R = m/t (g/s)</th>
+            <th class="border border-slate-400 p-1.5">ผลการสังเกต</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border border-slate-400 p-1.5 font-bold">ชุด A</td>
+            <td class="border border-slate-400 p-1.5">ก้อนเดี่ยว (Bulk)</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">~20.0 mm</span></td>
+            <td class="border border-slate-400 p-1.5">2.00</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">62.0 s</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">0.0323 g/s</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">ฟองแก๊สเกิดเฉพาะผิวนอกช้าๆ</span></td>
+          </tr>
+          <tr>
+            <td class="border border-slate-400 p-1.5 font-bold">ชุด B</td>
+            <td class="border border-slate-400 p-1.5">แบ่งย่อย 8 ชิ้น</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">~10.0 mm</span></td>
+            <td class="border border-slate-400 p-1.5">2.00</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">34.0 s</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">0.0588 g/s</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">ฟองแก๊สเร็วขึ้นตามรอยแตกใหม่</span></td>
+          </tr>
+          <tr>
+            <td class="border border-slate-400 p-1.5 font-bold">ชุด C</td>
+            <td class="border border-slate-400 p-1.5">ผงบดละเอียด</td>
+            <td class="border border-slate-400 p-1.5">&lt; 0.10 mm</td>
+            <td class="border border-slate-400 p-1.5">2.00</td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">8.5 s</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">0.2353 g/s</span></td>
+            <td class="border border-slate-400 p-1.5"><span class="ans-key">ฟองแก๊สพุ่งรุนแรงทันที (R_C/R_A ≈ 7.3 เท่า)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold bg-slate-800 text-white px-3 py-1">4. คำถามวิเคราะห์เชิงฟิสิกส์และการประยุกต์สู่การจัดการเรียนรู้</h2>
+      <div class="space-y-2 mt-2 text-xs">
+        <div>
+          <strong>ข้อ 1.</strong> เหตุใดเมื่อขนาดอนุภาคทองคำเล็กลงต่ำกว่า 20 nm สัดส่วนอะตอมพื้นผิว (<span class="mono">f_s</span>) จึงเพิ่มขึ้นอย่างก้าวกระโดดแบบไม่เป็นเชิงเส้น และปรากฏการณ์นี้ส่งผลให้จุดหลอมเหลวของอนุภาคนาโนทองคำลดต่ำกว่าทองคำแท่ง (1,064 °C) ได้อย่างไร?
+          <div class="ans-block">
+            <strong>แนวคำตอบมาตรฐาน:</strong> เนื่องจากจำนวนอะตอมทั้งหมดแปรผันตามปริมาตร (<span class="mono">D³</span>) ในขณะที่จำนวนอะตอมที่ชั้นผิวนอกสุดแปรผันตามพื้นที่ผิว (<span class="mono">D²</span>) ตามสมการ <span class="mono">f_s ≈ 1 − (1 − 2d_a/D)³</span> เมื่อ <span class="mono">D &lt; 20 nm</span> อัตราส่วน <span class="mono">2d_a/D</span> มีค่าสูงขึ้นมาก ทำให้สัดส่วนอะตอมที่อยู่บนผิวนอกพุ่งจาก 1.7% (ที่ 100 nm) เป็น 64.2% (ที่ 2 nm) อะตอมพื้นผิวเหล่านี้มีเลขโคออร์ดิเนชัน (Coordination Number) ต่ำกว่าอะตอมด้านใน จึงเกิดพันธะไม่อิ่มตัว (Dangling Bonds) และพลังงานอิสระพื้นผิวสูง ใช้พลังงานความร้อนน้อยลงในการทำลายโครงสร้างผลึกที่ผิว ส่งผลให้เกิดปรากฏการณ์ Melting Point Depression ตามสมการ Gibbs-Thomson (<span class="mono">T_m(D) = T_m(bulk)[1 − α/D]</span>)
+          </div>
+        </div>
+        <div>
+          <strong>ข้อ 2.</strong> จงเชื่อมโยงผลการทดลองในตอนที่ 2 กับสมการ <span class="mono">E_s = γ · S_total</span> เพื่ออธิบายว่าเหตุใดวัสดุเร่งปฏิกิริยาด้วยแสง (<span class="mono">TiO₂, ZnO</span>) และเซนเซอร์ตรวจจับแก๊ส จึงต้องสังเคราะห์ให้มีโครงสร้างระดับนาโน?
+          <div class="ans-block">
+            <strong>แนวคำตอบมาตรฐาน:</strong> การย่อขนาดวัสดุสู่ระดับนาโนทำให้พื้นที่ผิวจำเพาะ (<span class="mono">S_total</span>) และพลังงานอิสระพื้นผิวรวม (<span class="mono">E_s = γ · S_total</span>) เพิ่มขึ้นนับล้านเท่าต่อมวลที่เท่ากัน ส่งผลให้มีความหนาแน่นของตำแหน่งกัมมันต์ (Active Sites) บนพื้นผิวสูงมาก โมเลกุลของสารมลพิษหรือแก๊สเป้าหมายจึงดูดซับและแลกเปลี่ยนอิเล็กตรอนที่ผิวเซนเซอร์หรือตัวเร่งปฏิกิริยา <span class="mono">TiO₂/ZnO</span> ได้อย่างรวดเร็วและมีความไว (Sensitivity) สูงกว่าผงระดับไมครอนหลายเท่าตัว
+          </div>
+        </div>
+        <div>
+          <strong>ข้อ 3.</strong> โจทย์สมรรถนะครูฟิสิกส์นวัตกร: หากท่านต้องสอนนักเรียนชั้นมัธยมศึกษาตอนปลายเรื่อง "ผลกระทบเชิงขนาดและพื้นที่ผิวต่อสมบัติของวัสดุนาโน" โดยใช้สื่อต้นทุนต่ำในโรงเรียน ท่านจะออกแบบกิจกรรมการเรียนรู้แบบสืบสอบ (Inquiry-Based) อย่างไร?
+          <div class="ans-block">
+            <strong>แนวคำตอบมาตรฐาน:</strong> ออกแบบกิจกรรม 5E Inquiry โดยใช้ (1) กิจกรรม Unplugged ตัดแบ่งก้อนดินน้ำมันหรือเต้าหู้ขนาด 4×4×4 cm³ ออกเป็นลูกบาศก์ย่อยพร้อมวัดพื้นที่ผิวที่เปิดใหม่เทียบกับสูตร <span class="mono">S/V = 6/L</span>, (2) ทดลองเปรียบเทียบอัตราการฟู่ของเม็ดฟู่วิตามินซีแบบเต็มเม็ด หัก 4 ส่วน และบดละเอียด พร้อมจับเวลาและคำนวณอัตราปฏิกิริยา, และ (3) เชื่อมโยงสู่ชุดจำลอง 3 มิติ <span class="mono">Nanoscale S/V Ratio Simulator</span> บนสมาร์ทโฟนเพื่อสรุปผลระดับอะตอม
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

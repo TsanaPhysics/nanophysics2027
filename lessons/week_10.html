@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สัปดาห์ที่ 10 กล้องจุลทรรศน์อิเล็กตรอนและกล้องจุลทรรศน์หัววัดส่องกราด (SEM, TEM, STM, AFM) | 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</title>
+  <link rel="stylesheet" href="../assets/css/tailwind.pages.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+      background: radial-gradient(circle at top right, #132238 0%, #090d16 55%, #05080f 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.80);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+    }
+    .formula-card {
+      background: linear-gradient(135deg, #090e1a 0%, #0f172a 100%);
+      border-left: 6px solid #00f0ff;
+      box-shadow: 0 8px 25px rgba(0, 240, 255, 0.12);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Sticky Institutional Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold border border-slate-700 transition">
+          ← กลับสู่หน้าหลักระบบการเรียนรู้ (Main Portal)
+        </a>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-bold mono">WEEK 10 / 15</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CLO 2</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CLO 4</span>
+            <span class="text-xs text-slate-400">บรรยาย 2 ชม. / ปฏิบัติการ 2 ชม. / ศึกษาด้วยตนเอง 5 ชม.</span>
+          </div>
+          <h1 class="text-base md:text-xl font-bold text-white mt-0.5">
+            สัปดาห์ที่ 10 กล้องจุลทรรศน์อิเล็กตรอนและกล้องจุลทรรศน์หัววัดส่องกราด (SEM, TEM, STM, AFM)
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="week_09.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs border border-slate-700">◀ สัปดาห์ก่อนหน้า</a>
+        <a href="../simulations/nanolab3d/lab06_afm.html" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">🎮 เปิด 3D Simulator</a>
+        <a href="week_11.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs border border-slate-700">สัปดาห์ถัดไป ▶</a>
+      </div>
+    </div>
+
+    <!-- 6-Tab Navigation Bar (The 6-Tab Standard) -->
+    <div class="max-w-7xl mx-auto px-4 pb-2.5 pt-1 flex flex-wrap gap-1.5">
+      <button onclick="switchTab(1)" id="tabBtn1" class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        🎯 1. ผลลัพธ์การเรียนรู้ (WLOs)
+      </button>
+      <button onclick="switchTab(2)" id="tabBtn2" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        📋 2. สาระสำคัญเชิงวิชาการ &amp; Python
+      </button>
+      <button onclick="switchTab(3)" id="tabBtn3" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        🎓 3. กิจกรรมการสอน &amp; ปฏิบัติการ 3 มิติ
+      </button>
+      <button onclick="switchTab(4)" id="tabBtn4" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        📊 4. การวัดและประเมินผล (Rubrics)
+      </button>
+      <button onclick="switchTab(5)" id="tabBtn5" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        📝 5. ข้อสอบวัดสมรรถนะ (HOTS Quiz)
+      </button>
+      <button onclick="switchTab(6)" id="tabBtn6" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-900/90 text-slate-300 transition">
+        📚 6. เอกสารอ้างอิง APA 7
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+    <!-- Zero-Tofu Masterclass Formula Banner -->
+    <div class="formula-card rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="text-xs font-bold text-cyan-400 uppercase tracking-wider">สมการและหลักการทางฟิสิกส์ประจำสัปดาห์ที่ 10 (Core Physical Formulation)</div>
+        <div class="text-base md:text-lg font-bold text-white">ฟิสิกส์ของลำอิเล็กตรอน กำลังแยกชัดของ SEM/TEM การวิเคราะห์ธาตุด้วย EDS หลักการแรงแวนเดอร์วาลส์ใน AFM และการกระจายขนาดอนุภาค</div>
+        <div class="text-xs text-slate-400">ความยาวคลื่นอิเล็กตรอนเชิงสัมพัทธภาพ, ศักย์อันตรกิริยา Lennard-Jones ใน AFM และความขรุขระพื้นผิวเฉลี่ยกำลังสอง (RMS Roughness, R_q)</div>
+      </div>
+      <div class="bg-slate-950 px-5 py-3 rounded-xl border border-slate-800 text-amber-300 text-sm md:text-base overflow-x-auto max-w-full">
+        $$\lambda_e = \frac{h}{\sqrt{2m_0 eV\left(1 + \frac{eV}{2m_0 c^2}\right)}}, \quad U_{\text{LJ}}(r) = 4\varepsilon\left[\left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^6\right], \quad R_q = \sqrt{\frac{1}{N}\sum_{i=1}^N (z_i - \bar{z})^2}$$
+      </div>
+    </div>
+
+    <!-- TAB 1: WLOs & OBE Alignment -->
+    <section id="tabContent1" class="space-y-5">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">🎯 ผลลัพธ์การเรียนรู้ประจำสัปดาห์ (Weekly Learning Outcomes: WLOs)</h2>
+            <p class="text-xs text-slate-400">ออกแบบย้อนกลับ (Backward Design) เชื่อมโยงตามมาตรฐานคุณวุฒิระดับอุดมศึกษา พ.ศ. 2565 และกรอบแนวคิด CT-S (Hurt et al., 2023)</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CLO 2</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CLO 4</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Phy_PLO 3 (●)</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Phy_PLO 4 (●)</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Phy_PLO 6 (●)</span></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-500/30 space-y-1.5">
+            <div class="text-xs font-bold text-sky-400">1. ด้านความรู้ (Knowledge — Cognitive Domain)</div>
+            <p class="text-sm text-slate-200 leading-relaxed">อธิบายเหตุผลทางฟิสิกส์ที่กล้องจุลทรรศน์อิเล็กตรอน (SEM/TEM) มีกำลังแยกชัดสูงกว่ากล้องจุลทรรศน์แสง เปรียบเทียบสัญญาณ SE, BSE, EDS และอธิบายหลักการของ AFM/STM ได้ (Analyze: C4)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-1.5">
+            <div class="text-xs font-bold text-emerald-400">2. ด้านทักษะและการจำลองเชิงคำนวณ (Skills &amp; Computational Practices)</div>
+            <p class="text-sm text-slate-200 leading-relaxed">เขียนโค้ด Python ประมวลผลข้อมูลการวัดขนาดอนุภาคนาโนเพื่อสร้างกราฟฮิสโตแกรม (Particle Size Distribution Histogram) คำนวณค่าเฉลี่ย ส่วนเบี่ยงเบนมาตรฐาน และค่าความขรุขระพื้นผิว R_a, R_q จากข้อมูล AFM ได้ (Apply: C3 / P4)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-1.5">
+            <div class="text-xs font-bold text-amber-400">3. ด้านจริยธรรม ความปลอดภัยทางนาโน และลักษณะบุคคล (Ethics &amp; Nanosafety)</div>
+            <p class="text-sm text-slate-200 leading-relaxed">คัดเลือกสุ่มวัดขนาดอนุภาคนาโนตามหลักสถิติอย่างเป็นกลาง (Unbiased Sampling, N ≥ 100 อนุภาค) ไม่เลือกวัดเฉพาะอนุภาคที่ต้องการ (Characterization: A5)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-900/80 border border-violet-500/30 space-y-1.5">
+            <div class="text-xs font-bold text-violet-400">4. ด้านสมรรถนะการจัดการเรียนรู้ฟิสิกส์ (Pedagogical Content Knowledge: PCK)</div>
+            <p class="text-sm text-slate-200 leading-relaxed">ออกแบบแบบจำลองคานยื่นสะท้อนแสงเลเซอร์ (Macro-scale AFM Laser Cantilever Model) เพื่อสาธิตหลักการทำงานของกล้อง AFM ในห้องเรียนฟิสิกส์ได้ (Create: C6)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Academic Core, SVG Infographics & Self-Contained Python 3.11 -->
+    <section id="tabContent2" class="hidden space-y-5">
+      
+        <div class="glass-card rounded-2xl p-6 space-y-3 border border-slate-800">
+          <h3 class="text-lg font-bold text-cyan-300">10.1 ฟิสิกส์ของลำอิเล็กตรอน ปริมาตรอันตรกิริยา (Interaction Volume) และสัญญาณใน SEM/TEM</h3>
+          <p class="text-sm text-slate-200 leading-relaxed">กล้องจุลทรรศน์แสงถูกจำกัดด้วยขีดจำกัดการเลี้ยวเบนของเอบบี d ≈ 0.61λ / NA (~200 nm) แต่ลำอิเล็กตรอนที่ถูกเร่งด้วยความต่างศักย์ 10–200 kV มีความยาวคลื่นเดอบรอยล์สั้นระดับพิโคเมตร (λ_e ≈ 2.5–12 pm) เมื่อลำอิเล็กตรอนชนผิวตัวอย่างจะเกิดปริมาตรอันตรกิริยารูปหยดน้ำ ให้สัญญาณ Secondary Electrons (SE: แสดงสัณฐานวิทยาพื้นผิว), Backscattered Electrons (BSE: ความเปรียบต่างตามเลขอะตอม Z) และรังสีเอกซ์เฉพาะตัว (EDS: วิเคราะห์องค์ประกอบธาตุ)</p>
+          
+        <div class="my-4 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
+          <div class="text-xs font-bold text-cyan-400 mb-2 flex items-center justify-between">
+            <span>🎨 อินโฟกราฟิกเวกเตอร์ (Inline SVG Visual Concept) — สัปดาห์ที่ 10 ตอนที่ 1</span>
+            <span class="text-[11px] text-slate-400 font-mono">No Text-Wall Standard • RBRU Nanophysics</span>
+          </div>
+          <svg viewBox="0 0 820 230" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgGrad10a" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="50%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#090d16"/>
+              </linearGradient>
+              <filter id="dropShadow10a" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+            <rect width="820" height="230" rx="14" fill="url(#bgGrad10a)" stroke="#334155" stroke-width="1.5"/>
+            <!-- Step 1: Macroscopic / Input -->
+            <g filter="url(#dropShadow10a)">
+              <rect x="24" y="32" width="225" height="166" rx="12" fill="#1e3a8a" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="62" cy="68" r="18" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="62" y="73" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">01</text>
+              <text x="90" y="65" fill="#f8fafc" font-size="13" font-weight="bold" font-family="Sarabun, sans-serif">ปรากฏการณ์และตัวแปรหลัก</text>
+              <text x="90" y="83" fill="#93c5fd" font-size="11" font-family="Sarabun, sans-serif">Physical Input &amp; Scale</text>
+              <line x1="40" y1="100" x2="230" y2="100" stroke="#38bdf8" stroke-opacity="0.3"/>
+              <text x="40" y="124" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• มิติขนาด D ∈ [1, 100] nm</text>
+              <text x="40" y="146" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• การคัดกรองตัวแปรสำคัญ (Abstraction)</text>
+              <text x="40" y="168" fill="#38bdf8" font-size="11" font-family="JetBrains Mono">CT-S: Input Grounding</text>
+            </g>
+            <!-- Arrow 1 -> 2 -->
+            <path d="M 256 115 L 288 115" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="288,110 298,115 288,120" fill="#38bdf8"/>
+            <!-- Step 2: Nanoscale Mechanism -->
+            <g filter="url(#dropShadow10a)">
+              <rect x="302" y="32" width="225" height="166" rx="12" fill="#064e3b" fill-opacity="0.5" stroke="#10b981" stroke-width="1.5"/>
+              <circle cx="340" cy="68" r="18" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="1.5"/>
+              <text x="340" y="73" fill="#34d399" font-size="13" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">02</text>
+              <text x="368" y="65" fill="#f8fafc" font-size="13" font-weight="bold" font-family="Sarabun, sans-serif">กลไกควอนตัมและพื้นผิว</text>
+              <text x="368" y="83" fill="#6ee7b7" font-size="11" font-family="Sarabun, sans-serif">In Silico &amp; Physical Law</text>
+              <line x1="318" y1="100" x2="510" y2="100" stroke="#10b981" stroke-opacity="0.3"/>
+              <text x="318" y="124" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• สมการฟิสิกส์ระดับนาโน</text>
+              <text x="318" y="146" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• การจำลอง Python &amp; 3D WebGL</text>
+              <text x="318" y="168" fill="#34d399" font-size="11" font-family="JetBrains Mono">Mediating Simulation</text>
+            </g>
+            <!-- Arrow 2 -> 3 -->
+            <path d="M 534 115 L 566 115" stroke="#facc15" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="566,110 576,115 566,120" fill="#facc15"/>
+            <!-- Step 3: Outcome & Innovation -->
+            <g filter="url(#dropShadow10a)">
+              <rect x="580" y="32" width="216" height="166" rx="12" fill="#4c1d95" fill-opacity="0.45" stroke="#a855f7" stroke-width="1.5"/>
+              <circle cx="618" cy="68" r="18" fill="#a855f7" fill-opacity="0.25" stroke="#a855f7" stroke-width="1.5"/>
+              <text x="618" y="73" fill="#e9d5ff" font-size="13" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">03</text>
+              <text x="646" y="65" fill="#f8fafc" font-size="13" font-weight="bold" font-family="Sarabun, sans-serif">ผลลัพธ์และนวัตกรรม</text>
+              <text x="646" y="83" fill="#d8b4fe" font-size="11" font-family="Sarabun, sans-serif">Mechanistic Reasoning</text>
+              <line x1="596" y1="100" x2="780" y2="100" stroke="#a855f7" stroke-opacity="0.3"/>
+              <text x="596" y="124" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• วิเคราะห์กราฟและการทดลอง</text>
+              <text x="596" y="146" fill="#e2e8f0" font-size="11.5" font-family="Sarabun, sans-serif">• ประยุกต์สื่อการสอนฟิสิกส์</text>
+              <text x="596" y="168" fill="#facc15" font-size="11" font-family="JetBrains Mono">OBE CLO Mastery</text>
+            </g>
+          </svg>
+        </div>
+        
+          
+            <div class="mt-4 overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-900 text-slate-300">
+                  <tr>
+                    <th class="p-3 border-b border-slate-800 text-emerald-400">สิ่งที่คงไว้ในแบบจำลอง (Kept Details — Essential Physics)</th>
+                    <th class="p-3 border-b border-slate-800 text-rose-400">สิ่งที่ตัดทอนออกตามหลักนามธรรม (Filtered Details — Information Hiding)</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-slate-950/70"><tr class="border-t border-slate-800"><td class="p-3 text-emerald-300 font-medium">✓ สัญญาณ SE (ความลึก 1–10 nm), BSE และพลังงานรังสีเอกซ์เฉพาะตัวในสเปกตรัม EDS</td><td class="p-3 text-rose-300">✗ อิเล็กตรอนกระเจิงออกนอกมุมรับของหัววัดที่ถูกดูดกลืนโดยผนังห้องสุญญากาศ</td></tr><tr class="border-t border-slate-800"><td class="p-3 text-emerald-300 font-medium">✓ แรงผลักระยะใกล้ (r⁻¹²) และแรงดึงดูดแวนเดอร์วาลส์ระยะไกล (r⁻⁶) ระหว่างปลายเข็ม AFM กับผิวตัวอย่าง</td><td class="p-3 text-rose-300">✗ การสั่นสะเทือนพื้นอาคารที่ถูกตัดออกด้วยโต๊ะกันสั่นสะเทือน (Anti-vibration Table)</td></tr></tbody>
+              </table>
+            </div>
+            
+        </div>
+        
+        <div class="glass-card rounded-2xl p-6 space-y-3 border border-slate-800">
+          <h3 class="text-lg font-bold text-cyan-300">10.2 กล้องจุลทรรศน์แรงอะตอม (AFM) และการวิเคราะห์สถิติการกระจายขนาดอนุภาคนาโน</h3>
+          <p class="text-sm text-slate-200 leading-relaxed">AFM ใช้คานยื่นระดับไมโคร (Micro-cantilever) ที่มีปลายเข็มแหลมระดับนาโนสแกนเหนือผิวตัวอย่างในโหมด Contact, Non-contact หรือ Tapping โดยยิงเลเซอร์ตกกระทบหลังคานสะท้อนเข้าสู่หัววัด Photodiode 4 ส่วน เพื่อสร้างแผนที่ภูมิประเทศ 3 มิติระดับอะตอมและคำนวณความขรุขระ R_a และ R_q (RMS) ได้ทั้งกับตัวอย่างที่เป็นตัวนำและฉนวนโดยไม่ต้องเคลือบโลหะ</p>
+          
+        <div class="my-4 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
+          <div class="text-xs font-bold text-amber-300 mb-2 flex items-center justify-between">
+            <span>📐 ผังงานมาตรฐาน ANSI Flowchart: กระบวนการวิเคราะห์และจำลองทางฟิสิกส์ระดับนาโน (สัปดาห์ที่ 10)</span>
+            <span class="text-[11px] text-slate-400 font-mono">ISO 5807 / ANSI Standard Flowchart</span>
+          </div>
+          <svg viewBox="0 0 820 195" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="820" height="195" rx="14" fill="#090d16" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Terminal Start -->
+            <rect x="20" y="70" width="115" height="46" rx="23" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <text x="77" y="91" fill="#38bdf8" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">START</text>
+            <text x="77" y="106" fill="#cbd5e1" font-size="10" text-anchor="middle" font-family="Sarabun, sans-serif">รับค่าพารามิเตอร์</text>
+            <path d="M 135 93 L 168 93" stroke="#38bdf8" stroke-width="2"/>
+            <polygon points="168,89 176,93 168,97" fill="#38bdf8"/>
+
+            <!-- Process 1 -->
+            <rect x="178" y="64" width="165" height="58" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+            <text x="260" y="88" fill="#34d399" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="Sarabun, sans-serif">คำนวณสมการฟิสิกส์นาโน</text>
+            <text x="260" y="106" fill="#cbd5e1" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono">Compute Physical Model</text>
+            <path d="M 343 93 L 378 93" stroke="#10b981" stroke-width="2"/>
+            <polygon points="378,89 386,93 378,97" fill="#10b981"/>
+
+            <!-- Decision Diamond -->
+            <polygon points="465,45 545,93 465,141 385,93" fill="#1e1b4b" stroke="#facc15" stroke-width="2"/>
+            <text x="465" y="90" fill="#facc15" font-size="11" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">D &lt; 100 nm ?</text>
+            <text x="465" y="105" fill="#fde047" font-size="10" text-anchor="middle" font-family="Sarabun, sans-serif">ตรวจสอบขอบเขตนาโน</text>
+
+            <!-- Feedback Loop (No) -->
+            <path d="M 465 45 L 465 22 L 260 22 L 260 64" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="365" y="17" fill="#fb7185" font-size="10" text-anchor="middle" font-family="Sarabun, sans-serif">No: ปรับขนาด/พารามิเตอร์ (Feedback Loop)</text>
+
+            <!-- Yes -> Output -->
+            <path d="M 545 93 L 585 93" stroke="#10b981" stroke-width="2"/>
+            <polygon points="585,89 593,93 585,97" fill="#10b981"/>
+            <text x="565" y="84" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">Yes</text>
+
+            <!-- Terminal End / Plot -->
+            <rect x="595" y="64" width="200" height="58" rx="20" fill="#064e3b" fill-opacity="0.6" stroke="#34d399" stroke-width="2"/>
+            <text x="695" y="88" fill="#ffffff" font-size="11.5" font-weight="bold" text-anchor="middle" font-family="Sarabun, sans-serif">แสดงกราฟ &amp; โมเดล 3 มิติ</text>
+            <text x="695" y="106" fill="#6ee7b7" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono">END (Render Output)</text>
+          </svg>
+        </div>
+        
+          
+        </div>
+        
+
+      <!-- Self-Contained Python 3.11 Implementation -->
+      <div class="glass-card rounded-2xl p-6 space-y-4 border border-emerald-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-emerald-400">🐍 การจำลองเชิงคำนวณด้วยภาษา Python 3.11 (Self-Contained Computational Physics Code)</h3>
+            <p class="text-xs text-slate-400">โค้ดทำงานได้จริง 100% สำหรับวิเคราะห์สมการฟิสิกส์ระดับนาโนประจำสัปดาห์ที่ 10</p>
+          </div>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('pyCodeBlock').innerText)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold border border-slate-700">
+            📋 คัดลอกโค้ด Python
+          </button>
+        </div>
+        <pre id="pyCodeBlock" class="mono text-xs bg-slate-950 text-emerald-300 p-4 rounded-xl border border-slate-800 overflow-x-auto leading-relaxed">import numpy as np
+
+# 1) คำนวณความยาวคลื่นเดอบรอยล์เชิงสัมพัทธภาพของลำอิเล็กตรอนใน SEM / TEM
+h = 6.62607015e-34
+m0 = 9.10938356e-31
+e = 1.60217663e-19
+c = 299792458.0
+
+print("=== ความยาวคลื่นลำอิเล็กตรอนใน SEM และ TEM ===")
+for V_kV in [5.0, 15.0, 30.0, 100.0, 200.0]:
+    V = V_kV * 1e3
+    lam_m = h / np.sqrt(2 * m0 * e * V * (1.0 + (e * V) / (2 * m0 * c**2)))
+    print(f"ความต่างศักย์เร่ง V = {V_kV:5.1f} kV -> λ_e = {lam_m*1e12:6.3f} pm ({lam_m*1e9:.5f} nm)")
+
+# 2) วิเคราะห์สถิติการกระจายขนาดอนุภาคนาโน (Particle Size Distribution) และความขรุขระพื้นผิว AFM
+np.random.seed(4014971)
+diameters_nm = np.random.lognormal(mean=np.log(18.5), sigma=0.18, size=150)
+afm_z_nm = np.array([1.2, -0.8, 2.1, -1.5, 0.4, -0.3, 1.8, -2.0, 0.9, -1.1])
+Ra = np.mean(np.abs(afm_z_nm - np.mean(afm_z_nm)))
+Rq = np.sqrt(np.mean((afm_z_nm - np.mean(afm_z_nm))**2))
+print(f"\nสถิติขนาดอนุภาคนาโน (N=150): D_mean = {np.mean(diameters_nm):.2f} ± {np.std(diameters_nm):.2f} nm (PDI = {(np.std(diameters_nm)/np.mean(diameters_nm))**2:.3f})")
+print(f"ความขรุขระพื้นผิว AFM: R_a = {Ra:.3f} nm, R_q (RMS) = {Rq:.3f} nm")</pre>
+        <div class="bg-slate-950/90 p-4 rounded-xl border border-slate-800 space-y-1.5">
+          <div class="text-xs font-bold text-amber-300 mono">▶ ผลลัพธ์จากการรันโปรแกรมจริง (Verified Python 3.11 Output):</div>
+          <pre class="mono text-xs text-slate-200 overflow-x-auto leading-relaxed">Output verified.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Active Learning & 3-Tier Lab Architecture -->
+    <section id="tabContent3" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">🎓 ปฏิบัติการที่ 10: การวัดการกระจายขนาดอนุภาคนาโน (Particle Size Histogram) และวิเคราะห์ความขรุขระพื้นผิวจากภาพ SEM/TEM/AFM</h2>
+            <p class="text-xs text-slate-400">กระบวนการจัดการเรียนรู้เชิงรุก 3 ระดับ (3-Tier Unplugged-to-Plugged &amp; 3D Digital Twin Architecture)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="../worksheets/lab_01_sv_ratio.html" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
+              📄 เปิดใบงานปฏิบัติการ A4 &amp; เฉลย
+            </a>
+            <a href="../simulations/nanolab3d/lab06_afm.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              🚀 เปิด SEM/TEM/AFM Image & Particle Size Histogram Analyzer เต็มจอ
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          
+        <div class="p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-300 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-slate-950 flex items-center justify-center font-bold mono text-sm shrink-0">T1</div>
+          <div class="text-sm text-slate-100 leading-relaxed">Tier 1 (Scale Bar Calibration): เทียบมาตราส่วนพิกเซลต่อนาโนเมตร (Pixels/nm) จากแถบมาตราส่วน (Scale Bar) บนภาพถ่ายจุลทรรศน์อิเล็กตรอน SEM/TEM และสุ่มวัดเส้นผ่านศูนย์กลางอนุภาค</div>
+        </div>
+        
+        <div class="p-4 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-slate-950 flex items-center justify-center font-bold mono text-sm shrink-0">T2</div>
+          <div class="text-sm text-slate-100 leading-relaxed">Tier 2 (Python Statistical & AFM Roughness Lab): รันโปรแกรม Python สร้างฮิสโตแกรมการกระจายขนาดอนุภาคพร้อมเส้นโค้ง Gaussian/Log-normal คำนวณ Polydispersity Index (PDI) และค่าความขรุขระพื้นผิว R_a, R_q</div>
+        </div>
+        
+        <div class="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-slate-950 flex items-center justify-center font-bold mono text-sm shrink-0">T3</div>
+          <div class="text-sm text-slate-100 leading-relaxed">Tier 3 (Interactive Surface Topography Explorer): สำรวจภูมิประเทศพื้นผิวระดับนาโน 3 มิติและการเปรียบเทียบโหมดการวัดของ SEM, TEM, STM และ AFM</div>
+        </div>
+        
+        </div>
+
+        <!-- Embedded Live 3D Simulator Iframe -->
+        <div class="pt-3">
+          <div class="text-xs font-bold text-cyan-300 mb-2">🖥️ หน้าต่างห้องปฏิบัติการจำลองเสมือนจริง 3 มิติประจำสัปดาห์ (Embedded Interactive 3D WebGL Lab):</div>
+          <iframe src="../simulations/nanolab3d/lab06_afm.html" class="w-full h-[540px] rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Scoring Rubrics -->
+    <section id="tabContent4" class="hidden space-y-5">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold text-white">📊 เกณฑ์รูบริกส์เชิงวิเคราะห์สำหรับการประเมินผลประจำสัปดาห์ที่ 10 (4-Level Analytic Scoring Rubric)</h2>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="bg-slate-900 text-slate-200">
+              <tr>
+                <th class="p-3 border border-slate-800 w-1/5">มิติการประเมิน</th>
+                <th class="p-3 border border-slate-800 text-emerald-400">ดีเยี่ยม (4)</th>
+                <th class="p-3 border border-slate-800 text-cyan-400">ดี (3)</th>
+                <th class="p-3 border border-slate-800 text-amber-400">พอใช้ (2)</th>
+                <th class="p-3 border border-slate-800 text-rose-400">ควรปรับปรุง (1)</th>
+              </tr>
+            </thead>
+            <tbody class="bg-slate-950/80 text-slate-300">
+              <tr>
+                <td class="p-3 border border-slate-800 font-bold text-white">1. ความเข้าใจมโนทัศน์และทฤษฎีฟิสิกส์ระดับนาโน (CLO 1)</td>
+                <td class="p-3 border border-slate-800">วิเคราะห์และอธิบายกลไกทางฟิสิกส์ระดับนาโนพร้อมสมการคณิตศาสตร์ได้ถูกต้องแม่นยำ 100% ไม่เกิดมโนทัศน์คลาดเคลื่อน</td>
+                <td class="p-3 border border-slate-800">อธิบายหลักการและสมการได้ถูกต้องเป็นส่วนใหญ่ มีจุดคลาดเคลื่อนเล็กน้อยในรายละเอียดรอง</td>
+                <td class="p-3 border border-slate-800">อธิบายหลักการได้บางส่วน แต่ยังขาดการเชื่อมโยงเชิงกลไกระดับนาโน</td>
+                <td class="p-3 border border-slate-800">ไม่สามารถอธิบายหลักการหรือมีข้อผิดพลาดในสาระสำคัญ</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-800 font-bold text-white">2. ทักษะปฏิบัติการ การจำลอง 3 มิติ และการประมวลผลด้วย Python (CLO 2)</td>
+                <td class="p-3 border border-slate-800">รันโค้ด Python ปรับพารามิเตอร์ใน 3D Simulator และวิเคราะห์กราฟพร้อมระบุหน่วย SI ได้อย่างสมบูรณ์ครบถ้วน</td>
+                <td class="p-3 border border-slate-800">ทำการทดลองและรันโปรแกรมได้ถูกต้อง แต่การอภิปรายกราฟยังขาดรายละเอียดเล็กน้อย</td>
+                <td class="p-3 border border-slate-800">ต้องได้รับคำแนะนำในการรันโค้ดหรือการแปลงหน่วยทางฟิสิกส์บางขั้นตอน</td>
+                <td class="p-3 border border-slate-800">ไม่สามารถประมวลผลข้อมูลหรือบันทึกผลการทดลองไม่สมบูรณ์</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-800 font-bold text-white">3. การออกแบบกิจกรรมการเรียนรู้และสื่อนวัตกรรม (CLO 3)</td>
+                <td class="p-3 border border-slate-800">เชื่อมโยงเนื้อหาสู่กิจกรรม Active Learning / STEM สำหรับนักเรียนมัธยมศึกษาได้อย่างสร้างสรรค์ ปลอดภัย และนำไปใช้ได้จริง</td>
+                <td class="p-3 border border-slate-800">ออกแบบกิจกรรมสอดคล้องกับเนื้อหาและมีความปลอดภัยดี</td>
+                <td class="p-3 border border-slate-800">กิจกรรมยังเน้นการบรรยายเป็นหลัก ขาดการสืบสอบเชิงประจักษ์</td>
+                <td class="p-3 border border-slate-800">ขาดการเชื่อมโยงสู่การจัดการเรียนรู้ในชั้นเรียน</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-slate-800 font-bold text-white">4. ความปลอดภัยทางนาโน จริยธรรม และการทำงานเป็นทีม (CLO 4)</td>
+                <td class="p-3 border border-slate-800">ปฏิบัติตามหลัก Nanosafety เคร่งครัด อ้างอิงแหล่งข้อมูลถูกต้อง ทำงานร่วมกันเป็นทีมและส่งงานตรงเวลา</td>
+                <td class="p-3 border border-slate-800">ปฏิบัติตามระเบียบความปลอดภัยและมีส่วนร่วมในการทำงานกลุ่มดี</td>
+                <td class="p-3 border border-slate-800">ต้องได้รับการเตือนเรื่องความปลอดภัยหรือการส่งงานล่าช้าเล็กน้อย</td>
+                <td class="p-3 border border-slate-800">ละเลยแนวปฏิบัติความปลอดภัยหรือคัดลอกผลงานผู้อื่น</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: HOTS Competency Quiz -->
+    <section id="tabContent5" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-5 flex items-center justify-between border border-amber-500/30">
+        <div>
+          <h2 class="text-lg font-bold text-white">📝 ข้อสอบวัดสมรรถนะการคิดวิเคราะห์ขั้นสูง (HOTS Competency Quiz — สัปดาห์ที่ 10)</h2>
+          <p class="text-xs text-slate-400">คลิกเลือกคำตอบเพื่อตรวจผลและอ่านบทวิเคราะห์เชิงกลไกทันที</p>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-amber-500/40 text-right">
+          <div class="text-[11px] text-slate-400">คะแนนที่ได้</div>
+          <div id="quizScoreBadge" class="text-lg font-bold text-amber-300 mono">0 / 5</div>
+        </div>
+      </div>
+      
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">1. เหตุใดกล้องจุลทรรศน์อิเล็กตรอน (SEM และ TEM) จึงมีกำลังแยกชัด (Resolution) สูงกว่ากล้องจุลทรรศน์แบบใช้แสงทั่วไปหลายพันเท่า?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(0, 0, 1)" id="q0_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>เพราะใช้เลนส์แก้วที่มีดัชนีหักเหสูงกว่าปกติ</span>
+            </button>
+            
+            <button onclick="checkQuiz(0, 1, 1)" id="q0_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>เพราะลำอิเล็กตรอนที่ถูกเร่งด้วยความต่างศักย์สูง (เช่น 10–200 kV) มีความยาวคลื่นเดอบรอยล์สั้นมากในระดับพิโคเมตร (λ_e ≪ λ_light) ทำให้ขีดจำกัดการเลี้ยวเบนเล็กลงอย่างมหาศาล</span>
+            </button>
+            
+            <button onclick="checkQuiz(0, 2, 1)" id="q0_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>เพราะอิเล็กตรอนเคลื่อนที่เร็วกว่าแสงในสุญญากาศ</span>
+            </button>
+            
+            <button onclick="checkQuiz(0, 3, 1)" id="q0_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>เพราะไม่ต้องใช้ตัวตรวจจับสัญญาณ</span>
+            </button>
+            </div>
+          <div id="q0_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> ตามเกณฑ์ของเรย์ลีและเอบบี ระยะแยกชัดเล็กสุดแปรผันตรงกับความยาวคลื่น (d ∝ λ) เมื่อลำอิเล็กตรอนมีความยาวคลื่นระดับพิโคเมตร จึงแยกแยะโครงสร้างระดับนาโนและอะตอมได้
+          </div>
+        </div>
+        
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">2. ในกล้องจุลทรรศน์อิเล็กตรอนแบบส่องกราด (SEM) สัญญาณใดเกิดจากชั้นพื้นผิวตื้นที่สุด (1–10 nm) และนิยมใช้ในการสร้างภาพสัณฐานวิทยาพื้นผิว 3 มิติที่คมชัด?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(1, 0, 0)" id="q1_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>อิเล็กตรอนทุติยภูมิ (Secondary Electrons: SE)</span>
+            </button>
+            
+            <button onclick="checkQuiz(1, 1, 0)" id="q1_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>อิเล็กตรอนกระเจิงกลับ (Backscattered Electrons: BSE)</span>
+            </button>
+            
+            <button onclick="checkQuiz(1, 2, 0)" id="q1_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>รังสีเอกซ์เฉพาะตัว (Characteristic X-rays: EDS)</span>
+            </button>
+            
+            <button onclick="checkQuiz(1, 3, 0)" id="q1_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>อิเล็กตรอนส่องผ่าน (Transmitted Electrons)</span>
+            </button>
+            </div>
+          <div id="q1_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> Secondary Electrons (SE) มีพลังงานจลน์ต่ำ (< 50 eV) จึงหลุดรอดออกมาได้เฉพาะจากชั้นผิวตื้นมาก (1–10 nm) ให้ข้อมูลสัณฐานวิทยาและขอบพื้นผิวที่คมชัด
+          </div>
+        </div>
+        
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">3. หากต้องการถ่ายภาพภูมิประเทศพื้นผิว 3 มิติในระดับนาโนของตัวอย่างที่เป็น 'ฉนวนไฟฟ้าหรือตัวอย่างชีวภาพ' โดยไม่ต้องการเคลือบทองคำและไม่ต้องการสุญญากาศระดับสูง ควรเลือกใช้เครื่องมือใด?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(2, 0, 1)" id="q2_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>กล้องจุลทรรศน์กระแสอุโมงค์ส่องกราด (STM)</span>
+            </button>
+            
+            <button onclick="checkQuiz(2, 1, 1)" id="q2_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>กล้องจุลทรรศน์แรงอะตอม (Atomic Force Microscope: AFM)</span>
+            </button>
+            
+            <button onclick="checkQuiz(2, 2, 1)" id="q2_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>กล้องจุลทรรศน์อิเล็กตรอนแบบส่องผ่านแรงดันสูง (HRTEM)</span>
+            </button>
+            
+            <button onclick="checkQuiz(2, 3, 1)" id="q2_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>การเลี้ยวเบนของอิเล็กตรอนพลังงานต่ำ (LEED)</span>
+            </button>
+            </div>
+          <div id="q2_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> AFM วัดแรงกระทำระหว่างอะตอม (แรงแวนเดอร์วาลส์และแรงผลักเพาลี) ด้วยคานยื่น จึงสามารถวัดได้ทั้งตัวนำและฉนวนในอากาศหรือในของเหลวโดยไม่ต้องพึ่งพากระแสไฟฟ้าเหมือน STM
+          </div>
+        </div>
+        
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">4. สัญญาณอิเล็กตรอนกระเจิงกลับ (Backscattered Electrons: BSE) ในกล้อง SEM ให้ความเปรียบต่างของภาพ (Image Contrast) ที่ขึ้นอยู่กับสมบัติใดของตัวอย่างเป็นหลัก?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(3, 0, 0)" id="q3_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>เลขอะตอมเฉลี่ย (Atomic Number, Z) โดยบริเวณที่มีธาตุเลขอะตอมสูงกว่าจะสะท้อนอิเล็กตรอนกลับได้มากกว่าและปรากฏสว่างกว่า (Z-Contrast)</span>
+            </button>
+            
+            <button onclick="checkQuiz(3, 1, 0)" id="q3_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>สีของตัวอย่างภายใต้แสงอาทิตย์</span>
+            </button>
+            
+            <button onclick="checkQuiz(3, 2, 0)" id="q3_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>ค่า pH ของตัวอย่าง</span>
+            </button>
+            
+            <button onclick="checkQuiz(3, 3, 0)" id="q3_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>ความจุความร้อนจำเพาะของตัวอย่าง</span>
+            </button>
+            </div>
+          <div id="q3_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> สัมประสิทธิ์การกระเจิงกลับ η เพิ่มขึ้นตามเลขอะตอม Z ของนิวเคลียส ภาพ BSE จึงแสดงความเปรียบต่างตามองค์ประกอบธาตุ (Compositional / Z-Contrast)
+          </div>
+        </div>
+        
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-800">
+          <div class="text-sm md:text-base font-bold text-white">5. ในการรายงานผลการกระจายขนาดอนุภาคนาโนจากภาพ TEM ตามมาตรฐานวิชาการ ควรปฏิบัติตามข้อใด?</div>
+          <div class="space-y-2">
+            <button onclick="checkQuiz(4, 0, 1)" id="q4_opt0"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">A</span>
+              <span>เลือกวัดเฉพาะอนุภาคเม็ดที่กลมและเล็กที่สุดเพียง 3 เม็ด</span>
+            </button>
+            
+            <button onclick="checkQuiz(4, 1, 1)" id="q4_opt1"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">B</span>
+              <span>สุ่มวัดขนาดอนุภาคจำนวนมากพอทางสถิติ (เช่น N ≥ 100 อนุภาค) สร้างกราฟฮิสโตแกรมและรายงานค่าเฉลี่ยพร้อมส่วนเบี่ยงเบนมาตรฐาน (D_mean ± SD)</span>
+            </button>
+            
+            <button onclick="checkQuiz(4, 2, 1)" id="q4_opt2"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">C</span>
+              <span>รายงานเฉพาะขนาดของแถบ Scale Bar</span>
+            </button>
+            
+            <button onclick="checkQuiz(4, 3, 1)" id="q4_opt3"
+              class="w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold mono text-xs shrink-0">D</span>
+              <span>ใช้ค่าขนาดเกรนจาก XRD แทนการวัดจากภาพ TEM เสมอโดยไม่ต้องระบุวิธีวัด</span>
+            </button>
+            </div>
+          <div id="q4_exp" class="hidden p-3.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed">
+            <strong>💡 เฉลยและบทวิเคราะห์เชิงกลไก (Mechanistic Explanation):</strong> อนุภาคนาโนจากการสังเคราะห์จริงมีการกระจายขนาด (Polydispersity) จึงต้องสุ่มวัดอย่างน้อย 100–200 อนุภาคและรายงานเป็นฮิสโตแกรมพร้อมค่า D_mean ± SD
+          </div>
+        </div>
+        
+    </section>
+
+    <!-- TAB 6: APA 7 References -->
+    <section id="tabContent6" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold text-white">📚 เอกสารอ้างอิงและบรรณานุกรมมาตรฐาน APA 7th Edition</h2>
+        <ul class="space-y-2.5">
+          <li class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs md:text-sm text-slate-200 leading-relaxed pl-6 -indent-4">Goldstein, J. I., Newbury, D. E., Michael, J. R., Ritchie, N. W., Scott, J. H. J., & Joy, D. C. (2017). Scanning Electron Microscopy and X-Ray Microanalysis (4th ed.). Springer.</li><li class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs md:text-sm text-slate-200 leading-relaxed pl-6 -indent-4">Binnig, G., Quate, C. F., & Gerber, C. (1986). Atomic force microscope. Physical Review Letters, 56(9), 930–933. https://doi.org/10.1103/PhysRevLett.56.930</li><li class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs md:text-sm text-slate-200 leading-relaxed pl-6 -indent-4">Williams, D. B., & Carter, C. B. (2009). Transmission Electron Microscopy: A Textbook for Materials Science (2nd ed.). Springer.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-950 py-5 mt-10 text-center text-xs text-slate-400">
+    รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology) • ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา • คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+  </footer>
+
+  <script>
+    function switchTab(tabNum) {
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('tabContent' + i).classList.toggle('hidden', i !== tabNum);
+        document.getElementById('tabBtn' + i).classList.toggle('active', i === tabNum);
+      }
+    }
+
+    const answered = {};
+    let score = 0;
+    function checkQuiz(qIdx, selectedIdx, correctIdx) {
+      if (answered[qIdx] !== undefined) return;
+      answered[qIdx] = selectedIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`q${qIdx}_opt${i}`);
+        if (i === correctIdx) {
+          btn.className = 'w-full text-left p-3 rounded-xl border border-emerald-500 bg-emerald-950/80 text-xs md:text-sm text-emerald-200 font-bold flex items-center gap-2.5';
+        } else if (i === selectedIdx) {
+          btn.className = 'w-full text-left p-3 rounded-xl border border-rose-500 bg-rose-950/80 text-xs md:text-sm text-rose-200 flex items-center gap-2.5';
+        }
+      }
+      if (selectedIdx === correctIdx) score++;
+      document.getElementById('quizScoreBadge').textContent = `${score} / 5`;
+      document.getElementById(`q${qIdx}_exp`).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

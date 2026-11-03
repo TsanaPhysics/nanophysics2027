@@ -1,0 +1,16 @@
+# ข้อมูลส่วนบุคคลและข้อมูลนักศึกษา (PDPA) — ห้ามเข้า git
+data/users.json
+data/submissions.json
+data/lab_results.json
+database/*.sqlite3
+database/*.sqlite3-*
+# ความลับ
+config/lab_secret.php
+config/google_sheets_settings.json
+config/xapi.json
+scratch/ftp_deploy_nanophysics.py
+# สำรองและไฟล์ขนาดใหญ่
+_backup_before_nanolab3d/
+_backup_before_nanolab3d_v2/
+*.mp4
+.DS_Store
