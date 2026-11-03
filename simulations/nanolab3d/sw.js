@@ -1,11 +1,11 @@
 /* Service worker ของ NanoLab 3D: ใช้งานออฟไลน์ได้หลังเปิดครั้งแรก
  * ไฟล์คงที่ (ไลบรารี ฟอนต์ ไอคอน) = cache-first • หน้าปฏิบัติการ = network-first แล้วสำรองจากแคช • API ไม่แคชเด็ดขาด */
-const VERSION = 'nanolab3d-v2.2.0';
+const VERSION = 'nanolab3d-v2.3.0';
 const PRECACHE = [
   './', './index.html', './hub.js', './labkit.js', './labkit.css', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './lab01_sv_ratio.html', './lab02_quantum_dot.html', './lab03_lspr.html', './lab04_sputtering.html', './lab05_xrd.html',
-  './lab06_afm.html', './lab07_lotus_contact_angle.html', './lab08_stm_tunneling.html', './lab09_superparamagnetism.html', './lab10_dssc_photocatalysis.html',
-  './lab01_sv_ratio.js', './lab02_quantum_dot.js', './lab03_lspr.js', './lab04_sputtering.js', './lab05_xrd.js', './lab06_afm.js', './lab07_lotus_contact_angle.js', './lab08_stm_tunneling.js', './lab09_superparamagnetism.js', './lab10_dssc_photocatalysis.js',
+  './lab06_afm.html', './lab07_lotus_contact_angle.html', './lab08_stm_tunneling.html', './lab09_superparamagnetism.html', './lab10_dssc_photocatalysis.html', './lab11_zno_plant_growth.html', './lab12_tmo_magnetism.html',
+  './lab01_sv_ratio.js', './lab02_quantum_dot.js', './lab03_lspr.js', './lab04_sputtering.js', './lab05_xrd.js', './lab06_afm.js', './lab07_lotus_contact_angle.js', './lab08_stm_tunneling.js', './lab09_superparamagnetism.js', './lab10_dssc_photocatalysis.js', './lab11_zno_plant_growth.js', './lab12_tmo_magnetism.js',
   '../../assets/vendor/three/three.module.js', '../../assets/vendor/three/addons/controls/OrbitControls.js',
   '../../assets/css/tokens.css', '../../assets/vendor/fonts/fonts.css', '../../privacy.html',
   '../../assets/vendor/fonts/sarabun-thai-400-normal.woff2', '../../assets/vendor/fonts/sarabun-latin-400-normal.woff2',

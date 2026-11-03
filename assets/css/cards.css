@@ -108,3 +108,44 @@
 .hero-liveact button.pri { background: #22d3ee; color: #04111d; border-color: #22d3ee; }
 .hero-liveact button.pri:hover { background: #67e8f9; }
 @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+/* ---------- ส่วนงานวิจัยของผู้สอนด้านนาโนเทคโนโลยี (#research) ---------- */
+.rs-section { background: linear-gradient(180deg, rgba(14,165,233,.06), rgba(16,185,129,.05)); border-top: 1px solid rgba(148,163,184,.25); }
+.dark .rs-section { background: linear-gradient(180deg, rgba(8,47,73,.35), rgba(6,78,59,.18)); border-color: rgba(51,65,85,.7); }
+.rs-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-end; justify-content: space-between; margin-bottom: 2rem; }
+.rs-kicker { display: inline-flex; gap: .45rem; align-items: center; font: 700 .78rem/1 'Chakra Petch', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #0e7490; background: rgba(6,182,212,.12); border: 1px solid rgba(6,182,212,.35); padding: .4rem .7rem; border-radius: 999px; }
+.dark .rs-kicker { color: #67e8f9; }
+.rs-title { font: 800 clamp(1.6rem, 3vw, 2.3rem)/1.2 'Kanit', sans-serif; margin: .7rem 0 .4rem; color: #0f172a; }
+.dark .rs-title { color: #f8fafc; }
+.rs-lead { max-width: 52rem; color: #475569; font-size: 1rem; line-height: 1.7; margin: 0; }
+.dark .rs-lead { color: #cbd5e1; }
+.rs-scholar { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1rem; border-radius: 12px; font: 600 .9rem/1 'Sarabun', sans-serif; color: #fff; background: #1d4ed8; text-decoration: none; box-shadow: 0 6px 18px rgba(29,78,216,.3); }
+.rs-scholar:hover { background: #2563eb; }
+.rs-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.rs-card { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid rgba(148,163,184,.35); box-shadow: 0 8px 26px rgba(15,23,42,.07); transition: transform .25s, box-shadow .25s; }
+.dark .rs-card { background: #0f172a; border-color: #1e293b; }
+.rs-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(15,23,42,.14); }
+.rs-media { position: relative; margin: 0; height: 158px; overflow: hidden; background: #05070d; }
+.rs-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,18,.45), rgba(5,8,18,0) 45%, rgba(5,8,18,.55)); pointer-events: none; }
+.rs-card:hover .wk-slides img { animation-play-state: paused; }
+.rs-year, .rs-type { position: absolute; z-index: 2; top: .7rem; font: 700 .74rem/1 'Sarabun', sans-serif; padding: .35rem .6rem; border-radius: 999px; }
+.rs-year { left: .8rem; color: #1c1300; background: #fbbf24; }
+.rs-type { right: .8rem; color: #e0f2fe; background: rgba(8,12,24,.7); border: 1px solid rgba(255,255,255,.2); }
+.rs-body { display: flex; flex-direction: column; gap: .55rem; padding: 1rem 1.1rem 1.15rem; flex: 1; }
+.rs-body h3 { margin: 0; font: 700 1.02rem/1.4 'Kanit', sans-serif; color: #0f172a; }
+.dark .rs-body h3 { color: #f1f5f9; }
+.rs-cite { margin: 0; font-size: .8rem; line-height: 1.5; color: #0369a1; }
+.dark .rs-cite { color: #7dd3fc; }
+.rs-sum { margin: 0; font-size: .88rem; line-height: 1.65; color: #475569; }
+.dark .rs-sum { color: #cbd5e1; }
+.rs-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.rs-tags span { font: 600 .72rem/1 'Sarabun', sans-serif; padding: .32rem .55rem; border-radius: 7px; color: #065f46; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3); }
+.dark .rs-tags span { color: #6ee7b7; }
+.rs-actions { display: flex; gap: .45rem; margin-top: auto; padding-top: .4rem; }
+.rs-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; flex: 1; padding: .55rem .6rem; border-radius: 10px; cursor: pointer; text-decoration: none; font: 700 .8rem/1.1 'Sarabun', sans-serif; color: #0f172a; background: #f1f5f9; border: 1px solid #cbd5e1; }
+.dark .rs-btn { color: #e2e8f0; background: #1e293b; border-color: #334155; }
+.rs-btn.pri { color: #04111d; background: #22d3ee; border-color: #22d3ee; }
+.rs-btn:hover { filter: brightness(1.06); }
+.rs-btn:focus-visible, .rs-scholar:focus-visible { outline: 3px solid #0ea5e9; outline-offset: 2px; }
+.rs-note { margin: 1.4rem 0 0; font-size: .82rem; line-height: 1.6; color: #64748b; }
+.dark .rs-note { color: #94a3b8; }

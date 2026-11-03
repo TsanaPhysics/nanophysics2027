@@ -157,6 +157,9 @@
                     </a>
 
                     <!-- Menu 4: แบบทดสอบวัดผล Pre/Post -->
+                    <a href="#research" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                        <i class="fa-solid fa-flask-vial"></i> <span>งานวิจัย</span>
+                    </a>
                     <a href="#assessments" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
                         <i class="fa-solid fa-clipboard-check text-emerald-500"></i>
                         <span>แบบทดสอบวัดผล</span>
@@ -210,6 +213,9 @@
             </a>
             <a href="#ar-lab" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
                 <i class="fa-solid fa-vr-cardboard mr-2 text-cyan-500"></i> AR & 3D Lab
+            </a>
+            <a href="#research" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
+                <i class="fa-solid fa-flask-vial mr-2"></i> งานวิจัยของผู้สอนด้านนาโน
             </a>
             <a href="#assessments" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
                 <i class="fa-solid fa-clipboard-check mr-2 text-emerald-500"></i> แบบทดสอบวัดผล
@@ -271,11 +277,13 @@
                                 { id: 'lab02_quantum_dot', tag: 'LAB 02', week: 3, name: 'การกักขังเชิงควอนตัมในจุดควอนตัม' },
                                 { id: 'lab03_lspr', tag: 'LAB 03', week: 5, name: 'พลาสมอนิกส์ LSPR และเซนเซอร์ดัชนีหักเห' },
                                 { id: 'lab09_superparamagnetism', tag: 'LAB 09', week: 6, name: 'ภาวะซูเปอร์พาราแมกเนติกของอนุภาค Fe₃O₄' },
+                                { id: 'lab12_tmo_magnetism', tag: 'LAB 12', week: 6, name: 'LSDA+U โมเมนต์แม่เหล็ก MnO/NiO (งานวิจัยผู้สอน)' },
                                 { id: 'lab04_sputtering', tag: 'LAB 04', week: 7, name: 'การเคลือบฟิล์มบาง DC Magnetron Sputtering' },
                                 { id: 'lab05_xrd', tag: 'LAB 05', week: 9, name: 'XRD กฎของแบรกก์ และขนาดผลึก' },
                                 { id: 'lab06_afm', tag: 'LAB 06', week: 10, name: 'กล้องจุลทรรศน์แรงอะตอม (AFM)' },
                                 { id: 'lab10_dssc_photocatalysis', tag: 'LAB 10', week: 11, name: 'เซลล์ DSSC และตัวเร่งปฏิกิริยาเชิงแสง TiO₂' },
-                                { id: 'lab07_lotus_contact_angle', tag: 'LAB 07', week: 12, name: 'ปรากฏการณ์ใบบัวและมุมสัมผัสบนผิวนาโน' }
+                                { id: 'lab07_lotus_contact_angle', tag: 'LAB 07', week: 12, name: 'ปรากฏการณ์ใบบัวและมุมสัมผัสบนผิวนาโน' },
+                                { id: 'lab11_zno_plant_growth', tag: 'LAB 11', week: 13, name: 'อนุภาคนาโน ZnO กับพริกหวาน (งานวิจัยผู้สอน)' }
                             ],
                             slides: [
                                 {
@@ -356,6 +364,16 @@
                                     lab: 'lab09_superparamagnetism'
                                 },
                                 {
+                                    img: 'assets/images/cards/lab12.webp',
+                                    chapter: 'งานวิจัยผู้สอน • LAB 12 • สัปดาห์ที่ 6',
+                                    title: 'โมเมนต์แม่เหล็กของ MnO/NiO ด้วย LSDA+U',
+                                    subtitle: 'ต่อยอดงานคำนวณของผู้สอน: ผลของ U, J และการบีบอัดปริมาตรต่อโมเมนต์สปิน',
+                                    formula: 'Ms = Ms(U, J, ΔV)',
+                                    icon: 'fa-solid fa-magnet',
+                                    week: 6,
+                                    lab: 'lab12_tmo_magnetism'
+                                },
+                                {
                                     img: 'assets/images/nano_slide_04_sputtering_pvd.png',
                                     chapter: 'บทที่ 5–8 • PVD Magnetron Sputtering',
                                     title: 'การสังเคราะห์วัสดุนาโน & เคลือบฟิล์มบาง',
@@ -431,6 +449,16 @@
                                     icon: 'fa-solid fa-droplet',
                                     week: 12,
                                     lab: 'lab07_lotus_contact_angle'
+                                },
+                                {
+                                    img: 'assets/images/cards/lab11.webp',
+                                    chapter: 'งานวิจัยผู้สอน • LAB 11 • สัปดาห์ที่ 13',
+                                    title: 'อนุภาคนาโน ZnO กับการเจริญเติบโตของพริกหวาน',
+                                    subtitle: 'ข้อมูลจากงานวิจัยของผู้สอน: ผลตอบสนองต่อปริมาณ 0–30 mg/L และความปลอดภัยทางนาโน',
+                                    formula: 'ln H = ln H₀ + RGR·t',
+                                    icon: 'fa-solid fa-seedling',
+                                    week: 13,
+                                    lab: 'lab11_zno_plant_growth'
                                 }
                             ],
                             init() {
@@ -1242,6 +1270,108 @@
 
             </div>
         </section>
+
+        <!-- ======================================================================= -->
+        <!-- SECTION: งานวิจัยของผู้สอนด้านนาโนเทคโนโลยี (เชื่อมกับบทเรียนและแล็บจำลอง)   -->
+        <!-- ======================================================================= -->
+        <section id="research" class="rs-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rs-head">
+                    <div>
+                        <span class="rs-kicker"><i class="fa-solid fa-flask-vial"></i> Research-informed Teaching</span>
+                        <h2 class="rs-title">งานวิจัยของผู้สอนด้านนาโนเทคโนโลยี</h2>
+                        <p class="rs-lead">ผลงานของ ผศ.ดร.ชีวะ ทัศนา ที่เกี่ยวกับวัสดุนาโน ถูกนำมาสร้างเป็นบทเรียนและห้องปฏิบัติการจำลอง 3 มิติ ให้นักศึกษาวิเคราะห์ข้อมูลจากงานวิจัยจริงและฝึกกระบวนการวิจัยแบบเดียวกับผู้สอน</p>
+                    </div>
+                    <a class="rs-scholar" href="https://scholar.google.com/citations?user=jJz3B6AAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-graduation-cap"></i> ผลงานทั้งหมดใน Google Scholar <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <div class="rs-grid">
+                    <!-- 1. ZnO NPs กับพริกหวาน -->
+                    <article class="rs-card">
+                        <figure class="rs-media wk-slides" style="--d: -1.3s;">
+                            <img src="assets/images/cards/lab11.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
+                            <img src="assets/images/cards/lab11_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
+                            <img src="assets/images/cards/lab11_c.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
+                            <span class="rs-year">2018</span><span class="rs-type">บทความวารสาร</span>
+                        </figure>
+                        <div class="rs-body">
+                            <h3>ผลของอนุภาคนาโนซิงค์ออกไซด์ต่อการเจริญเติบโตของพริกหวาน</h3>
+                            <p class="rs-cite">Thassana, C., Phuengkum, N., Srikongrug, S., Petpaiboon, J., Noenrimnong, W. • ASEAN Journal of Scientific and Technological Reports 21(3), 51–57</p>
+                            <p class="rs-sum">รดน้ำผสมอนุภาค ZnO 0, 10, 20 และ 30 mg/L ตั้งแต่แช่เมล็ดจนหลังย้ายปลูก 6 สัปดาห์ ที่ 20 mg/L ต้นสูงเฉลี่ย 22.36 cm (ชุดควบคุม 19.48 cm) รากยาว 18.20 cm และความชื้นของพืช 84.02% ส่วน 30 mg/L เมล็ดงอกเพียง 6 ใน 10 เมล็ด ชี้ว่าต้องหาปริมาณที่เหมาะสมและคำนึงถึงความปลอดภัย</p>
+                            <div class="rs-tags"><span>สัปดาห์ 12–13</span><span>CLO 4</span><span>Nanosafety</span><span>เกษตร</span></div>
+                            <div class="rs-actions">
+                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab11_zno_plant_growth.html', 'LAB 11 อนุภาคนาโน ZnO กับการเจริญเติบโตของพริกหวาน')"><i class="fa-solid fa-play"></i> เปิด LAB 11</button>
+                                <a class="rs-btn" href="https://ph02.tci-thaijo.org/index.php/tsujournal/article/view/151746" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> อ่านบทความ</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. MnO LSDA+U -->
+                    <article class="rs-card">
+                        <figure class="rs-media wk-slides" style="--d: -5.1s;">
+                            <img src="assets/images/cards/lab12.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
+                            <img src="assets/images/cards/lab12_c.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
+                            <img src="assets/images/cards/week_06.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
+                            <span class="rs-year">2012</span><span class="rs-type">บทความวารสาร</span>
+                        </figure>
+                        <div class="rs-body">
+                            <h3>Coulomb and exchange interaction effect on magnetic properties of MnO</h3>
+                            <p class="rs-cite">Thassana, C., Techitdheera, W. • Applied Mechanics and Materials 110–116, 492–496</p>
+                            <p class="rs-sum">คำนวณโมเมนต์แม่เหล็กสปินของ MnO ด้วยวิธี LSDA+U บนฐาน FP-LMTO พบว่าโมเมนต์สปินเพิ่มขึ้นเมื่อพลังงานคูลอมบ์ U และพลังงานแลกเปลี่ยน J เพิ่มขึ้น และได้ความสัมพันธ์ระหว่าง U กับ J ที่ให้ค่าสอดคล้องกับการทดลอง</p>
+                            <div class="rs-tags"><span>สัปดาห์ 6</span><span>CLO 2</span><span>ฟิสิกส์เชิงคำนวณ</span><span>แม่เหล็ก</span></div>
+                            <div class="rs-actions">
+                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab12_tmo_magnetism.html', 'LAB 12 โมเมนต์แม่เหล็กของ MnO และ NiO ด้วย LSDA+U')"><i class="fa-solid fa-play"></i> เปิด LAB 12</button>
+                                <a class="rs-btn" href="https://doi.org/10.4028/www.scientific.net/AMM.110-116.492" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. NiO INEC 2010 -->
+                    <article class="rs-card">
+                        <figure class="rs-media wk-slides" style="--d: -8.7s;">
+                            <img src="assets/images/cards/lab12_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
+                            <img src="assets/images/cards/lab12.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
+                            <img src="assets/images/cards/lab12_c.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
+                            <span class="rs-year">2010</span><span class="rs-type">ประชุมวิชาการนานาชาติ</span>
+                        </figure>
+                        <div class="rs-body">
+                            <h3>The Coulomb interaction and volume compress effect on spin and orbital moment of NiO</h3>
+                            <p class="rs-cite">Thassana, C., Techitdheera, W. • 3rd IEEE International Nanoelectronics Conference (INEC 2010)</p>
+                            <p class="rs-sum">ศึกษาผลของพลังงานคูลอมบ์และการบีบอัดปริมาตรผลึกต่อโมเมนต์แม่เหล็กสปินและออร์บิทัลของ NiO ซึ่งเป็นออกไซด์ที่ใช้ทำอนุภาคนาโนแม่เหล็กและเซนเซอร์ การบีบอัดแลตทิซเชื่อมโยงกับความเครียดในผลึกระดับนาโนที่เรียนในบทที่ 6</p>
+                            <div class="rs-tags"><span>สัปดาห์ 6</span><span>CLO 2</span><span>Nanoelectronics</span></div>
+                            <div class="rs-actions">
+                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab12_tmo_magnetism.html', 'LAB 12 โมเมนต์แม่เหล็กของ MnO และ NiO ด้วย LSDA+U')"><i class="fa-solid fa-play"></i> LAB 12 (NiO)</button>
+                                <a class="rs-btn" href="https://doi.org/10.1109/INEC.2010.5425146" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. บริการวิชาการ หมู่บ้านฟิสิกส์นาโน -->
+                    <article class="rs-card">
+                        <figure class="rs-media wk-slides" style="--d: -3.4s;">
+                            <img src="assets/images/cards/lab11_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
+                            <img src="assets/images/cards/week_12.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
+                            <img src="assets/images/cards/week_12_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
+                            <span class="rs-year">บริการวิชาการ</span><span class="rs-type">ชุมชน</span>
+                        </figure>
+                        <div class="rs-body">
+                            <h3>หมู่บ้านฟิสิกส์นาโน: ใช้อนุภาค ZnO กับการปลูกสละ อ.ท่าใหม่ จ.จันทบุรี</h3>
+                            <p class="rs-cite">เทคโนโลยีชาวบ้าน (ข่าวสด) • ร่วมกับกลุ่มเกษตรกรอำเภอท่าใหม่</p>
+                            <p class="rs-sum">ผู้สอนร่วมจัดตั้งหมู่บ้านต้นแบบ อบรมเกษตรกรเรื่องวัสดุนาโนและการใช้อนุภาคนาโนซิงค์ออกไซด์ซึ่งยับยั้งราและแบคทีเรีย เพื่อแก้ปัญหาการปลูกสละในพื้นที่ เป็นตัวอย่างการถ่ายทอดฟิสิกส์นาโนสู่ชุมชนสำหรับโครงงานของนักศึกษา</p>
+                            <div class="rs-tags"><span>สัปดาห์ 12</span><span>CLO 4</span><span>ชุมชน</span><span>SDG 2</span></div>
+                            <div class="rs-actions">
+                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab11_zno_plant_growth.html', 'LAB 11 อนุภาคนาโน ZnO กับการเจริญเติบโตของพริกหวาน')"><i class="fa-solid fa-play"></i> LAB 11</button>
+                                <a class="rs-btn" href="https://www.khaosod.co.th/technologychaoban/techno/plants-vegetables-fruit/article_5395" target="_blank" rel="noopener"><i class="fa-solid fa-newspaper"></i> อ่านข่าว</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <p class="rs-note"><i class="fa-solid fa-circle-info"></i> แล็บ LAB 11 ใช้ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานจากตารางผลการทดลองของบทความ ส่วน LAB 12 เป็นแบบจำลองตัวแทนที่ปรับให้แนวโน้มสอดคล้องกับผลการคำนวณ LSDA+U ที่ตีพิมพ์ ไม่ใช่การคำนวณ DFT จริง</p>
+            </div>
+        </section>
+
 
         <!-- ======================================================================= -->
         <!-- 4. SECTION: COURSEWARE & 16-WEEK ROADMAP (WITH PRE/POST TESTS)         -->

@@ -234,6 +234,7 @@
       "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
       "simulation_url": "simulations/nanolab3d/lab09_superparamagnetism.html",
       "extra_simulations": [
+        "simulations/nanolab3d/lab12_tmo_magnetism.html",
         "simulations/nanolab3d/lab01_sv_ratio.html",
         "simulations/chapter03_inbrowser_python_sandbox.html"
       ],
@@ -352,7 +353,8 @@
       "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
       "simulation_url": "simulations/nanolab3d/lab07_lotus_contact_angle.html",
       "extra_simulations": [
-        "simulations/chapter01_lotus_sv_phenomenon.html"
+        "simulations/chapter01_lotus_sv_phenomenon.html",
+        "simulations/nanolab3d/lab11_zno_plant_growth.html"
       ],
       "slide_url": "",
       "lab_codes": [
@@ -369,8 +371,10 @@
       "icon": "fas fa-shield-virus",
       "is_exam": false,
       "hours": "4 ชั่วโมง (บรรยาย 2 ชม. + ปฏิบัติ 2 ชม.)",
-      "simulation_url": "simulations/nanolab3d/lab07_lotus_contact_angle.html",
-      "extra_simulations": [],
+      "simulation_url": "simulations/nanolab3d/lab11_zno_plant_growth.html",
+      "extra_simulations": [
+        "simulations/nanolab3d/lab07_lotus_contact_angle.html"
+      ],
       "slide_url": "",
       "lab_codes": [
         "4.1.1",

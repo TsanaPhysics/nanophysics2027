@@ -77,6 +77,20 @@
     "title": "LAB 08 STM กระแสอุโมงค์และฟังก์ชันงานของพื้นผิว"
   },
   {
+    "file": "lab11_zno_plant_growth.html",
+    "path": "simulations/nanolab3d/lab11_zno_plant_growth.html",
+    "prefix": "chapter13",
+    "category": "บทที่ 12–13: นาโนเทคโนโลยีเพื่อการเกษตรและความปลอดภัยทางนาโน (CLO 4) • จากงานวิจัยผู้สอน",
+    "title": "LAB 11 ผลของอนุภาคนาโน ZnO ต่อการเจริญเติบโตของพริกหวาน (dose–response)"
+  },
+  {
+    "file": "lab12_tmo_magnetism.html",
+    "path": "simulations/nanolab3d/lab12_tmo_magnetism.html",
+    "prefix": "chapter06",
+    "category": "บทที่ 6: สมบัติแม่เหล็กระดับนาโน (CLO 2) • จากงานวิจัยผู้สอน",
+    "title": "LAB 12 ห้องปฏิบัติการคำนวณ LSDA+U: โมเมนต์แม่เหล็กของ MnO และ NiO"
+  },
+  {
     "file": "chapter01_sv_ratio_3d_simulator.html",
     "path": "simulations/chapter01_sv_ratio_3d_simulator.html",
     "prefix": "chapter01",

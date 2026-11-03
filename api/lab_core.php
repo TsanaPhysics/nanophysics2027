@@ -14,7 +14,8 @@ date_default_timezone_set('Asia/Bangkok');
 const NANO_LABS = array(
     'lab01_sv_ratio' => 1, 'lab02_quantum_dot' => 3, 'lab03_lspr' => 5, 'lab04_sputtering' => 7,
     'lab05_xrd' => 9, 'lab06_afm' => 10, 'lab07_lotus_contact_angle' => 12,
-    'lab08_stm_tunneling' => 2, 'lab09_superparamagnetism' => 6, 'lab10_dssc_photocatalysis' => 11
+    'lab08_stm_tunneling' => 2, 'lab09_superparamagnetism' => 6, 'lab10_dssc_photocatalysis' => 11,
+    'lab11_zno_plant_growth' => 13, 'lab12_tmo_magnetism' => 6
 );
 const NANO_KB = 1.380649e-23;
 const NANO_MUB = 9.2740100783e-24;
@@ -225,6 +226,21 @@ function nano_spec($lab, $pl, $params) {
             $num = array('q1' => array($d[4], 0.08), 'q2' => array($d[3], 0.06), 'q3' => array($k, 0.10), 'q4' => array(log(2) / $k, 0.10));
             $choice = array('q5' => 2);
             $text = array('q6' => array('แอนโทไซยานิน', 'มังคุด', 'อัญชัน', 'สีย้อม', 'TiO2', 'สูดดม', 'ความปลอดภัย'));
+            break;
+        case 'lab11_zno_plant_growth':
+            // ค่าอ้างอิงจาก Thassana et al. (2018) ตาราง 2–4
+            $min = 10;
+            $num = array('q1' => array(log(5.68 / 1.66) / 2, 0.08), 'q2' => array(100 * (22.36 - 19.48) / 19.48, 0.30), 'q3' => array(84.02, 0.02));
+            $choice = array('q4' => 2, 'q5' => 0);
+            $text = array('q6' => array('พื้นที่ผิว', 'Zn', 'ปลดปล่อย', 'ปริมาณ', 'พิษ', 'สะสม', 'ดิน', 'ความปลอดภัย'));
+            break;
+        case 'lab12_tmo_magnetism':
+            // แบบจำลองตัวแทน LSDA+U: MnO Ms = 4.30 + 0.040U + 0.10J ; NiO Ms = 1.15 + 0.55(1 − e^(−U/3.5)) + 0.03J, ML = 0.05 + 0.04U
+            $min = 8;
+            $niO = 1.15 + 0.55 * (1 - exp(-6.26 / 3.5)) + 0.03 * 0.9 + 0.05 + 0.04 * 6.26;
+            $num = array('q1' => array(0.040, 0.15), 'q2' => array((4.58 - 4.39) / 0.040, 0.12), 'q3' => array($niO, 0.05));
+            $choice = array('q4' => 0);
+            $text = array('q5' => array('ความเครียด', 'แลตทิซ', 'ผิว', 'อนุภาคนาโน', 'โมเมนต์', 'exchange bias', 'เซนเซอร์', 'แม่เหล็ก'));
             break;
         default: return null;
     }
