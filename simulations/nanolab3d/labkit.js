@@ -16,9 +16,12 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ไม่มีพื้นที่ */ } },
   json(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch (e) { return d; } }
 };
-export const LANG = store.get('nanolab_lang', (navigator.language || 'th').startsWith('th') ? 'th' : 'en') === 'en' ? 'en' : 'th';
+const URL_LANG = (() => { try { return new URLSearchParams(location.search).get('lang'); } catch (e) { return null; } })();
+export const LANG = (URL_LANG === 'en' || URL_LANG === 'th') ? URL_LANG : store.get('nanolab_lang', (navigator.language || 'th').startsWith('th') ? 'th' : 'en') === 'en' ? 'en' : 'th';
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const LOW_POWER = store.get('nanolab_lowpower', reduceMotion ? '1' : '0') === '1';
+/* โหมดสาธิต (?preview=1): ฝังในพอร์ทัล ปรับค่าเล่นได้ ไม่เก็บข้อมูลส่วนบุคคล ไม่บันทึก/ส่งผล */
+export const PREVIEW = (() => { try { return new URLSearchParams(location.search).has('preview'); } catch (e) { return false; } })();
+export const LOW_POWER = store.get('nanolab_lowpower', (reduceMotion || PREVIEW) ? '1' : '0') === '1';
 const UI = {
   th: {
     week: 'สัปดาห์', all: '← ห้องปฏิบัติการทั้งหมด', ctrl: 'แผงควบคุมเครื่องมือ', hint: 'ลากเมาส์เพื่อหมุน • สกรอลล์เพื่อซูม • คลิกขวาลากเพื่อเลื่อน',
@@ -260,6 +263,7 @@ export class LabKit {
     this.startedAt = new Date().toISOString();
     this.draftKey = `nanolab_${c.id}_draft`;
     this._build();
+    if (PREVIEW) { this._preview(); return; }
     this._loadDraft();
     this.renderTable(); this.renderPlot();
     this._flushOutbox(true);
@@ -268,6 +272,19 @@ export class LabKit {
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
   }
   get api() { return this.cfg.apiBase; }
+  _preview() {
+    const c = this.cfg;
+    document.documentElement.classList.add('lk-preview');
+    if (c.localParams) this._applyParams(c.localParams(seeded(String(Math.random()))), false);
+    const full = location.pathname.split('/').pop() || 'index.html';
+    const b = document.createElement('div'); b.className = 'lk-pvbar';
+    b.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${LANG === 'en' ? 'Demo mode: adjust the controls freely. Open the full lab to record and submit data.' : 'โหมดสาธิต ปรับค่าได้อิสระ เปิดแล็บเต็มเพื่อบันทึกผลและส่งงาน'}</span><a href="${esc(full)}" target="_top" rel="noopener">${LANG === 'en' ? 'Open full lab' : 'เปิดแล็บเต็ม'} ↗</a>`;
+    document.getElementById('lkStage').appendChild(b);
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'lk-pvtoggle'; t.setAttribute('aria-expanded', 'false');
+    t.textContent = LANG === 'en' ? '⚙ Controls' : '⚙ ปรับค่า';
+    t.onclick = () => { const on = document.documentElement.classList.toggle('lk-pvctrl'); t.setAttribute('aria-expanded', String(on)); };
+    document.getElementById('lkStage').appendChild(t);
+  }
 
   _build() {
     const c = this.cfg;
@@ -593,7 +610,7 @@ export class LabKit {
   _download(name, text, type) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
-  _saveDraft() { store.set(this.draftKey, JSON.stringify({ rows: this.rows, answers: this.answers, gate: this.gate, sec: this._val('lkSec') })); }
+  _saveDraft() { if (PREVIEW) return; store.set(this.draftKey, JSON.stringify({ rows: this.rows, answers: this.answers, gate: this.gate, sec: this._val('lkSec') })); }
   _loadDraft() {
     const d = store.json(this.draftKey, null);
     if (d) {

@@ -12,7 +12,7 @@
   transform: scale(1.02); transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s;
   filter: saturate(1.05) contrast(1.05);
 }
-.week-card:hover .week-card-media img { transform: scale(1.08); filter: saturate(1.2) contrast(1.08); }
+.week-card:hover .week-card-media img { filter: saturate(1.2) contrast(1.08); }
 .week-card-media::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
@@ -44,5 +44,67 @@
 .week-card-media .week-media-tag.exam { background: rgba(245,158,11,.35); border-color: rgba(253,230,138,.55); color: #fffbeb; }
 .week-card.has-media h3 { font-size: 1.08rem; }
 .week-card.is-exam-card.has-media { border-style: solid; border-color: var(--warning); }
-@media (prefers-reduced-motion: reduce) { .week-card-media img { transition: none; } .week-card:hover .week-card-media img { transform: scale(1.02); } }
 @supports not (color: color-mix(in srgb, red, blue)) { .week-phase-chip { background: var(--card-accent, #0084ff); } }
+
+/* ---------- สไลด์ภาพเคลื่อนไหวในการ์ด: 3 เฟรมต่อสัปดาห์ (ภาพจากแล็บ 3 มิติ) สลับทุก 4 วินาที ---------- */
+.wk-slides img {
+  position: absolute; inset: 0; opacity: 0; transform: scale(1.04);
+  animation: wkFade 12s linear infinite; animation-delay: calc(var(--i, 0) * 4s + var(--d, 0s));
+  will-change: opacity, transform;
+}
+@keyframes wkFade {
+  0% { opacity: 0; transform: scale(1.04); }
+  4% { opacity: 1; }
+  33.3% { opacity: 1; }
+  38% { opacity: 0; transform: scale(1.14); }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+.wk-dots { position: absolute; z-index: 2; right: .9rem; bottom: .8rem; display: flex; gap: 4px; }
+.wk-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.4); animation: wkDot 12s linear infinite; animation-delay: calc(var(--i, 0) * 4s + var(--d, 0s)); }
+@keyframes wkDot { 0%, 33.3% { width: 16px; background: #67e8f9; } 33.4%, 100% { width: 6px; background: rgba(255,255,255,.4); } }
+.week-card:hover .wk-slides img, .week-card:hover .wk-dots i, .week-card:focus-within .wk-slides img, .week-card:focus-within .wk-dots i { animation-play-state: paused; }
+.wk-live {
+  position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -40%); opacity: 0;
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer;
+  font: 700 .82rem/1 'Sarabun', sans-serif; color: #04111d; background: #67e8f9; border: 0; border-radius: 999px;
+  padding: .6rem 1rem; box-shadow: 0 6px 24px rgba(8,145,178,.55); transition: opacity .25s, transform .25s;
+}
+.week-card:hover .wk-live, .wk-live:focus-visible { opacity: 1; transform: translate(-50%, -50%); }
+.wk-live:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (hover: none) { .wk-live { opacity: .95; top: auto; bottom: .55rem; left: auto; right: .7rem; transform: none; padding: .45rem .75rem; font-size: .75rem; } .wk-dots { right: auto; left: 50%; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .wk-slides img { animation: none; opacity: 0; transform: none; }
+  .wk-slides img:first-child { opacity: 1; }
+  .wk-dots { display: none; }
+  .week-card-media img { transition: none; }
+}
+
+/* ---------- Hero: สลับโหมดสไลด์บทเรียน / แล็บจำลองสด 3 มิติ ---------- */
+.hero-mode { display: flex; gap: 4px; padding: 4px; margin-bottom: .6rem; border-radius: 14px; background: rgba(15,23,42,.06); border: 1px solid rgba(148,163,184,.25); }
+.dark .hero-mode { background: rgba(2,6,23,.55); border-color: rgba(51,65,85,.8); }
+.hero-mode button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .5rem .6rem; border: 0; border-radius: 10px; background: transparent; cursor: pointer; font: 600 .85rem/1.1 'Sarabun', sans-serif; color: #475569; transition: background .2s, color .2s; }
+.dark .hero-mode button { color: #94a3b8; }
+.hero-mode button.on { background: #0f172a; color: #67e8f9; box-shadow: 0 2px 10px rgba(2,6,23,.25); }
+.hero-mode button:focus-visible, .hero-livebar button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.6); animation: livePulse 1.8s infinite; }
+@keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.55); } 70% { box-shadow: 0 0 0 7px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+.hero-live { position: absolute; inset: 0; z-index: 20; background: #05070d; }
+.hero-live iframe { width: 100%; height: 100%; border: 0; display: block; }
+.hero-live:fullscreen, .hero-live:-webkit-full-screen { width: 100vw; height: 100vh; }
+.hero-trybtn:hover { background: #a5f3fc; }
+.hero-livebar { margin-top: .6rem; display: grid; gap: .5rem; }
+.hero-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.hero-chips button { flex: none; display: inline-flex; align-items: baseline; gap: .3rem; padding: .38rem .6rem; border-radius: 999px; cursor: pointer; font: 700 .78rem/1 'JetBrains Mono', monospace; color: #0e7490; background: rgba(8,145,178,.08); border: 1px solid rgba(8,145,178,.3); }
+.hero-chips button small { font: 500 .68rem/1 'Sarabun', sans-serif; color: #64748b; }
+.dark .hero-chips button { color: #67e8f9; background: rgba(8,47,73,.5); border-color: rgba(14,116,144,.7); }
+.dark .hero-chips button small { color: #94a3b8; }
+.hero-chips button.on { background: #22d3ee; color: #04111d; border-color: #22d3ee; }
+.hero-chips button.on small { color: #083344; }
+.hero-liveact { display: flex; align-items: center; gap: 6px; }
+.hero-livename { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 600 .82rem/1.2 'Sarabun', sans-serif; color: #334155; }
+.dark .hero-livename { color: #cbd5e1; }
+.hero-liveact button { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem; border-radius: 10px; cursor: pointer; font: 700 .8rem/1 'Sarabun', sans-serif; color: #e2e8f0; background: #1e293b; border: 1px solid #334155; }
+.hero-liveact button:hover { background: #334155; }
+.hero-liveact button.pri { background: #22d3ee; color: #04111d; border-color: #22d3ee; }
+.hero-liveact button.pri:hover { background: #67e8f9; }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }

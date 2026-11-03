@@ -263,6 +263,20 @@
                             activeSlide: 0,
                             paused: false,
                             timer: null,
+                            mode: 'slides',
+                            liveLab: null,
+                            labs: [
+                                { id: 'lab01_sv_ratio', tag: 'LAB 01', week: 1, name: 'S/V Ratio อะตอมผิว และจุดหลอมเหลวอนุภาคนาโน' },
+                                { id: 'lab08_stm_tunneling', tag: 'LAB 08', week: 2, name: 'ปรากฏการณ์อุโมงค์ควอนตัมด้วย STM' },
+                                { id: 'lab02_quantum_dot', tag: 'LAB 02', week: 3, name: 'การกักขังเชิงควอนตัมในจุดควอนตัม' },
+                                { id: 'lab03_lspr', tag: 'LAB 03', week: 5, name: 'พลาสมอนิกส์ LSPR และเซนเซอร์ดัชนีหักเห' },
+                                { id: 'lab09_superparamagnetism', tag: 'LAB 09', week: 6, name: 'ภาวะซูเปอร์พาราแมกเนติกของอนุภาค Fe₃O₄' },
+                                { id: 'lab04_sputtering', tag: 'LAB 04', week: 7, name: 'การเคลือบฟิล์มบาง DC Magnetron Sputtering' },
+                                { id: 'lab05_xrd', tag: 'LAB 05', week: 9, name: 'XRD กฎของแบรกก์ และขนาดผลึก' },
+                                { id: 'lab06_afm', tag: 'LAB 06', week: 10, name: 'กล้องจุลทรรศน์แรงอะตอม (AFM)' },
+                                { id: 'lab10_dssc_photocatalysis', tag: 'LAB 10', week: 11, name: 'เซลล์ DSSC และตัวเร่งปฏิกิริยาเชิงแสง TiO₂' },
+                                { id: 'lab07_lotus_contact_angle', tag: 'LAB 07', week: 12, name: 'ปรากฏการณ์ใบบัวและมุมสัมผัสบนผิวนาโน' }
+                            ],
                             slides: [
                                 {
                                     img: 'assets/images/nano_slide_01_sv_lotus.png',
@@ -274,6 +288,16 @@
                                     week: 1
                                 },
                                 {
+                                    img: 'assets/images/cards/week_01.webp',
+                                    chapter: 'NanoLab 3D • LAB 01 • สัปดาห์ที่ 1',
+                                    title: 'S/V Ratio อะตอมผิว และจุดหลอมเหลวอนุภาคนาโน',
+                                    subtitle: 'สร้างอนุภาค fcc ทีละอะตอม นับอะตอมผิว วัด SSA และ Tm',
+                                    formula: 'N_s/N ∝ 1/d',
+                                    icon: 'fa-solid fa-cubes',
+                                    week: 1,
+                                    lab: 'lab01_sv_ratio'
+                                },
+                                {
                                     img: 'assets/images/nano_slide_02_cnt_graphene.png',
                                     chapter: 'บทที่ 2 • 0D / 1D / 2D Nanomaterials',
                                     title: 'โครงสร้างท่อนาโนคาร์บอน & กราฟีน',
@@ -281,6 +305,16 @@
                                     formula: 'Chiral Vector (n,m)',
                                     icon: 'fa-solid fa-hexagon-nodes',
                                     week: 2
+                                },
+                                {
+                                    img: 'assets/images/cards/week_02.webp',
+                                    chapter: 'NanoLab 3D • LAB 08 • สัปดาห์ที่ 2',
+                                    title: 'ปรากฏการณ์อุโมงค์ควอนตัมด้วย STM',
+                                    subtitle: 'วัดกระแสอุโมงค์กับระยะห่างปลายหัววัด หาความสูงกำแพงศักย์',
+                                    formula: 'I ∝ V·e^(−2κd)',
+                                    icon: 'fa-solid fa-wave-square',
+                                    week: 2,
+                                    lab: 'lab08_stm_tunneling'
                                 },
                                 {
                                     img: 'assets/images/nano_slide_03_quantum_dots.png',
@@ -292,6 +326,36 @@
                                     week: 3
                                 },
                                 {
+                                    img: 'assets/images/cards/week_03.webp',
+                                    chapter: 'NanoLab 3D • LAB 02 • สัปดาห์ที่ 3',
+                                    title: 'การกักขังเชิงควอนตัมในจุดควอนตัม',
+                                    subtitle: 'วัดสเปกตรัมการเปล่งแสงหลายรัศมี วิเคราะห์ตามสมการของบรูส',
+                                    formula: 'E = E_g + ħ²π²/2μR²',
+                                    icon: 'fa-solid fa-atom',
+                                    week: 3,
+                                    lab: 'lab02_quantum_dot'
+                                },
+                                {
+                                    img: 'assets/images/cards/week_05.webp',
+                                    chapter: 'NanoLab 3D • LAB 03 • สัปดาห์ที่ 5',
+                                    title: 'พลาสมอนิกส์ LSPR และเซนเซอร์ดัชนีหักเห',
+                                    subtitle: 'วัด UV-Vis ของอนุภาคทองคำและเงิน หาความไว nm/RIU',
+                                    formula: 'Δλ = S·Δn',
+                                    icon: 'fa-solid fa-sun',
+                                    week: 5,
+                                    lab: 'lab03_lspr'
+                                },
+                                {
+                                    img: 'assets/images/cards/week_06.webp',
+                                    chapter: 'NanoLab 3D • LAB 09 • สัปดาห์ที่ 6',
+                                    title: 'ภาวะซูเปอร์พาราแมกเนติกของอนุภาค Fe₃O₄',
+                                    subtitle: 'วัดเส้นโค้ง M–H ด้วย VSM วิเคราะห์ฟังก์ชันแลนเจอแวง',
+                                    formula: 'M = M_s·L(μB/kT)',
+                                    icon: 'fa-solid fa-magnet',
+                                    week: 6,
+                                    lab: 'lab09_superparamagnetism'
+                                },
+                                {
                                     img: 'assets/images/nano_slide_04_sputtering_pvd.png',
                                     chapter: 'บทที่ 5–8 • PVD Magnetron Sputtering',
                                     title: 'การสังเคราะห์วัสดุนาโน & เคลือบฟิล์มบาง',
@@ -299,6 +363,16 @@
                                     formula: 'DC / RF Plasma PVD',
                                     icon: 'fa-solid fa-bolt-lightning',
                                     week: 7
+                                },
+                                {
+                                    img: 'assets/images/cards/week_07.webp',
+                                    chapter: 'NanoLab 3D • LAB 04 • สัปดาห์ที่ 7',
+                                    title: 'การเคลือบฟิล์มบาง DC Magnetron Sputtering',
+                                    subtitle: 'ควบคุมกำลังไฟฟ้า ความดัน Ar และระยะเป้า วัดความหนาด้วย QCM',
+                                    formula: 'R ∝ P/D²',
+                                    icon: 'fa-solid fa-bolt-lightning',
+                                    week: 7,
+                                    lab: 'lab04_sputtering'
                                 },
                                 {
                                     img: 'assets/images/nano_slide_05_xrd_sem_afm.png',
@@ -310,6 +384,36 @@
                                     week: 9
                                 },
                                 {
+                                    img: 'assets/images/cards/week_09.webp',
+                                    chapter: 'NanoLab 3D • LAB 05 • สัปดาห์ที่ 9',
+                                    title: 'XRD กฎของแบรกก์ และขนาดผลึก',
+                                    subtitle: 'สแกน θ–2θ กำหนด hkl หาค่าคงที่แลตทิซและขนาดผลึก',
+                                    formula: 'D = Kλ / β·cosθ',
+                                    icon: 'fa-solid fa-chart-line',
+                                    week: 9,
+                                    lab: 'lab05_xrd'
+                                },
+                                {
+                                    img: 'assets/images/cards/week_10.webp',
+                                    chapter: 'NanoLab 3D • LAB 06 • สัปดาห์ที่ 10',
+                                    title: 'กล้องจุลทรรศน์แรงอะตอม (AFM)',
+                                    subtitle: 'สแกนภาพภูมิประเทศ วัดความสูงและ FWHM หารัศมีปลายหัววัด',
+                                    formula: 'FWHM² = D² + 4DR_t',
+                                    icon: 'fa-solid fa-microscope',
+                                    week: 10,
+                                    lab: 'lab06_afm'
+                                },
+                                {
+                                    img: 'assets/images/cards/week_11.webp',
+                                    chapter: 'NanoLab 3D • LAB 10 • สัปดาห์ที่ 11',
+                                    title: 'เซลล์ DSSC และตัวเร่งปฏิกิริยาเชิงแสง TiO₂',
+                                    subtitle: 'วัดเส้นโค้ง I–V และอัตราการสลายสีย้อมด้วยแสง',
+                                    formula: 'η = P_max / P_in',
+                                    icon: 'fa-solid fa-solar-panel',
+                                    week: 11,
+                                    lab: 'lab10_dssc_photocatalysis'
+                                },
+                                {
                                     img: 'assets/images/nano_slide_06_nano_applications.png',
                                     chapter: 'บทที่ 11–15 • Smart Nano-Applications',
                                     title: 'นวัตกรรมนาโนเซนเซอร์ พลังงาน & การแพทย์',
@@ -317,17 +421,46 @@
                                     formula: 'OBE CLO 1–4',
                                     icon: 'fa-solid fa-solar-panel',
                                     week: 12
+                                },
+                                {
+                                    img: 'assets/images/cards/week_12.webp',
+                                    chapter: 'NanoLab 3D • LAB 07 • สัปดาห์ที่ 12',
+                                    title: 'ปรากฏการณ์ใบบัวและมุมสัมผัสบนผิวนาโน',
+                                    subtitle: 'วัดมุมสัมผัสและมุมไถล ทดสอบแบบจำลองแคสซี–แบกซ์เตอร์',
+                                    formula: 'cosθ* = f(cosθ+1) − 1',
+                                    icon: 'fa-solid fa-droplet',
+                                    week: 12,
+                                    lab: 'lab07_lotus_contact_angle'
                                 }
                             ],
                             init() {
+                                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                                 this.startAutoPlay();
                             },
                             startAutoPlay() {
                                 this.timer = setInterval(() => {
-                                    if (!this.paused) {
+                                    if (!this.paused && this.mode === 'slides' && !document.hidden) {
                                         this.next();
                                     }
                                 }, 4500);
+                            },
+                            labName(id) {
+                                const l = this.labs.find(x => x.id === id);
+                                return l ? l.tag + ' ' + l.name : 'NanoLab 3D';
+                            },
+                            goLive(id) {
+                                this.liveLab = id || this.slides[this.activeSlide].lab || 'lab01_sv_ratio';
+                                this.mode = 'live';
+                            },
+                            toSlides() {
+                                this.mode = 'slides';
+                                this.liveLab = null;
+                            },
+                            fullscreen() {
+                                const el = document.getElementById('heroLiveBox');
+                                if (!el) return;
+                                const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+                                if (fn) fn.call(el);
                             },
                             next() {
                                 this.activeSlide = (this.activeSlide + 1) % this.slides.length;
@@ -345,8 +478,20 @@
                             <!-- Glassmorphism Container with Interactive Chapter Slideshow -->
                             <div class="relative rounded-3xl glass-card p-3.5 shadow-2xl border border-white/50 dark:border-slate-800 overflow-hidden transition-transform duration-500">
                                 
+                                <!-- Mode Switch: สไลด์บทเรียน / แล็บจำลองสด -->
+                                <div class="hero-mode" role="tablist" aria-label="รูปแบบการแสดงผล">
+                                    <button type="button" role="tab" :aria-selected="mode === 'slides'" :class="mode === 'slides' && 'on'" @click="toSlides()"><i class="fa-solid fa-images"></i> สไลด์บทเรียน</button>
+                                    <button type="button" role="tab" :aria-selected="mode === 'live'" :class="mode === 'live' && 'on'" @click="goLive()"><span class="live-dot" aria-hidden="true"></span> แล็บจำลองสด 3 มิติ</button>
+                                </div>
+
                                 <!-- Slide Viewport -->
                                 <div class="relative w-full aspect-[4/4] sm:aspect-[4/3.8] rounded-2xl overflow-hidden bg-slate-950 shadow-inner">
+                                    <!-- Live Simulator Layer (โหลด iframe เฉพาะเมื่อเลือกโหมดสด) -->
+                                    <template x-if="mode === 'live'">
+                                        <div id="heroLiveBox" class="hero-live">
+                                            <iframe :src="'simulations/nanolab3d/' + liveLab + '.html?preview=1&amp;lang=th'" :title="'แล็บจำลองสด ' + labName(liveLab)" allow="fullscreen" loading="lazy"></iframe>
+                                        </div>
+                                    </template>
                                     <template x-for="(slide, idx) in slides" :key="idx">
                                         <div x-show="activeSlide === idx"
                                              x-transition:enter="transition ease-out duration-700"
@@ -398,6 +543,11 @@
                                                     <div class="text-xs text-slate-300 truncate" x-text="slides[activeSlide].subtitle"></div>
                                                 </div>
                                             </div>
+                                            <button type="button" x-show="slides[activeSlide].lab" @click="goLive(slides[activeSlide].lab)"
+                                                    class="px-2.5 py-1.5 text-xs font-heading font-bold rounded-lg bg-cyan-400 text-slate-950 transition shrink-0 flex items-center gap-1 hero-trybtn"
+                                                    title="เปิดแล็บจำลอง 3 มิติของหัวข้อนี้แบบสด">
+                                                <i class="fa-solid fa-play"></i> ทดลองสด
+                                            </button>
                                             <button type="button" @click="openLessonModal(slides[activeSlide].week)"
                                                     class="px-2.5 py-1.5 text-xs font-tech font-bold rounded-lg bg-emerald-500/20 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 border border-emerald-500/40 transition shrink-0"
                                                     title="เปิดบทเรียนของหัวข้อนี้">
@@ -416,6 +566,20 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="hero-livebar" x-show="mode === 'live'" x-cloak>
+                                    <div class="hero-chips" role="listbox" aria-label="เลือกแล็บจำลอง">
+                                        <template x-for="l in labs" :key="l.id">
+                                            <button type="button" role="option" :aria-selected="liveLab === l.id" :class="liveLab === l.id && 'on'" @click="liveLab = l.id" :title="l.name">
+                                                <span x-text="l.tag.replace('LAB ', 'L')"></span> <small x-text="'สัปดาห์ ' + l.week"></small>
+                                            </button>
+                                        </template>
+                                    </div>
+                                    <div class="hero-liveact">
+                                        <span class="hero-livename" x-text="labName(liveLab)"></span>
+                                        <button type="button" @click="fullscreen()" title="แสดงเต็มจอ"><i class="fa-solid fa-expand"></i> เต็มจอ</button>
+                                        <button type="button" class="pri" @click="openSimulatorModal('simulations/nanolab3d/' + liveLab + '.html', labName(liveLab))" title="เปิดแล็บเต็มเพื่อบันทึกผลและส่งงาน"><i class="fa-solid fa-flask"></i> เข้าแล็บเต็ม</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -426,14 +590,72 @@
                             <i class="fa-solid fa-atom"></i> รายวิชา 4014971 • 3(2-2-5) หน่วยกิต • ภาคเรียนที่ 2/2569
                         </div>
 
-                        <h1 class="font-heading font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-                            <span class="block text-3xl sm:text-4xl lg:text-5xl">
+                        <h1 id="heroTitleContainer" class="font-heading font-extrabold tracking-tight leading-tight flex flex-col items-stretch w-full overflow-hidden py-1">
+                            <span id="heroTitleTh"
+                                  class="block w-fit whitespace-nowrap font-black"
+                                  style="font-size: 3.6rem; line-height: 1.18; background-image: linear-gradient(90deg, #1d4ed8 0%, #0284c7 22%, #059669 45%, #d97706 70%, #db2777 88%, #7c3aed 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 12px rgba(2, 132, 199, 0.2));">
                                 นาโนเทคโนโลยีเชิงฟิสิกส์
                             </span>
-                            <span class="block mt-2 text-2xl sm:text-3xl lg:text-4xl bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-cyan-500 to-indigo-600 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-300">
-                                (Physical Nanotechnology)
+                            <span id="heroTitleEn"
+                                  class="block w-fit mt-2.5 font-black whitespace-nowrap select-all"
+                                  style="font-size: 2.95rem; line-height: 1.12; letter-spacing: -0.03em; transform: scaleY(1.15); transform-origin: left center; background-image: linear-gradient(90deg, #06b6d4 0%, #3b82f6 20%, #8b5cf6 42%, #ec4899 64%, #f59e0b 84%, #10b981 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 12px rgba(139, 92, 246, 0.22));">
+                                Physical Nanotechnology
                             </span>
                         </h1>
+                        <script>
+                            (function() {
+                                function syncHeroTitleWidths() {
+                                    const container = document.getElementById('heroTitleContainer');
+                                    const th = document.getElementById('heroTitleTh');
+                                    const en = document.getElementById('heroTitleEn');
+                                    if (!container || !th || !en) return;
+
+                                    const targetWidth = container.clientWidth;
+                                    if (targetWidth <= 0) return;
+
+                                    // 1. Scale Thai title (#heroTitleTh) to fill 100% of container width
+                                    th.style.letterSpacing = '0px';
+                                    const baseTh = 40;
+                                    th.style.fontSize = baseTh + 'px';
+                                    const naturalThW = th.getBoundingClientRect().width;
+                                    if (naturalThW > 0) {
+                                        const thSize = baseTh * (targetWidth / naturalThW);
+                                        th.style.fontSize = thSize.toFixed(2) + 'px';
+                                    }
+
+                                    // Measure final rendered Thai width as exact reference
+                                    const refWidth = th.getBoundingClientRect().width || targetWidth;
+
+                                    // 2. Scale English title (#heroTitleEn) with tight tracking so font size is maximized and width matches refWidth 100%
+                                    en.style.letterSpacing = '-0.035em';
+                                    const baseEn = 40;
+                                    en.style.fontSize = baseEn + 'px';
+                                    const naturalEnW = en.getBoundingClientRect().width;
+                                    if (naturalEnW > 0) {
+                                        const enSize = baseEn * (refWidth / naturalEnW);
+                                        en.style.fontSize = enSize.toFixed(2) + 'px';
+                                        // Sub-pixel adjustment so left & right boundaries align 100%
+                                        const renderedEnW = en.getBoundingClientRect().width;
+                                        const diff = refWidth - renderedEnW;
+                                        if (Math.abs(diff) > 0.5) {
+                                            const chars = en.textContent.trim().length - 1;
+                                            const currentLs = parseFloat(window.getComputedStyle(en).letterSpacing) || 0;
+                                            if (chars > 0) {
+                                                en.style.letterSpacing = (currentLs + (diff / chars)).toFixed(3) + 'px';
+                                            }
+                                        }
+                                    }
+                                }
+                                window.addEventListener('DOMContentLoaded', syncHeroTitleWidths);
+                                window.addEventListener('load', syncHeroTitleWidths);
+                                window.addEventListener('resize', syncHeroTitleWidths);
+                                if (document.fonts && document.fonts.ready) {
+                                    document.fonts.ready.then(syncHeroTitleWidths);
+                                }
+                                setTimeout(syncHeroTitleWidths, 50);
+                                setTimeout(syncHeroTitleWidths, 250);
+                            })();
+                        </script>
 
                         <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
                             ระบบนิเวศการเรียนรู้ดิจิทัลตามแนวทาง <strong>Outcome-Based Education (OBE)</strong> บูรณาการทฤษฎีฟิสิกส์ระดับนาโน อัตราส่วนพื้นที่ผิวต่อปริมาตร การกักขังเชิงควอนตัม การสังเคราะห์ฟิล์มบาง PVD Sputtering และการวิเคราะห์ด้วย XRD/SEM/AFM ร่วมกับห้องปฏิบัติการจำลอง 3 มิติ เพื่อสร้างสรรค์นวัตกรรมสื่อการสอนฟิสิกส์
@@ -1183,7 +1405,7 @@
     <!-- ======================================================================= -->
     <!-- 7. FOOTER: 4-COLUMN BLUEPRINT WITH ADMIN CMS MANAGEMENT LINK           -->
     <!-- ======================================================================= -->
-    <footer class="bg-slate-900 text-white pt-16 pb-28 md:pb-8 border-t border-slate-800">
+    <footer class="bg-slate-900 text-white pt-16 pb-28 lg:pb-8 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
                 
@@ -1287,7 +1509,7 @@
     <!-- ======================================================================= -->
     <!-- 7.1 SMART MOBILE BOTTOM NAVIGATION BAR (BANGCHAK 3D CURVED SCOOP DOCK)   -->
     <!-- ======================================================================= -->
-    <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 z-50 pointer-events-auto select-none w-full max-w-[100vw] overflow-visible font-sans" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 6px);">
+    <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 left-0 right-0 z-50 pointer-events-auto select-none w-full max-w-[100vw] overflow-visible font-sans" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 6px);">
         
         <!-- 3D Curved Scoop Background with Molded Recessed Dish -->
         <div class="absolute bottom-0 inset-x-0 w-full h-[78px] pointer-events-none">
@@ -1406,7 +1628,7 @@
     <!-- ======================================================================= -->
     
     <!-- Floating 3D Mascot Trigger (Bottom Right) -->
-    <div id="leqsBotFloatingTrigger" class="fixed bottom-[88px] md:bottom-6 right-3 sm:right-6 z-40 flex flex-col items-end gap-1.5 group select-none">
+    <div id="leqsBotFloatingTrigger" class="fixed bottom-[90px] lg:bottom-6 right-3 sm:right-6 z-40 flex flex-col items-end gap-1.5 group select-none">
         
         <!-- Speech Bubble Prompt (Floats directly above avatar) -->
         <div id="leqsBotSpeechBubble" class="hidden sm:flex items-center gap-2 bg-slate-900/95 backdrop-blur-xl px-3.5 py-2 rounded-2xl shadow-2xl border border-emerald-500/30 text-xs font-semibold text-white animate-bounce cursor-pointer hover:border-emerald-400 transition-all max-w-[260px]" onclick="toggleLeqsChatbot()">
@@ -1484,7 +1706,7 @@
     </div>
 
     <!-- Chatbot Window Modal (High-End Glassmorphism) -->
-    <div id="leqsChatbotModal" class="fixed bottom-0 md:bottom-6 right-0 sm:right-4 md:right-6 w-full sm:w-[450px] max-w-full h-[90vh] sm:h-[650px] max-h-[96vh] bg-slate-900/95 backdrop-blur-2xl sm:rounded-3xl shadow-2xl border border-white/10 z-[70] flex flex-col overflow-hidden transform translate-y-full opacity-0 pointer-events-none transition-all duration-300 font-sans">
+    <div id="leqsChatbotModal" class="fixed bottom-[78px] lg:bottom-6 right-0 sm:right-4 lg:right-6 w-full sm:w-[450px] max-w-full h-[calc(100dvh-90px)] sm:h-[640px] max-h-[calc(100dvh-90px)] bg-slate-900/95 backdrop-blur-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-white/10 z-[70] flex flex-col overflow-hidden transform translate-y-full opacity-0 pointer-events-none transition-all duration-300 font-sans">
         
         <!-- Header -->
         <div class="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-950 text-white flex items-center justify-between shrink-0 shadow-lg relative overflow-hidden border-b border-white/10">
@@ -2011,6 +2233,19 @@
                 playSynthSound(520, 'sine', 0.08);
             });
             window.addEventListener('mouseup', () => isDragging = false);
+            host.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    prevMouseX = e.touches[0].clientX;
+                }
+            }, { passive: true });
+            window.addEventListener('touchend', () => isDragging = false, { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                const deltaX = e.touches[0].clientX - prevMouseX;
+                labApparatus.rotation.y += deltaX * 0.012;
+                prevMouseX = e.touches[0].clientX;
+            }, { passive: true });
             window.addEventListener('mousemove', (e) => {
                 if (!isDragging) return;
                 const deltaX = e.clientX - prevMouseX;

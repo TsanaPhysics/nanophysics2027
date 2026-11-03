@@ -112,3 +112,19 @@ table.lk-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-family:va
 .lk-q .qt{display:block}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 @media (forced-colors: active){.lk-btn{border:1px solid ButtonText}}
+/* ---------- โหมดสาธิต (?preview=1) สำหรับฝังในพอร์ทัล ---------- */
+html.lk-preview .lk-app{grid-template-columns:1fr;grid-template-rows:1fr;height:100vh;height:100dvh}
+.lk-preview .lk-top,.lk-preview .lk-panel,.lk-preview .lk-skip,.lk-preview .lk-hint,.lk-preview .lk-toast{display:none!important}
+.lk-preview .lk-ctrl{display:none;top:50px;left:10px;width:min(280px,calc(100% - 20px));max-height:calc(100% - 100px);font-size:12px;z-index:6}
+.lk-pvctrl .lk-ctrl{display:block}
+.lk-preview .lk-readout{top:10px;bottom:auto;right:10px;min-width:0;max-width:min(240px,48%);font-size:11px;padding:6px 9px;z-index:4}
+.lk-preview .lk-readout .kv{gap:8px;line-height:1.5}
+.lk-preview .lk-inset{left:10px;right:10px;bottom:46px;width:auto;padding:5px 6px;z-index:4}
+.lk-preview .lk-inset canvas{height:96px}
+.lk-preview .lk-inset .t{font-size:11px}
+.lk-pvtoggle{position:absolute;left:10px;top:10px;z-index:7;font:600 12px/1 var(--sans,system-ui);color:#e0f2fe;background:rgba(8,47,73,.85);border:1px solid #0e7490;border-radius:9px;padding:8px 11px;cursor:pointer}
+.lk-pvtoggle:hover,.lk-pvtoggle[aria-expanded=true]{background:#0891b2;color:#04111d}
+.lk-pvbar{position:absolute;left:10px;right:10px;bottom:8px;z-index:5;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#cbd5e1;background:rgba(5,10,22,.85);border:1px solid var(--line);border-radius:9px;padding:6px 8px 6px 10px}
+.lk-pvbar span:nth-child(2){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-pvbar .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25);flex:none}
+.lk-pvbar a{flex:none;color:#04111d;background:var(--acc);border-radius:7px;padding:5px 9px;font-weight:700;text-decoration:none}

@@ -120,8 +120,10 @@ function renderCourseCards() {
     return `
       <div class="week-card has-media ${isExam ? 'is-exam-card' : ''}" style="--card-accent: ${cardColor};">
         <div>
-          <figure class="week-card-media">
-            <img src="assets/images/cards/week_${String(week.week).padStart(2, '0')}.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+          <figure class="week-card-media wk-slides" style="--d: -${(week.week * 2.7) % 12}s;">
+            ${['', '_b', '_c'].map((sfx, i) => `<img src="assets/images/cards/week_${String(week.week).padStart(2, '0')}${sfx}.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: ${i};">`).join('')}
+            <span class="wk-dots" aria-hidden="true"><i style="--i: 0;"></i><i style="--i: 1;"></i><i style="--i: 2;"></i></span>
+            ${hasSim ? `<button type="button" class="wk-live" onclick="openSimulatorModal('${week.simulation_url}', '${week.title.replace(/'/g, "\\'")}')" title="เปิดแล็บจำลองของสัปดาห์นี้"><i class="fas fa-play"></i> เปิดแล็บจำลอง</button>` : ''}
             <figcaption class="week-card-top">
               <span class="week-badge-num">สัปดาห์ที่ ${week.week}</span>
               <span class="week-phase-chip" title="${escapeHtml(phaseName(week.phase))}">${escapeHtml(phaseName(week.phase))}</span>

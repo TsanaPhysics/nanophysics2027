@@ -1,6 +1,6 @@
 /* Service worker ของ NanoLab 3D: ใช้งานออฟไลน์ได้หลังเปิดครั้งแรก
  * ไฟล์คงที่ (ไลบรารี ฟอนต์ ไอคอน) = cache-first • หน้าปฏิบัติการ = network-first แล้วสำรองจากแคช • API ไม่แคชเด็ดขาด */
-const VERSION = 'nanolab3d-v2.1.0';
+const VERSION = 'nanolab3d-v2.2.0';
 const PRECACHE = [
   './', './index.html', './hub.js', './labkit.js', './labkit.css', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './lab01_sv_ratio.html', './lab02_quantum_dot.html', './lab03_lspr.html', './lab04_sputtering.html', './lab05_xrd.html',

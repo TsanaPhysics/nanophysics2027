@@ -16,7 +16,7 @@ const outbox = (() => { try { return JSON.parse(localStorage.getItem('nanolab_ou
 document.getElementById('grid').innerHTML = LABS.map(l => {
   let draft = null; try { draft = JSON.parse(localStorage.getItem(`nanolab_${l.id}_draft`) || 'null'); } catch (e) { }
   const n = draft && draft.rows ? draft.rows.length : 0, pend = outbox.filter(p => p.lab_id === l.id).length;
-  return `<div class="lab"><figure class="media"><img src="../../assets/images/cards/week_${String(l.week).padStart(2, '0')}.webp" alt="" loading="lazy" decoding="async" width="800" height="450"><span class="clo">${l.clo}</span></figure><div class="top"><span class="lk-badge" style="background:var(--acc);color:#04111d">${l.tag}</span><span class="lk-badge">สัปดาห์ ${l.week}</span><span class="lk-badge">${l.clo}</span></div>
+  return `<div class="lab"><figure class="media wk-slides" style="--d:-${(l.week * 2.7) % 12}s" data-lab="${l.file}">${['', '_b', '_c'].map((x, i) => `<img src="../../assets/images/cards/week_${String(l.week).padStart(2, '0')}${x}.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i:${i}">`).join('')}<span class="clo">${l.clo}</span><button type="button" class="pv-btn" data-pv="${l.file}" aria-label="ดูตัวอย่างแล็บจำลองสด ${esc(l.tag)}">▶ ตัวอย่างสด</button></figure><div class="top"><span class="lk-badge" style="background:var(--acc);color:#04111d">${l.tag}</span><span class="lk-badge">สัปดาห์ ${l.week}</span><span class="lk-badge">${l.clo}</span></div>
     <h3>${l.title}</h3><p>${l.desc}</p><div class="meta">เครื่องมือ: ${l.tools}</div>
     <div class="st lk-note">${n ? `มีข้อมูลค้างในเครื่อง ${n} ค่า` : 'ยังไม่เริ่มบันทึกผล'}${pend ? ` • รอส่ง ${pend} รายการ` : ''}</div>
     <div class="go"><a class="lk-btn" href="${l.file}">เข้าห้องปฏิบัติการ</a></div></div>`;
@@ -31,3 +31,15 @@ document.getElementById('grid').innerHTML = LABS.map(l => {
     el.innerHTML = `<table class="lk-tbl"><thead><tr><th>วันที่ส่ง</th><th>ปฏิบัติการ</th><th>ค่าการวัด</th><th>คะแนนระบบ</th><th>คะแนนอาจารย์</th><th>ข้อเสนอแนะ</th></tr></thead><tbody>${j.results.map(r => `<tr><td>${esc(r.created_at.slice(0, 16).replace('T', ' '))}</td><td>${esc((LABS.find(l => l.id === r.lab_id) || {}).tag || r.lab_id)}</td><td>${r.n_rows}</td><td>${r.score_total}</td><td>${r.instructor_score ?? 'รอตรวจ'}</td><td style="text-align:left">${esc(r.instructor_note || '')}</td></tr>`).join('')}</tbody></table>`;
   } catch (e) { el.textContent = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์รายวิชาได้'; }
 })();
+
+/* ตัวอย่างแล็บจำลองสดในการ์ด: โหลด iframe โหมดสาธิตเมื่อกดเท่านั้น และเปิดได้ครั้งละ 1 การ์ด เพื่อประหยัด GPU */
+document.getElementById('grid').addEventListener('click', e => {
+  const b = e.target.closest('.pv-btn'); if (!b) return;
+  const fig = b.closest('figure');
+  document.querySelectorAll('#grid figure.live').forEach(f => { f.classList.remove('live'); const fr = f.querySelector('iframe'); if (fr) fr.remove(); const c = f.querySelector('.pv-close'); if (c) c.remove(); });
+  const fr = document.createElement('iframe');
+  fr.src = b.dataset.pv + '?preview=1&lang=th'; fr.title = 'ตัวอย่างแล็บจำลอง'; fr.loading = 'lazy'; fr.allow = 'fullscreen';
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'pv-close'; x.textContent = '✕'; x.setAttribute('aria-label', 'ปิดตัวอย่าง');
+  x.onclick = ev => { ev.stopPropagation(); fig.classList.remove('live'); fr.remove(); x.remove(); b.focus(); };
+  fig.classList.add('live'); fig.append(fr, x); x.focus();
+});
