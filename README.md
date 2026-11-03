@@ -15,6 +15,9 @@ nanophysics2027/
 ├── index.html                  # หน้าพอร์ทัลหลัก (3D Lab + 15 Weeks + Assessments + Labs Hub + LEQs AI)
 ├── tqf3.html                   # เอกสารรายละเอียดของรายวิชา (มคอ.3) ฉบับสมบูรณ์ (OBE 4 CLOs)
 ├── admin.php                   # ระบบบริหารจัดการและประเมินผลสำหรับอาจารย์ผู้สอน (Teacher Backend CMS, ต้องล็อกอินอาจารย์)
+├── privacy.html                # ประกาศความเป็นส่วนตัว (PDPA) ไทย/อังกฤษ
+├── tests/                      # ชุดทดสอบอัตโนมัติ (physics_check.php, api_test.sh, smoke_test.py)
+├── deploy/                     # STAGING.md, gitignore, ตัวอย่างค่า xAPI, สคริปต์ปรับปรุง v2
 ├── admin_labs.php              # ตรวจผลการทดลอง NanoLab 3D ให้คะแนน และส่งออก CSV (ต้องล็อกอินอาจารย์)
 ├── README.md                   # คู่มือนักพัฒนาและการจัดโครงสร้างไฟล์
 ├── MASTER_PLAN.md              # แผนผังสถาปัตยกรรมและการเชื่อมโยงข้อมูลของระบบ
@@ -23,7 +26,9 @@ nanophysics2027/
 ├── api/                        # ระบบ API หลังบ้าน (PHP Dual-Engine: SQLite3 + JSON Fallback)
 │   ├── auth.php                # ระบบยืนยันตัวตนและสมัครสมาชิกนักศึกษา/อาจารย์
 │   ├── submit_and_evaluate.php # ระบบส่งงานและประเมินผลตามเกณฑ์ Rubrics อัตโนมัติ
-│   ├── lab_submit.php          # รับ/จัดเก็บผลการทดลอง NanoLab 3D (ตาราง lab_results)
+│   ├── lab_submit.php          # รับ/จัดเก็บผลการทดลอง NanoLab 3D ให้คะแนนฝั่งเซิร์ฟเวอร์ CSV/Moodle
+│   ├── lab_params.php          # ชุดตัวอย่างไม่ทราบค่าประจำตัวนักศึกษา
+│   ├── lab_core.php            # แบบจำลองฟิสิกส์ฝั่งเซิร์ฟเวอร์ CSRF xAPI ตำแหน่งไฟล์ส่วนบุคคล
 │   └── google_sheets_sync.php  # ระบบซิงก์คะแนนเข้ากับ Google Sheets แบบเรียลไทม์
 │
 ├── assets/                     # ทรัพยากรส่วนหน้า (Frontend Assets)
@@ -80,7 +85,11 @@ nanophysics2027/
 │   │   ├── lab04_sputtering.html                 # สัปดาห์ 7 • CLO 3: DC Magnetron Sputtering + QCM
 │   │   ├── lab05_xrd.html                        # สัปดาห์ 9 • CLO 3: XRD แบรกก์ เชอร์เรอร์ Williamson–Hall
 │   │   ├── lab06_afm.html                        # สัปดาห์ 10 • CLO 3: AFM และ tip convolution
-│   │   └── lab07_lotus_contact_angle.html        # สัปดาห์ 12 • CLO 4: มุมสัมผัส แคสซี–แบกซ์เตอร์ Nanosafety
+│   │   ├── lab07_lotus_contact_angle.html        # สัปดาห์ 12 • CLO 4: มุมสัมผัส แคสซี–แบกซ์เตอร์ Nanosafety
+│   │   ├── lab08_stm_tunneling.html              # สัปดาห์ 2 • CLO 2: ปรากฏการณ์อุโมงค์ควอนตัม (STM)
+│   │   ├── lab09_superparamagnetism.html         # สัปดาห์ 6 • CLO 2: ซูเปอร์พาราแมกเนติก Fe₃O₄ (VSM)
+│   │   ├── lab10_dssc_photocatalysis.html        # สัปดาห์ 11 • CLO 4: DSSC และตัวเร่งปฏิกิริยาเชิงแสง TiO₂
+│   │   └── sw.js, manifest.webmanifest           # ใช้งานออฟไลน์ (PWA)
 │   ├── voxel_lab.html                            # 3D Voxel & Nanostructure Sandbox
 │   ├── mediapipe_hands/                          # โมดูลตรวจจับมือ 21 จุดแบบ Offline-ready
 │   └── coding4kid/                               # โมดูลฝึกตรรกะและการจำลองเชิงคำนวณ
