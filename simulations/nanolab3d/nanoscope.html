@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NanoScope 3D | เครื่องจำลองฟิสิกส์นาโนแบบสมจริง | 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</title>
+<link rel="stylesheet" href="labkit.css">
+<meta name="theme-color" content="#02040a">
+<style>
+html,body{margin:0;height:100%;background:#02040a;color:#e2e8f0;overflow:hidden}
+.ns{display:grid;grid-template-columns:1fr 360px;height:100vh;height:100dvh}
+.ns-view{position:relative;min-height:0}
+.ns-view canvas{display:block;width:100%;height:100%;outline:none}
+.ns-hud{position:absolute;left:16px;top:14px;display:flex;align-items:center;gap:10px;pointer-events:none}
+.ns-hud .dot{width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.ns-hud b{display:block;font:700 14px/1.2 'JetBrains Mono',monospace;letter-spacing:.06em;color:#67e8f9}
+.ns-hud small{font:12px/1.3 'JetBrains Mono',monospace;color:#94a3b8}
+.ns-tele{position:absolute;left:16px;bottom:12px;font:12px/1 'JetBrains Mono',monospace;color:#a5f3fc;background:rgba(2,6,23,.7);border:1px solid #164e63;border-radius:8px;padding:7px 10px}
+.ns-msg{position:absolute;right:14px;bottom:12px;font:13px Sarabun,sans-serif;color:#04111d;background:#67e8f9;border-radius:8px;padding:7px 11px}
+.side{background:#0b1222;border-left:1px solid #1e293b;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.side h1{font:700 17px/1.3 Sarabun,sans-serif;margin:0;color:#f8fafc}
+.side p.sub{margin:0;color:#94a3b8;font-size:13px;line-height:1.5}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#050a16;border:1px solid #1e293b;border-radius:12px;padding:4px}
+.tabs button{border:0;border-radius:9px;background:transparent;color:#94a3b8;font:600 12.5px/1.25 Sarabun,sans-serif;padding:8px 4px;cursor:pointer}
+.tabs button.on{background:#0e7490;color:#ecfeff}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;color:#94a3b8;margin:8px 0 3px}
+.ctl label b{font:600 13px 'JetBrains Mono',monospace;color:#e2e8f0}
+.ctl input[type=range]{width:100%;accent-color:#22d3ee}
+.info .kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed #1e293b}
+.info .kv span{color:#94a3b8}.info .kv b{color:#a7f3d0;font-weight:600;text-align:right}
+.scope{height:190px;width:100%;background:#050a16;border:1px solid #1e293b;border-radius:10px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns button,.btns a{flex:1 1 auto;border:1px solid #334155;background:#111a2e;color:#e2e8f0;border-radius:9px;padding:8px 10px;font:600 12.5px Sarabun,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btns .pri{background:#22d3ee;color:#04111d;border-color:#22d3ee}
+.btns [aria-pressed=true]{background:#0e7490;border-color:#0e7490;color:#ecfeff}
+.note{font-size:11.5px;color:#64748b;line-height:1.55}
+/* โหมดฝังในพอร์ทัล */
+.ns-embed .ns{grid-template-columns:1fr}
+.ns-embed .side{position:absolute;left:10px;top:10px;width:min(250px,46%);max-height:calc(100% - 20px);background:rgba(5,10,22,.82);backdrop-filter:blur(6px);border:1px solid #1e293b;border-radius:12px;padding:8px 10px;gap:6px}
+.ns-embed .side h1,.ns-embed .side .sub,.ns-embed .info,.ns-embed .scope,.ns-embed .btns,.ns-embed .note,.ns-embed .ns-hud,.ns-embed .ns-tele{display:none}
+.ns-embed .tabs button{font-size:11px;padding:6px 2px}
+.ns-embed .ctl label{margin:4px 0 1px;font-size:11.5px}
+@media (max-width:860px){.ns{grid-template-columns:1fr;grid-template-rows:58vh auto}html,body{overflow:auto}.ns{height:auto}.side{border-left:0;border-top:1px solid #1e293b}}
+html.ns-embed,html.ns-embed body{overflow:hidden}
+html.ns-embed .ns{grid-template-columns:1fr;grid-template-rows:1fr;height:100vh;height:100dvh}
+html.ns-embed .side{border-top:1px solid #1e293b}
+</style>
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+</head>
+<body>
+<div class="ns">
+  <main class="ns-view" id="nsView" aria-label="NanoScope 3D">
+    <div class="ns-hud"><span class="dot"></span><div><b>3D NANO-PHYSICS ENGINE</b><small>PBR • Etchegoin Au ε(λ) • zone-folding CNT • Brus QD</small></div></div>
+    <div class="ns-tele" id="nsTele" aria-live="polite"></div>
+    <div class="ns-msg" id="nsMsg" role="status" hidden></div>
+  </main>
+  <aside class="side" aria-label="แผงควบคุม NanoScope 3D">
+    <h1>NanoScope 3D: เครื่องจำลองฟิสิกส์นาโนแบบสมจริง</h1>
+    <p class="sub">หมุนด้วยการลากเมาส์ ซูมด้วยการเลื่อนล้อ ค่าที่แสดงคำนวณจากแบบจำลองฟิสิกส์ทุกครั้งที่ปรับ</p>
+    <div class="tabs" role="tablist" aria-label="เลือกระบบนาโน">
+      <button role="tab" data-mode="au">อนุภาคทองคำ LSPR</button>
+      <button role="tab" data-mode="cnt">ท่อนาโนคาร์บอน</button>
+      <button role="tab" data-mode="qd">จุดควอนตัม</button>
+    </div>
+    <div class="ctl" data-for="au">
+      <label for="nsD">เส้นผ่านศูนย์กลาง D <b><span id="nsDV"></span> nm</b></label><input type="range" id="nsD" min="2" max="60" step="1" value="20">
+      <label for="nsLam">ความยาวคลื่นเลเซอร์ λ <b><span id="nsLamV"></span> nm</b></label><input type="range" id="nsLam" min="400" max="800" step="1" value="532">
+    </div>
+    <div class="ctl" data-for="cnt" hidden>
+      <label for="nsN">ดัชนีไครัล n <b><span id="nsNV"></span></b></label><input type="range" id="nsN" min="3" max="20" step="1" value="10">
+      <label for="nsM">ดัชนีไครัล m (≤ n) <b><span id="nsMV"></span></b></label><input type="range" id="nsM" min="0" max="20" step="1" value="5">
+    </div>
+    <div class="ctl" data-for="qd" hidden>
+      <label for="nsR">รัศมีแกน CdSe R <b><span id="nsRV"></span> nm</b></label><input type="range" id="nsR" min="1.6" max="4.3" step="0.05" value="2.4">
+    </div>
+    <div class="info" id="nsInfo" aria-live="polite"></div>
+    <canvas class="scope" id="nsScope" role="img" aria-label="กราฟสเปกตรัม"></canvas>
+    <div class="btns">
+      <button type="button" id="nsUp" title="ยกแท่นขึ้น">⬆ ขึ้น</button><button type="button" id="nsDown" title="ลดแท่นลง">⬇ ลง</button>
+      <button type="button" id="nsSound" aria-pressed="false">🔊 เสียง</button>
+      <button type="button" id="nsUltra" aria-pressed="false" title="เพิ่มความละเอียดการเรนเดอร์ (ใช้ GPU มากขึ้น)">Ultra</button>
+      <button type="button" class="pri" id="ns8k" title="เรนเดอร์และดาวน์โหลดภาพ 7680×4320">📷 บันทึกภาพ 8K</button>
+      <a href="index.html">ห้องปฏิบัติการ NanoLab 3D</a>
+    </div>
+    <p class="note">แบบจำลอง: ทองคำใช้ฟังก์ชันไดอิเล็กทริกของ Etchegoin, Le Ru &amp; Meyer (2006) ร่วมกับการหน่วงตามขนาดและการประมาณ MLWA ในน้ำ (แม่นยำเมื่อ D ≲ 50 nm) • CNT ใช้ zone folding (γ₀ = 2.9 eV) • จุดควอนตัมใช้สมการของบรูส ค่าที่ได้เป็นการประมาณเพื่อการเรียนรู้ ภาพ 8K คือความละเอียดของการเรนเดอร์ขณะบันทึก ขึ้นกับขีดความสามารถของการ์ดจอ<br>ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
+  </aside>
+</div>
+<script type="module" src="nanoscope.js"></script>
+</body>
+</html>

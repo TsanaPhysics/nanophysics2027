@@ -55,6 +55,9 @@
     <!-- Custom Micro-Styles -->
     <style>
         [x-cloak] { display: none !important; }
+        .nano-host { position: relative; width: 100%; height: 26rem; background: #02040a; }
+        .nano-host iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+        @media (max-width: 640px) { .nano-host { height: 20rem; } }
         
         .hero-mesh {
             background-image: radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
@@ -759,10 +762,10 @@
                 <!-- Simulation Interactive Showcase Wrapper -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     
-                    <!-- Left: Real-time 3D Simulation Viewport with UI Overlay -->
+                    <!-- Left: NanoScope 3D เครื่องจำลองฟิสิกส์นาโนแบบสมจริง (แทนเครื่องจำลองการเคลื่อนที่แบบโพรเจกไทล์เดิม) -->
                     <div class="lg:col-span-8 bg-slate-950 rounded-3xl border border-slate-800 shadow-2xl overflow-hidden relative min-h-[480px] flex flex-col justify-between">
-                        
-                        <!-- Top HUD Bar inside Viewport -->
+
+                        <!-- Top HUD Bar -->
                         <div class="p-4 sm:p-6 flex flex-wrap justify-between items-center gap-4 bg-gradient-to-b from-slate-950/90 to-transparent z-20">
                             <div class="flex items-center gap-3">
                                 <span class="flex h-3 w-3 relative">
@@ -770,37 +773,30 @@
                                     <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
                                 </span>
                                 <div>
-                                    <div class="font-tech text-cyan-400 font-bold text-sm tracking-wide">3D PHYSICS KINEMATICS ENGINE</div>
-                                    <div class="text-[11px] text-slate-400 font-mono">PBR Brushed Aluminum & Laser Optics</div>
+                                    <div class="font-tech text-cyan-400 font-bold text-sm tracking-wide">3D NANO-PHYSICS ENGINE</div>
+                                    <div class="text-[11px] text-slate-400 font-mono">PBR Gold LSPR • Carbon Nanotube • Quantum Dot • 8K Render</div>
                                 </div>
                             </div>
-
-                            <!-- Eye-Level Height Controls (Skill Standard: Vertical Elevation) -->
                             <div class="flex items-center gap-1.5 bg-slate-900/80 backdrop-blur p-1 rounded-xl border border-slate-700/60 text-xs">
                                 <span class="px-2 text-slate-400 font-mono">Elevate:</span>
-                                <button onclick="adjustLabElev(0.1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 transition font-bold" title="เลื่อนอุปกรณ์ขึ้น">
-                                    ⬆ ขึ้น
-                                </button>
-                                <button onclick="adjustLabElev(-0.1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 transition font-bold" title="เลื่อนอุปกรณ์ลง">
-                                    ⬇ ลง
-                                </button>
-                                <button onclick="toggleAudioSynth()" id="btnAudioSynth" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500 hover:text-slate-950 transition font-bold" title="เปิด/ปิดเสียงสังเคราะห์">
-                                    <i class="fa-solid fa-volume-high"></i> เสียง
-                                </button>
+                                <button onclick="adjustLabElev(0.1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 transition font-bold" title="ยกแท่นตัวอย่างขึ้น">⬆ ขึ้น</button>
+                                <button onclick="adjustLabElev(-0.1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 transition font-bold" title="ลดแท่นตัวอย่างลง">⬇ ลง</button>
+                                <button onclick="toggleAudioSynth()" id="btnAudioSynth" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500 hover:text-slate-950 transition font-bold" title="เปิด/ปิดเสียงสังเคราะห์"><i class="fa-solid fa-volume-high"></i> เสียง</button>
+                                <button onclick="nanoscopePost({ type: 'nanoscope:capture' })" class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 hover:bg-amber-400 hover:text-slate-950 transition font-bold" title="เรนเดอร์และดาวน์โหลดภาพ 7680×4320"><i class="fa-solid fa-camera"></i> 8K</button>
                             </div>
                         </div>
 
-                        <!-- Real-time Three.js WebGL Canvas Canvas Host -->
-                        <div id="threejsHost" class="w-full h-80 relative flex items-center justify-center cursor-grab active:cursor-grabbing">
-                            <!-- Canvas is appended here by script -->
+                        <!-- NanoScope 3D viewport (โหลดเมื่อเลื่อนมาถึง) -->
+                        <div id="nanoscopeHost" class="nano-host">
+                            <iframe id="nanoscopeFrame" src="simulations/nanolab3d/nanoscope.html?embed=1" title="NanoScope 3D เครื่องจำลองฟิสิกส์นาโนแบบสมจริง" loading="lazy" allow="fullscreen"></iframe>
                         </div>
 
-                        <!-- Bottom Multi-Channel Live Canvas Oscilloscope ($v-t$, $s-t$) -->
+                        <!-- Bottom: Nano Spectroscope (ข้อมูลจากแบบจำลองฟิสิกส์ในเครื่องจำลอง) -->
                         <div class="p-4 bg-slate-950/90 border-t border-slate-800/80 z-20 flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div class="flex-1 w-full">
-                                <div class="flex justify-between items-center text-xs font-mono text-slate-400 mb-1">
-                                    <span><i class="fa-solid fa-wave-square text-cyan-400"></i> Phase & Kinematics Scope (v-t Tracker)</span>
-                                    <span id="scopeTelemetry" class="text-cyan-300">θ = 45.0° | v₀ = 20.0 m/s</span>
+                                <div class="flex justify-between items-center text-xs font-mono text-slate-400 mb-1 gap-3">
+                                    <span id="scopeTitle"><i class="fa-solid fa-wave-square text-cyan-400"></i> Nano Spectroscope</span>
+                                    <span id="scopeTelemetry" class="text-cyan-300 text-right">กำลังโหลดแบบจำลอง…</span>
                                 </div>
                                 <canvas id="liveOscilloscope" class="w-full h-14 bg-slate-900/90 rounded-xl border border-slate-800"></canvas>
                             </div>
@@ -808,7 +804,7 @@
                                 <button onclick="Auth.requireAuth(() => openSimulatorModal('simulations/chapter03_inbrowser_python_sandbox.html', 'Python 3 Live Sandbox'))" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-heading font-bold text-xs flex items-center gap-1.5 transition">
                                     <i class="fa-solid fa-terminal"></i> Live Python
                                 </button>
-                                <button onclick="Auth.requireAuth(() => openSimulatorModal('simulations/chapter08_projectile_motion.html', 'Projectile 3D AR Simulator'))" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-heading font-semibold text-xs flex items-center gap-1.5 transition">
+                                <button onclick="openSimulatorModal('simulations/nanolab3d/nanoscope.html', 'NanoScope 3D เครื่องจำลองฟิสิกส์นาโนแบบสมจริง')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-heading font-semibold text-xs flex items-center gap-1.5 transition">
                                     <i class="fa-solid fa-expand"></i> เต็มจอ
                                 </button>
                             </div>
@@ -2269,6 +2265,7 @@
                 btn.classList.toggle('text-cyan-300', isAudioEnabled);
             }
             if (isAudioEnabled) playSynthSound(660, 'sine', 0.1);
+            nanoscopePost({ type: 'nanoscope:sound', on: isAudioEnabled });
         }
 
         // Live Three.js 3D PBR Viewport
@@ -2402,9 +2399,34 @@
             animate();
         }
 
+        // ---- NanoScope 3D: สื่อสารกับ iframe แบบตรวจ origin และแหล่งที่มาทุกครั้ง ----
+        function nanoscopePost(msg) {
+            const f = document.getElementById('nanoscopeFrame');
+            if (f && f.contentWindow) f.contentWindow.postMessage(msg, location.origin);
+        }
+        window.addEventListener('message', (e) => {
+            const f = document.getElementById('nanoscopeFrame');
+            if (!f || e.source !== f.contentWindow || e.origin !== location.origin || !e.data || typeof e.data !== 'object') return;
+            const d = e.data, tele = document.getElementById('scopeTelemetry');
+            if (d.type === 'nanoscope:scope' && d.scope && Array.isArray(d.scope.x) && Array.isArray(d.scope.y)) {
+                window.__nanoScope = d.scope;
+                if (tele) tele.textContent = String(d.scope.tele || '');
+                const tt = document.getElementById('scopeTitle');
+                if (tt) tt.lastChild.textContent = ' ' + String(d.scope.label || 'Nano Spectroscope');
+            } else if (d.type === 'nanoscope:msg' && tele) {
+                tele.textContent = String(d.text || '');
+            } else if (d.type === 'nanoscope:image' && d.blob instanceof Blob) {
+                const name = String(d.name || 'nanoscope_8k.png').replace(/[^\w.\-]/g, '_');
+                const a = document.createElement('a'); a.href = URL.createObjectURL(d.blob); a.download = name;
+                document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+                if (tele) tele.textContent = 'ดาวน์โหลดภาพ ' + name + ' แล้ว';
+            }
+        });
+
         function adjustLabElev(delta) {
             scenePosY = Math.max(0.3, Math.min(2.0, scenePosY + delta));
             if (labApparatus) labApparatus.position.y = scenePosY - 0.5;
+            nanoscopePost({ type: 'nanoscope:elev', delta: delta });
             playSynthSound(440 + scenePosY * 100, 'triangle', 0.1);
         }
 
@@ -2440,6 +2462,23 @@
                     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
                 }
 
+                const ns = window.__nanoScope;
+                if (ns && ns.x.length > 1) {
+                    const xs = ns.x, ys = ns.y, x0 = xs[0], x1 = xs[xs.length - 1];
+                    let ymax = 0; for (let i = 0; i < ys.length; i++) if (ys[i] > ymax) ymax = ys[i];
+                    const X = v => (v - x0) / (x1 - x0) * canvas.width, Y = v => canvas.height - 4 - (v / (ymax || 1)) * (canvas.height - 10);
+                    ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 2; ctx.beginPath();
+                    for (let i = 0; i < xs.length; i++) { const px = X(xs[i]), py = Y(ys[i]); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+                    ctx.stroke();
+                    if (Number.isFinite(ns.marker)) {
+                        const mx = X(ns.marker), sweep = (offset % canvas.width);
+                        ctx.strokeStyle = '#f59e0b'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, canvas.height); ctx.stroke(); ctx.setLineDash([]);
+                        ctx.fillStyle = 'rgba(0, 240, 255, 0.10)'; ctx.fillRect(sweep, 0, 18, canvas.height);
+                    }
+                    offset += 2;
+                    requestAnimationFrame(drawScope);
+                    return;
+                }
                 // Wave 1: Velocity Wave (Cyan)
                 ctx.strokeStyle = '#00f0ff';
                 ctx.lineWidth = 2;
@@ -2657,6 +2696,7 @@
                         tiltText.textContent = (tiltDeg >= 0 ? '+' : '') + tiltDeg.toFixed(1) + '°';
                     }
 
+                    nanoscopePost({ type: 'nanoscope:tilt', rad: tiltDeg * Math.PI / 180 });
                     // Sync with Three.js 3D Apparatus Barrel Rotation
                     if (labApparatus) {
                         const targetRotZ = (tiltDeg * Math.PI / 180) * 0.5;

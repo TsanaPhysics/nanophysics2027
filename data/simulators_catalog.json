@@ -7,6 +7,13 @@
     "title": "NanoLab 3D หน้ารวม 7 ปฏิบัติการ พร้อมผลการทดลองของฉัน"
   },
   {
+    "file": "nanoscope.html",
+    "path": "simulations/nanolab3d/nanoscope.html",
+    "prefix": "hub",
+    "category": "NanoScope 3D: เครื่องจำลองฟิสิกส์นาโนแบบสมจริง (PBR, บันทึกภาพ 8K)",
+    "title": "NanoScope 3D: อนุภาคทองคำ LSPR • ท่อนาโนคาร์บอน (n,m) • จุดควอนตัม CdSe/ZnS"
+  },
+  {
     "file": "lab01_sv_ratio.html",
     "path": "simulations/nanolab3d/lab01_sv_ratio.html",
     "prefix": "chapter01",
