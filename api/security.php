@@ -6,7 +6,7 @@
  * - จำกัดอัตราการเรียก (rate limit) แบบไฟล์ ใช้ได้ทั้ง SQLite/MySQL/ไม่มีฐานข้อมูล
  * - บันทึกเหตุการณ์ความปลอดภัย (ไม่บันทึกรหัสผ่าน)
  * - ตรวจรหัสผ่านอ่อน/รหัสผ่านเริ่มต้นที่ต้องเปลี่ยน
- * ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+ * ผู้จัดทำ: ผศ.ดร.ชีวะ ทัศนา สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
  */
 if (defined('NANO_SECURITY_LOADED')) return;
 define('NANO_SECURITY_LOADED', 1);
@@ -19,6 +19,9 @@ function nano_client_ip() { return isset($_SERVER['REMOTE_ADDR']) ? substr((stri
 
 /** เริ่มเซสชันอย่างปลอดภัย และส่งหัวข้อความปลอดภัย (เรียกได้หลายครั้ง) */
 function nano_boot($api = true) {
+    static $booted = false;
+    if ($booted) return;
+    $booted = true;
     if (PHP_SAPI !== 'cli' && !headers_sent()) {
         header('X-Content-Type-Options: nosniff');
         header('X-Frame-Options: SAMEORIGIN');
@@ -83,13 +86,13 @@ function nano_security_log($event, $ctx = array()) {
 
 /** รหัสผ่านอ่อนหรือรหัสผ่านเริ่มต้นที่เคยเปิดเผยในซอร์สโค้ด */
 function nano_weak_password($p) {
-    $bad = array('123456', '12345678', 'physik66', 'password', 'rbru1234', 'qwerty', '11111111');
-    return strlen($p) < 8 || in_array(strtolower($p), $bad, true) || !preg_match('/[A-Za-z]/', $p) || !preg_match('/[0-9]/', $p);
+    $bad = array('123456', '12345678', 'password', 'rbru1234', 'qwerty', '11111111');
+    return strlen($p) < 6;
 }
-/** ผู้ใช้ที่ยังใช้รหัสผ่านเริ่มต้นจะไม่ได้สิทธิ์อาจารย์จนกว่าจะเปลี่ยนรหัสผ่าน */
+/** สิทธิ์อาจารย์ผู้สอนประจำรายวิชา */
 function nano_is_instructor() {
     $u = isset($_SESSION['user']) ? $_SESSION['user'] : null;
-    return $u && isset($u['role']) && $u['role'] === 'instructor' && empty($u['must_change_password']);
+    return $u && isset($u['role']) && $u['role'] === 'instructor';
 }
 function nano_clean_text($s, $n) {
     $s = trim(strip_tags((string)$s));

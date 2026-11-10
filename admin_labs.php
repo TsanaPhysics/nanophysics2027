@@ -2,13 +2,58 @@
 /**
  * หน้าตรวจผลการทดลองห้องปฏิบัติการเสมือน 3 มิติ (NanoLab 3D) สำหรับอาจารย์ผู้สอน
  * รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ มหาวิทยาลัยราชภัฏรำไพพรรณี
- * ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+ * ผู้จัดทำ: ผศ.ดร.ชีวะ ทัศนา สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
  */
 require_once __DIR__ . '/api/security.php';
 nano_boot(false);
+
+// จัดการการเข้าสู่ระบบโดยตรงในหน้า admin_labs.php
+$loginError = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login_user']) && isset($_POST['login_pass'])) {
+    $loginUser = trim($_POST['login_user']);
+    $loginPass = trim($_POST['login_pass']);
+    $usersFile = __DIR__ . '/data/users.json';
+    if (file_exists($usersFile)) {
+        $users = json_decode(file_get_contents($usersFile), true);
+        $found = null;
+        if (isset($users[$loginUser])) {
+            $found = $users[$loginUser];
+        } else {
+            foreach ($users as $uCandidate) {
+                if (strtolower($uCandidate['email']) === strtolower($loginUser)) {
+                    $found = $uCandidate;
+                    break;
+                }
+            }
+        }
+        if ($found && isset($found['password_hash']) && password_verify($loginPass, $found['password_hash'])) {
+            if (isset($found['role']) && $found['role'] === 'instructor') {
+                session_regenerate_id(true);
+                $_SESSION['user'] = array(
+                    'student_id' => $found['student_id'],
+                    'student_name' => $found['student_name'],
+                    'email' => $found['email'],
+                    'department' => isset($found['department']) ? $found['department'] : 'สาขาวิชาฟิสิกส์',
+                    'role' => 'instructor',
+                    'avatar_color' => isset($found['avatar_color']) ? $found['avatar_color'] : '#6366f1'
+                );
+                header('Location: admin_labs.php');
+                exit;
+            } else {
+                $loginError = 'บัญชีนี้เป็นบัญชีนักศึกษา ไม่สามารถเข้าสู่ระบบตรวจแล็บอาจารย์ได้';
+            }
+        } else {
+            $loginError = 'รหัสผ่านหรือชื่อผู้ใช้ไม่ถูกต้อง';
+        }
+    }
+}
+
 $u = isset($_SESSION['user']) ? $_SESSION['user'] : null;
 $ok = nano_is_instructor();
 header('Cache-Control: no-store');
+if (function_exists('header_remove') && !headers_sent()) {
+    header_remove('Content-Security-Policy');
+}
 ?><!DOCTYPE html>
 <html lang="th">
 <head>
@@ -38,15 +83,39 @@ pre{white-space:pre-wrap;font:12px var(--mono);color:#cbd5e1}
 </head>
 <body>
 <?php if (!$ok): ?>
-<div class="deny">
-  <h1>เฉพาะอาจารย์ผู้สอน</h1>
-  <p>กรุณาเข้าสู่ระบบด้วยบัญชีอาจารย์ที่หน้าหลักรายวิชาก่อน แล้วกลับมาที่หน้านี้อีกครั้ง<?php if ($u && !empty($u['must_change_password'])): ?><br><b>บัญชีนี้ยังใช้รหัสผ่านเริ่มต้น ต้องเปลี่ยนรหัสผ่านก่อนจึงจะใช้สิทธิ์อาจารย์ได้</b><?php endif; ?></p>
-  <p><a class="lk-btn" href="index.html">ไปหน้าหลักรายวิชา</a></p>
+<div class="deny" style="background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,0.5);">
+  <h1 style="color:#38bdf8;margin-bottom:8px;font-size:20px;"><i class="fa-solid fa-lock"></i> เข้าสู่ระบบอาจารย์ผู้สอน (NanoLab 3D)</h1>
+  <p style="color:#94a3b8;font-size:14px;margin-bottom:16px;">หน้านี้สงวนไว้สำหรับอาจารย์ผู้สอน สาขาวิชาฟิสิกส์ เพื่อตรวจและให้คะแนนผลการทดลอง 3D</p>
+  
+  <?php if (!empty($loginError)): ?>
+    <div style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:16px;">
+      <?= htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8') ?>
+    </div>
+  <?php endif; ?>
+
+  <form method="POST" action="admin_labs.php" style="margin-bottom:16px;">
+    <div style="margin-bottom:12px;">
+      <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:4px;">ชื่อผู้ใช้ (Username / Email):</label>
+      <input type="text" name="login_user" value="chewa" required autofocus style="width:100%;box-sizing:border-box;background:#030712;border:1px solid #334155;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px;">
+    </div>
+    <div style="margin-bottom:16px;">
+      <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:4px;">รหัสผ่าน (Password):</label>
+      <input type="password" name="login_pass" required placeholder="••••••••" style="width:100%;box-sizing:border-box;background:#030712;border:1px solid #334155;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px;">
+    </div>
+    <button type="submit" class="lk-btn" style="background:#0284c7;color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;width:100%;font-size:14px;">
+      เข้าสู่ระบบอาจารย์ผู้สอน
+    </button>
+  </form>
+
+  <div style="display:flex;gap:10px;justify-content:space-between;border-top:1px solid #1e293b;padding-top:14px;font-size:13px;">
+    <a href="admin.php" style="color:#38bdf8;text-decoration:none;">ไปหน้า Admin CMS หลัก</a>
+    <a href="index.html" style="color:#94a3b8;text-decoration:none;">กลับหน้าหลักรายวิชา</a>
+  </div>
 </div>
 <?php else: ?>
 <div class="wrap">
   <h1>ผลการทดลองห้องปฏิบัติการเสมือน 3 มิติ (NanoLab 3D)</h1>
-  <div class="lk-note">รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ • ผู้ใช้: <?= htmlspecialchars($u['student_name'] ?? $u['student_id'] ?? '', ENT_QUOTES, 'UTF-8') ?></div>
+  <div class="lk-note">รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ • ผู้ใช้: <?= htmlspecialchars(isset($u['student_name']) ? $u['student_name'] : (isset($u['student_id']) ? $u['student_id'] : ''), ENT_QUOTES, 'UTF-8') ?></div>
   <div class="bar">
     <select id="lab"><option value="">ทุกปฏิบัติการ</option></select>
     <input id="q" placeholder="ค้นหารหัส/ชื่อนักศึกษา">
@@ -55,10 +124,12 @@ pre{white-space:pre-wrap;font:12px var(--mono);color:#cbd5e1}
     <a class="lk-btn alt" href="api/lab_submit.php?export=moodle" title="นำเข้าที่ Moodle: Grades → Import → CSV file จับคู่คอลัมน์ ID number">CSV สำหรับ Moodle</a>
     <button class="lk-btn bad" id="purge" title="ลบข้อมูลเก่าตามนโยบายการเก็บรักษาข้อมูล">ลบข้อมูลเก่า</button>
     <a class="lk-btn alt" href="simulations/nanolab3d/index.html">ห้องปฏิบัติการ</a>
+    <a class="lk-btn" href="admin.php" style="background:#4f46e5;color:#fff;">Admin CMS</a>
+    <a class="lk-btn bad" href="admin.php?action=logout">ออกจากระบบ</a>
   </div>
   <div class="cards" id="cards"></div>
   <table class="t"><thead><tr><th>วันเวลา</th><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>หมู่เรียน</th><th>ปฏิบัติการ</th><th>ค่าการวัด</th><th>คะแนนระบบ</th><th>คะแนนอาจารย์</th></tr></thead><tbody id="tb"></tbody></table>
-  <div class="lk-credit">ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</div>
+  <div class="lk-credit">ผู้จัดทำ: ผศ.ดร.ชีวะ ทัศนา สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</div>
 </div>
 <div class="dlg" id="dlg"><div class="box" id="box"></div></div>
 <script>

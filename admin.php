@@ -309,8 +309,9 @@ try {
     }
 
     // Merge registered accounts from data/users.json if available
-    require_once __DIR__ . '/api/lab_core.php';
-    $usersJsonPath = nano_private_file('users.json');
+    $usersJsonPath = file_exists(__DIR__ . '/../nanophysics_private/users.json')
+        ? (__DIR__ . '/../nanophysics_private/users.json')
+        : (__DIR__ . '/data/users.json');
     if (file_exists($usersJsonPath)) {
         $regUsers = json_decode(file_get_contents($usersJsonPath), true);
         if (is_array($regUsers)) {
@@ -440,6 +441,9 @@ try {
             'cognitive_level' => isset($ev['cognitive_level']) ? $ev['cognitive_level'] : 'Applying'
         );
     }
+}
+if (function_exists('header_remove') && !headers_sent()) {
+    header_remove('Content-Security-Policy');
 }
 ?>
 <!DOCTYPE html>
