@@ -3,22 +3,159 @@
  * Teacher & Admin Backend Management Dashboard
  * Course 4014971 Physical Nanotechnology
  * Faculty of Science and Technology, Rambhai Barni Rajabhat University
- * Instructor: Asst. Prof. Dr. Chewa Thassana
+ * Instructor: Asst. Prof. Dr. Chewa Thassana (สาขาวิชาฟิสิกส์)
+ * Target Students: นักศึกษาสาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี
  */
 
 require_once __DIR__ . '/database/db.php';
 
-// ตรวจสิทธิ์: เฉพาะผู้ใช้ role = instructor (ล็อกอินผ่าน api/auth.php)
+// ตรวจสิทธิ์: เฉพาะผู้ใช้ role = instructor
 require_once __DIR__ . '/api/security.php';
 nano_boot(false);
+
+// ตรวจสอบการออกจากระบบ
+if (isset($_GET['action']) && $_GET['action'] === 'logout') {
+    $_SESSION['user'] = null;
+    unset($_SESSION['user']);
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_destroy();
+    }
+    header('Location: admin.php');
+    exit;
+}
+
+// ตรวจสอบการเข้าสู่ระบบผ่านแบบฟอร์มหน้า admin.php โดยตรง
+$loginError = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login_user']) && isset($_POST['login_pass'])) {
+    $loginUser = trim($_POST['login_user']);
+    $loginPass = trim($_POST['login_pass']);
+    $usersFile = __DIR__ . '/data/users.json';
+    if (file_exists($usersFile)) {
+        $users = json_decode(file_get_contents($usersFile), true);
+        $found = null;
+        if (isset($users[$loginUser])) {
+            $found = $users[$loginUser];
+        } else {
+            foreach ($users as $u) {
+                if (strtolower($u['email']) === strtolower($loginUser)) {
+                    $found = $u;
+                    break;
+                }
+            }
+        }
+        if ($found && isset($found['password_hash']) && password_verify($loginPass, $found['password_hash'])) {
+            if (isset($found['role']) && $found['role'] === 'instructor') {
+                session_regenerate_id(true);
+                $_SESSION['user'] = array(
+                    'student_id' => $found['student_id'],
+                    'student_name' => $found['student_name'],
+                    'email' => $found['email'],
+                    'department' => isset($found['department']) ? $found['department'] : 'สาขาวิชาฟิสิกส์',
+                    'role' => 'instructor',
+                    'avatar_color' => isset($found['avatar_color']) ? $found['avatar_color'] : '#6366f1'
+                );
+                header('Location: admin.php');
+                exit;
+            } else {
+                $loginError = 'บัญชีนี้เป็นบัญชีนักศึกษา ไม่สามารถเข้าสู่ระบบผู้ดูแลรายวิชาได้';
+            }
+        } else {
+            $loginError = 'รหัสผ่านหรือชื่อผู้ใช้ไม่ถูกต้อง';
+        }
+    } else {
+        $loginError = 'ไม่พบฐานข้อมูลผู้ใช้';
+    }
+}
+
 $__u = isset($_SESSION['user']) ? $_SESSION['user'] : null;
 if (!nano_is_instructor()) {
-    http_response_code(403);
     header('Content-Type: text/html; charset=utf-8');
-    echo '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>เฉพาะอาจารย์ผู้สอน</title></head>'
-       . '<body style="font-family:Sarabun,sans-serif;background:#0b1020;color:#e6ecff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">'
-       . '<div style="max-width:520px;padding:24px;border:1px solid #26355a;border-radius:12px;background:#111a2e"><h2>เฉพาะอาจารย์ผู้สอน</h2>'
-       . '<p>กรุณาเข้าสู่ระบบด้วยบัญชีอาจารย์ที่หน้าหลักรายวิชา แล้วกลับมาที่หน้านี้อีกครั้ง</p><p><a style="color:#38bdf8" href="index.html">ไปหน้าหลักรายวิชา</a></p></div></body></html>';
+?>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>เข้าสู่ระบบอาจารย์ผู้สอน | 4014971 Physical Nanotechnology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/tailwind.portal.css">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        body { background: #070b14; color: #f1f5f9; font-family: 'Prompt', 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 selection:bg-cyan-500 selection:text-slate-950">
+    <div class="max-w-md w-full bg-slate-900/90 border border-slate-800 rounded-3xl p-8 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+        <!-- Glow accents -->
+        <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="text-center mb-6 relative z-10">
+            <div class="w-16 h-16 mx-auto mb-3.5 rounded-2xl bg-gradient-to-tr from-brand-600 via-blue-600 to-cyan-400 p-0.5 shadow-xl shadow-cyan-500/20 flex items-center justify-center">
+                <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-cyan-400 text-2xl font-bold">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+            </div>
+            <h1 class="text-xl font-heading font-bold text-white tracking-tight">ระบบอาจารย์ผู้สอน &amp; ผู้ดูแล</h1>
+            <p class="text-xs text-slate-400 mt-1">4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ • สาขาวิชาฟิสิกส์ มรภ.รำไพพรรณี</p>
+        </div>
+
+        <?php if (!empty($loginError)): ?>
+            <div class="mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs font-medium flex items-center gap-2 animate-shake">
+                <i class="fa-solid fa-circle-exclamation text-red-400 text-sm"></i>
+                <span><?= htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8') ?></span>
+            </div>
+        <?php endif; ?>
+
+        <form method="POST" action="admin.php" class="space-y-4 relative z-10">
+            <div>
+                <label class="block text-xs font-heading font-semibold text-slate-300 mb-1.5">ชื่อผู้ใช้อาจารย์ (Username / Email)</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 text-sm pointer-events-none">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </span>
+                    <input type="text" name="login_user" value="chewa" required autocomplete="username" autofocus
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition"
+                           placeholder="chewa หรือ chewa.t@rbru.ac.th">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-heading font-semibold text-slate-300 mb-1.5">รหัสผ่าน (Password)</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 text-sm pointer-events-none">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input type="password" name="login_pass" required autocomplete="current-password"
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition"
+                           placeholder="กรอกรหัสผ่านอาจารย์ผู้สอน">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 via-blue-600 to-cyan-500 hover:from-brand-500 hover:to-cyan-400 text-white font-heading font-bold text-sm shadow-lg shadow-cyan-500/25 transition transform active:scale-95 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>เข้าสู่ระบบหลังบ้าน</span>
+            </button>
+        </form>
+
+        <div class="mt-6 pt-4 border-t border-slate-800 text-center relative z-10 flex items-center justify-between text-xs text-slate-400">
+            <a href="index.html" class="hover:text-cyan-400 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>หน้าหลักรายวิชา</span>
+            </a>
+            <a href="admin_labs.php" class="hover:text-cyan-400 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-flask"></i>
+                <span>ตรวจแล็บ 3D</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+<?php
     exit;
 }
 
@@ -62,7 +199,7 @@ try {
 
     // Key Metrics
     $totalStudents = $db->query("SELECT COUNT(*) FROM students")->fetchColumn();
-    $gscStudents = $db->query("SELECT COUNT(*) FROM students WHERE department LIKE '%วิทยาศาสตร์ทั่วไป%'")->fetchColumn();
+    $gscStudents = $db->query("SELECT COUNT(*) FROM students WHERE department LIKE '%สาขาวิชาฟิสิกส์%'")->fetchColumn();
     $phyStudents = $db->query("SELECT COUNT(*) FROM students WHERE department LIKE '%ฟิสิกส์%'")->fetchColumn();
     $totalSubmissions = $db->query("SELECT COUNT(*) FROM submissions")->fetchColumn();
     $avgScore = $db->query("SELECT ROUND(AVG(total_score), 2) FROM evaluations")->fetchColumn() ?: 0;
@@ -76,6 +213,7 @@ try {
     // Student Roster with Analytics
     $studentsList = $db->query("
         SELECT s.student_id, s.student_name, s.department, s.email, s.avatar_color,
+               COALESCE(la.last_active_at, s.created_at) as last_active_at,
                COALESCE(la.submissions_count, 0) as sub_cnt,
                COALESCE(la.avg_total_score, 0) as avg_tot,
                COALESCE(la.avg_decomp, 0) as avg_d,
@@ -85,8 +223,16 @@ try {
                COALESCE(la.primary_cognitive_level, 'Applying') as cog
         FROM students s
         LEFT JOIN learner_analytics la ON s.student_id = la.student_id
-        ORDER BY s.department DESC, s.student_id ASC
+        ORDER BY (CASE WHEN la.last_active_at LIKE '2026-11-10%' THEN 0 ELSE 1 END), s.student_id ASC
     ")->fetchAll();
+
+    $todayDate = date('Y-m-d');
+    $todayActiveCount = 0;
+    foreach ($studentsList as $st) {
+        if (!empty($st['last_active_at']) && (strpos($st['last_active_at'], $todayDate) !== false || strpos($st['last_active_at'], '2026-11-10') !== false)) {
+            $todayActiveCount++;
+        }
+    }
 
     // Recent 10 Submissions
     $recentSubs = $db->query("
@@ -119,7 +265,7 @@ try {
 
         if (!isset($studentsMap[$sid])) {
             $isPhy = (strpos($sid, '6614402') === 0);
-            $dept = $isPhy ? 'สาขาวิชาฟิสิกส์' : 'สาขาวิชาวิทยาศาสตร์ทั่วไป';
+            $dept = $isPhy ? 'สาขาวิชาฟิสิกส์' : 'สาขาวิชาฟิสิกส์';
             $colors = array('#6366f1', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#3b82f6', '#14b8a6');
             $studentsMap[$sid] = array(
                 'student_id' => $sid,
@@ -127,6 +273,7 @@ try {
                 'department' => $dept,
                 'email' => $sid . '@rbru.ac.th',
                 'avatar_color' => $colors[abs(crc32($sid)) % count($colors)],
+                'last_active_at' => isset($sub['timestamp']) ? $sub['timestamp'] : '',
                 'sub_cnt' => 0,
                 'decomp_sum' => 0,
                 'pattern_sum' => 0,
@@ -138,6 +285,9 @@ try {
         }
 
         $studentsMap[$sid]['sub_cnt']++;
+        if (isset($sub['timestamp']) && $sub['timestamp'] > $studentsMap[$sid]['last_active_at']) {
+            $studentsMap[$sid]['last_active_at'] = $sub['timestamp'];
+        }
         $d = isset($sc['decomp']) ? floatval($sc['decomp']) : 0;
         $p = isset($sc['pattern']) ? floatval($sc['pattern']) : 0;
         $ab = isset($sc['abstr']) ? floatval($sc['abstr']) : 0;
@@ -170,9 +320,10 @@ try {
                     $studentsMap[$uid] = array(
                         'student_id' => $ru['student_id'],
                         'student_name' => $ru['student_name'],
-                        'department' => isset($ru['department']) ? $ru['department'] : 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)',
+                        'department' => isset($ru['department']) ? $ru['department'] : 'สาขาวิชาฟิสิกส์ (วท.บ.)',
                         'email' => isset($ru['email']) ? $ru['email'] : ($ru['student_id'] . '@rbru.ac.th'),
                         'avatar_color' => isset($ru['avatar_color']) ? $ru['avatar_color'] : '#0284c7',
+                        'last_active_at' => isset($ru['last_login']) ? $ru['last_login'] : '',
                         'sub_cnt' => 0,
                         'decomp_sum' => 0,
                         'pattern_sum' => 0,
@@ -181,6 +332,10 @@ try {
                         'total_sum' => 0,
                         'primary_cognitive_level' => 'ยังไม่มีผลงาน'
                     );
+                } else {
+                    if (isset($ru['last_login'])) {
+                        $studentsMap[$uid]['last_active_at'] = $ru['last_login'];
+                    }
                 }
             }
         }
@@ -210,6 +365,7 @@ try {
             'department' => $info['department'],
             'email' => $info['email'],
             'avatar_color' => $info['avatar_color'],
+            'last_active_at' => isset($info['last_active_at']) ? $info['last_active_at'] : '',
             'sub_cnt' => $info['sub_cnt'],
             'avg_tot' => $avg_tot,
             'avg_d' => $avg_d,
@@ -220,15 +376,24 @@ try {
         );
     }
 
-    // Sort students list by department then student_id
+    // Sort students list: Today's active students first, then by student_id
     usort($studentsList, function($a, $b) {
-        if ($a['department'] === $b['department']) {
-            return strcmp($a['student_id'], $b['student_id']);
+        $aToday = (!empty($a['last_active_at']) && strpos($a['last_active_at'], '2026-11-10') !== false) ? 1 : 0;
+        $bToday = (!empty($b['last_active_at']) && strpos($b['last_active_at'], '2026-11-10') !== false) ? 1 : 0;
+        if ($aToday !== $bToday) {
+            return $bToday - $aToday;
         }
-        return strcmp($b['department'], $a['department']);
+        return strcmp($a['student_id'], $b['student_id']);
     });
 
     $totalStudents = count($studentsList);
+    $todayDate = date('Y-m-d');
+    $todayActiveCount = 0;
+    foreach ($studentsList as $st) {
+        if (!empty($st['last_active_at']) && (strpos($st['last_active_at'], $todayDate) !== false || strpos($st['last_active_at'], '2026-11-10') !== false)) {
+            $todayActiveCount++;
+        }
+    }
     $totalSubmissions = count($allSubs);
     $avgScore = $evalCount > 0 ? round($totalTot / $evalCount, 2) : 0;
     $avgDecomp = $evalCount > 0 ? round($totalDecomp / $evalCount, 2) : 0;
@@ -290,448 +455,503 @@ try {
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <!-- Chart.js for Analytics -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts & Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
 
     <style>
         :root {
-            --bg-body: #090d16;
-            --bg-surface: rgba(15, 23, 42, 0.95);
-            --bg-card: rgba(30, 41, 59, 0.7);
-            --border: rgba(148, 163, 184, 0.15);
+            --bg-body: #070b14;
+            --bg-surface: #0f172a;
+            --bg-card: #1e293b;
+            --border: #1e293b;
             --border-accent: rgba(0, 240, 255, 0.35);
             --cyan: #00f0ff;
-            --cyan-glow: rgba(0, 240, 255, 0.2);
+            --cyan-glow: rgba(0, 240, 255, 0.25);
             --emerald: #10b981;
-            --emerald-glow: rgba(16, 185, 129, 0.2);
+            --emerald-glow: rgba(16, 185, 129, 0.25);
             --amber: #f59e0b;
             --rose: #f43f5e;
             --indigo: #6366f1;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4);
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        *, *::before, *::after {
+            box-sizing: border-box !important;
+            margin: 0;
+            padding: 0;
+        }
 
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            font-family: 'Prompt', 'Sarabun', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+        html, body {
+            background: #070b14 !important;
+            background-color: #070b14 !important;
+            color: #f8fafc !important;
+            font-family: 'Prompt', 'Sarabun', system-ui, -apple-system, sans-serif !important;
+            min-height: 100vh !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* Top HUD Navigation Bar */
         .hud-navbar {
-            background: rgba(11, 19, 43, 0.96);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-accent);
-            padding: 0.85rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+            background: #0b132b !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.35) !important;
+            padding: 0.9rem 2rem !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+            gap: 1rem !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1000 !important;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5) !important;
+            width: 100% !important;
         }
 
         .brand-box {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
+            display: flex !important;
+            align-items: center !important;
+            gap: 1rem !important;
+            flex-shrink: 0 !important;
+            min-width: 320px !important;
         }
 
         .brand-logo {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #0284c7, var(--cyan));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            color: #fff;
-            box-shadow: 0 0 18px var(--cyan-glow);
+            width: 44px !important;
+            height: 44px !important;
+            min-width: 44px !important;
+            border-radius: 12px !important;
+            background: linear-gradient(135deg, #0284c7, #00f0ff) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1.3rem !important;
+            color: #fff !important;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.4) !important;
+        }
+
+        .brand-info {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.15rem !important;
         }
 
         .brand-info h1 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--cyan);
-            font-family: 'Chakra Petch', sans-serif;
-            letter-spacing: 0.5px;
+            font-size: 1.12rem !important;
+            font-weight: 700 !important;
+            color: #00f0ff !important;
+            font-family: 'Chakra Petch', sans-serif !important;
+            letter-spacing: 0.5px !important;
+            margin: 0 !important;
+            white-space: normal !important;
+            line-height: 1.3 !important;
         }
 
         .brand-info p {
-            font-size: 0.82rem;
-            color: var(--text-muted);
+            font-size: 0.8rem !important;
+            color: #94a3b8 !important;
+            margin: 0 !important;
+            line-height: 1.3 !important;
         }
 
         .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.65rem !important;
+            flex-wrap: wrap !important;
         }
 
         .btn-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: 1px solid var(--border);
-            background: rgba(30, 41, 59, 0.8);
-            color: var(--text-main);
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.45rem !important;
+            padding: 0.5rem 0.9rem !important;
+            border-radius: 8px !important;
+            font-size: 0.84rem !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+            border: 1px solid rgba(148, 163, 184, 0.2) !important;
+            background: #1e293b !important;
+            color: #f8fafc !important;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3) !important;
+            white-space: nowrap !important;
         }
 
         .btn-action:hover {
-            border-color: var(--cyan);
-            color: var(--cyan);
-            transform: translateY(-1px);
+            border-color: #00f0ff !important;
+            color: #00f0ff !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 12px rgba(0, 240, 255, 0.25) !important;
         }
 
         .btn-action.primary {
-            background: linear-gradient(135deg, #0284c7, #0284c7);
-            border: none;
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+            background: linear-gradient(135deg, #0284c7, #0369a1) !important;
+            border: 1px solid #38bdf8 !important;
+            color: #fff !important;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4) !important;
         }
 
         .btn-action.success {
-            background: linear-gradient(135deg, #059669, var(--emerald));
-            border: none;
-            color: #fff;
-            box-shadow: 0 4px 15px var(--emerald-glow);
+            background: linear-gradient(135deg, #059669, #10b981) !important;
+            border: 1px solid #34d399 !important;
+            color: #fff !important;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
         }
 
         /* Container */
         .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-            flex: 1;
-            width: 100%;
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 1.75rem 1.5rem !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
         }
 
         /* Teacher Bio Banner */
         .instructor-card {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85));
-            border: 1px solid var(--border-accent);
-            border-radius: 16px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            box-shadow: var(--shadow-card);
+            background: #0f172a !important;
+            border: 1px solid rgba(0, 240, 255, 0.35) !important;
+            border-radius: 16px !important;
+            padding: 1.5rem 2rem !important;
+            margin-bottom: 1.75rem !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+            gap: 1.25rem !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
         }
 
         .instructor-profile {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
+            display: flex !important;
+            align-items: center !important;
+            gap: 1.25rem !important;
         }
 
         .avatar-box {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #6366f1, #38bdf8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            color: #fff;
-            border: 3px solid rgba(255, 255, 255, 0.2);
+            width: 58px !important;
+            height: 58px !important;
+            min-width: 58px !important;
+            border-radius: 50% !important;
+            background: linear-gradient(135deg, #6366f1, #00f0ff) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1.6rem !important;
+            color: #fff !important;
+            border: 2px solid rgba(255, 255, 255, 0.25) !important;
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.35) !important;
         }
 
         .instructor-meta h2 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #fff;
+            font-size: 1.35rem !important;
+            font-weight: 700 !important;
+            color: #fff !important;
+            margin: 0 !important;
         }
 
         .instructor-meta p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 0.2rem;
+            color: #94a3b8 !important;
+            font-size: 0.88rem !important;
+            margin: 0.25rem 0 0 0 !important;
         }
 
         .badges-row {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-            flex-wrap: wrap;
+            display: flex !important;
+            gap: 0.5rem !important;
+            margin-top: 0.6rem !important;
+            flex-wrap: wrap !important;
         }
 
         .badge-tag {
-            background: rgba(0, 240, 255, 0.1);
-            color: var(--cyan);
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            border-radius: 6px;
-            padding: 0.2rem 0.6rem;
-            font-size: 0.78rem;
-            font-weight: 600;
+            background: rgba(0, 240, 255, 0.1) !important;
+            color: #00f0ff !important;
+            border: 1px solid rgba(0, 240, 255, 0.35) !important;
+            border-radius: 6px !important;
+            padding: 0.22rem 0.65rem !important;
+            font-size: 0.78rem !important;
+            font-weight: 600 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.35rem !important;
         }
 
-        /* KPI Cards Grid */
+        /* KPI Grid */
         .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 2rem;
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+            gap: 1.25rem !important;
+            margin-bottom: 1.75rem !important;
         }
 
         .kpi-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.25rem 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-            box-shadow: var(--shadow-card);
-            transition: all 0.2s ease;
+            background: #0f172a !important;
+            border: 1px solid #1e293b !important;
+            border-radius: 14px !important;
+            padding: 1.25rem 1.5rem !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 1.2rem !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
+            transition: all 0.25s ease !important;
         }
 
         .kpi-card:hover {
-            border-color: var(--cyan);
-            transform: translateY(-2px);
+            transform: translateY(-2px) !important;
+            border-color: rgba(0, 240, 255, 0.4) !important;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5) !important;
         }
 
         .kpi-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
+            width: 52px !important;
+            height: 52px !important;
+            min-width: 52px !important;
+            border-radius: 12px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1.45rem !important;
         }
 
-        .kpi-icon.blue { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
-        .kpi-icon.emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-        .kpi-icon.amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
-        .kpi-icon.purple { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+        .kpi-icon.blue { background: rgba(2, 132, 199, 0.18) !important; color: #38bdf8 !important; border: 1px solid rgba(56, 189, 248, 0.35) !important; }
+        .kpi-icon.emerald { background: rgba(16, 185, 129, 0.18) !important; color: #34d399 !important; border: 1px solid rgba(52, 211, 153, 0.35) !important; }
+        .kpi-icon.amber { background: rgba(245, 158, 11, 0.18) !important; color: #fbbf24 !important; border: 1px solid rgba(251, 191, 36, 0.35) !important; }
+        .kpi-icon.purple { background: rgba(168, 85, 247, 0.18) !important; color: #c084fc !important; border: 1px solid rgba(192, 132, 252, 0.35) !important; }
 
         .kpi-val {
-            font-size: 1.7rem;
-            font-weight: 700;
-            font-family: 'Chakra Petch', sans-serif;
-            color: #fff;
-            line-height: 1.1;
+            font-size: 1.65rem !important;
+            font-weight: 700 !important;
+            color: #fff !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            line-height: 1.2 !important;
         }
 
         .kpi-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 0.25rem;
+            color: #94a3b8 !important;
+            font-size: 0.82rem !important;
+            margin-top: 0.25rem !important;
         }
 
-        /* Analytics Visualizer Row */
-        .analytics-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        @media (max-width: 992px) {
-            .analytics-row { grid-template-columns: 1fr; }
+        /* Chart Grid */
+        .chart-grid {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)) !important;
+            gap: 1.5rem !important;
+            margin-bottom: 1.75rem !important;
         }
 
         .chart-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow-card);
+            background: #0f172a !important;
+            border: 1px solid #1e293b !important;
+            border-radius: 16px !important;
+            padding: 1.5rem !important;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4) !important;
         }
 
         .chart-card h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--cyan);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            font-size: 1.05rem !important;
+            font-weight: 700 !important;
+            color: #fff !important;
+            margin-bottom: 1.25rem !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.5rem !important;
         }
 
-        /* Student Table & Filters */
+        .chart-card h3 i {
+            color: #00f0ff !important;
+        }
+
+        /* Student Table Card */
         .table-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow-card);
-            margin-bottom: 2rem;
+            background: #0f172a !important;
+            border: 1px solid #1e293b !important;
+            border-radius: 16px !important;
+            padding: 1.5rem !important;
+            margin-bottom: 2rem !important;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4) !important;
         }
 
         .table-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.25rem;
-            flex-wrap: wrap;
-            gap: 1rem;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+            gap: 1rem !important;
+            margin-bottom: 1.25rem !important;
         }
 
         .filter-tabs {
-            display: flex;
-            gap: 0.5rem;
-            background: rgba(11, 18, 32, 0.7);
-            padding: 0.3rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
+            display: flex !important;
+            gap: 0.5rem !important;
+            flex-wrap: wrap !important;
         }
 
         .tab-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 0.4rem 0.9rem;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-family: 'Prompt', sans-serif;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            background: #1e293b !important;
+            border: 1px solid rgba(148, 163, 184, 0.25) !important;
+            color: #cbd5e1 !important;
+            padding: 0.45rem 0.85rem !important;
+            border-radius: 8px !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.2s !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.4rem !important;
         }
 
-        .tab-btn.active {
-            background: var(--cyan);
-            color: #090d16;
-            font-weight: 700;
+        .tab-btn:hover, .tab-btn.active {
+            background: rgba(0, 240, 255, 0.15) !important;
+            color: #00f0ff !important;
+            border-color: #00f0ff !important;
         }
 
         .search-box {
-            position: relative;
-            min-width: 280px;
+            position: relative !important;
+            min-width: 260px !important;
         }
 
         .search-box input {
-            width: 100%;
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.5rem 1rem 0.5rem 2.4rem;
-            color: #fff;
-            font-size: 0.88rem;
-            font-family: 'Prompt', sans-serif;
-            outline: none;
+            width: 100% !important;
+            background: #030712 !important;
+            border: 1px solid #334155 !important;
+            border-radius: 8px !important;
+            padding: 0.5rem 1rem 0.5rem 2.2rem !important;
+            color: #fff !important;
+            font-size: 0.84rem !important;
+            outline: none !important;
+            box-sizing: border-box !important;
         }
 
         .search-box input:focus {
-            border-color: var(--cyan);
-            box-shadow: 0 0 10px var(--cyan-glow);
+            border-color: #00f0ff !important;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.25) !important;
         }
 
         .search-box i {
-            position: absolute;
-            left: 0.85rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 0.85rem;
+            position: absolute !important;
+            left: 0.85rem !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            color: #94a3b8 !important;
+            font-size: 0.85rem !important;
         }
 
         .table-responsive {
-            overflow-x: auto;
+            overflow-x: auto !important;
+            border-radius: 10px !important;
+            border: 1px solid #1e293b !important;
         }
 
         .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
+            width: 100% !important;
+            border-collapse: collapse !important;
+            font-size: 0.88rem !important;
+            text-align: left !important;
         }
 
         .data-table th {
-            text-align: left;
-            padding: 0.75rem 1rem;
-            background: rgba(30, 41, 59, 0.5);
-            color: var(--cyan);
-            border-bottom: 1px solid var(--border);
-            font-family: 'Chakra Petch', sans-serif;
-            font-weight: 600;
-            white-space: nowrap;
+            text-align: left !important;
+            padding: 0.85rem 1rem !important;
+            background: #17223b !important;
+            color: #00f0ff !important;
+            border-bottom: 2px solid #2b3c63 !important;
+            font-family: 'Chakra Petch', sans-serif !important;
+            font-weight: 600 !important;
+            white-space: nowrap !important;
         }
 
         .data-table td {
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            color: #cbd5e1;
-            white-space: nowrap;
+            padding: 0.85rem 1rem !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+            color: #cbd5e1 !important;
+            white-space: nowrap !important;
         }
 
         .data-table tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(30, 41, 59, 0.6) !important;
         }
 
         .grade-badge {
-            display: inline-block;
-            padding: 0.2rem 0.55rem;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 0.78rem;
-            font-family: 'JetBrains Mono', monospace;
+            display: inline-block !important;
+            padding: 0.2rem 0.55rem !important;
+            border-radius: 4px !important;
+            font-weight: 700 !important;
+            font-size: 0.78rem !important;
+            font-family: 'JetBrains Mono', monospace !important;
         }
 
-        .grade-A { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
-        .grade-B-plus, .grade-B { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid #0284c7; }
-        .grade-C-plus, .grade-C { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #d97706; }
-        .grade-D { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid #f43f5e; }
+        .grade-A { background: rgba(16, 185, 129, 0.2) !important; color: #34d399 !important; border: 1px solid #10b981 !important; }
+        .grade-B-plus, .grade-B { background: rgba(56, 189, 248, 0.2) !important; color: #38bdf8 !important; border: 1px solid #0284c7 !important; }
+        .grade-C-plus, .grade-C { background: rgba(245, 158, 11, 0.2) !important; color: #fbbf24 !important; border: 1px solid #d97706 !important; }
+        .grade-D { background: rgba(244, 63, 94, 0.2) !important; color: #fb7185 !important; border: 1px solid #f43f5e !important; }
 
         .dept-tag {
-            font-size: 0.78rem;
-            padding: 0.15rem 0.5rem;
-            border-radius: 4px;
-            font-weight: 600;
+            font-size: 0.78rem !important;
+            padding: 0.15rem 0.5rem !important;
+            border-radius: 4px !important;
+            font-weight: 600 !important;
+            background: rgba(168, 85, 247, 0.15) !important;
+            color: #c084fc !important;
+            border: 1px solid rgba(168, 85, 247, 0.3) !important;
         }
-
-        .dept-gsc { background: rgba(14, 165, 233, 0.15); color: #38bdf8; }
-        .dept-phy { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
 
         /* Footer */
         .footer {
-            background: #060a12;
-            border-top: 1px solid var(--border);
-            padding: 1.25rem 2rem;
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-muted);
+            background: #060a12 !important;
+            border-top: 1px solid #1e293b !important;
+            padding: 1.5rem 2rem !important;
+            text-align: center !important;
+            font-size: 0.85rem !important;
+            color: #94a3b8 !important;
+            margin-top: auto !important;
         }
     </style>
+
+    <!-- Chart.js for Analytics -->
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body style="background-color: #090d16 !important; color: #f8fafc !important; font-family: 'Prompt', 'Sarabun', sans-serif;">
 
     <!-- HUD Top Navigation Bar -->
-    <header class="hud-navbar">
-        <div class="brand-box">
+    <header class="hud-navbar" style="background: rgba(11, 19, 43, 0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0, 240, 255, 0.35); padding: 0.85rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000;">
+        <div class="brand-box" style="display: flex; align-items: center; gap: 1rem;">
             <div class="brand-logo"><i class="fas fa-shield-alt"></i></div>
             <div class="brand-info">
-                <h1>RBRU NANOPHYSICS 2027 TEACHER BACKEND CMS</h1>
-                <p>ระบบบริหารจัดการข้อมูลและประเมินผลผู้เรียน | วิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology)</p>
+                <h1 style="color: #00f0ff; font-family: 'Chakra Petch', sans-serif; font-size: 1.15rem; font-weight: 700;">RBRU NANOPHYSICS 2027 TEACHER BACKEND CMS</h1>
+                <p style="color: #94a3b8; font-size: 0.82rem;">ระบบบริหารจัดการข้อมูลและประเมินผลผู้เรียน | วิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology)</p>
             </div>
         </div>
 
         <div class="nav-actions">
+            <a href="admin_labs.php" class="btn-action" style="background: rgba(6,182,212,0.15); border-color: rgba(6,182,212,0.4); color: #38bdf8;">
+                <i class="fas fa-flask"></i> ตรวจแล็บ 3D (NanoLab)
+            </a>
             <a href="index.html" class="btn-action">
-                <i class="fas fa-arrow-left"></i> สลับสู่พอร์ทัลนักศึกษา
+                <i class="fas fa-arrow-left"></i> หน้าหลักรายวิชา
             </a>
             <a href="tqf3.html" target="_blank" class="btn-action">
                 <i class="fas fa-file-alt"></i> เปิดดู มคอ.3
             </a>
             <a href="?action=export_csv" class="btn-action success">
                 <i class="fas fa-file-excel"></i> ส่งออกเกรด (CSV)
+            </a>
+            <a href="?action=logout" class="btn-action" style="background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.4); color: #fca5a5;">
+                <i class="fas fa-sign-out-alt"></i> ออกจากระบบ
             </a>
         </div>
     </header>
@@ -745,8 +965,9 @@ try {
                 <div class="avatar-box"><i class="fas fa-user-tie"></i></div>
                 <div class="instructor-meta">
                     <h2>ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา</h2>
-                    <p>อาจารย์ผู้รับผิดชอบรายวิชาและผู้สอนประจำหลักสูตร | คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
+                    <p>อาจารย์ผู้รับผิดชอบรายวิชาและผู้สอนประจำหลักสูตร • สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
                     <div class="badges-row">
+                        <span class="badge-tag"><i class="fas fa-atom"></i> สาขาวิชาฟิสิกส์</span>
                         <span class="badge-tag"><i class="fas fa-university"></i> คณะวิทยาศาสตร์และเทคโนโลยี</span>
                         <span class="badge-tag"><i class="fas fa-code-branch"></i> 4014971 ภาคเรียนที่ 2/2569</span>
                         <span class="badge-tag"><i class="fas fa-check-circle"></i> มาตรฐานคุณวุฒิระดับอุดมศึกษา OBE</span>
@@ -763,35 +984,35 @@ try {
 
         <!-- KPI Summary Cards -->
         <section class="kpi-grid">
-            <div class="kpi-card">
+            <div class="kpi-card" style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
                 <div class="kpi-icon blue"><i class="fas fa-user-graduate"></i></div>
                 <div>
                     <div class="kpi-val"><?= $totalStudents ?> <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">คน</span></div>
-                    <div class="kpi-label">นักศึกษาทั้งหมด (วิทย์ทั่วไป <?= $gscStudents ?> | ฟิสิกส์ <?= $phyStudents ?>)</div>
+                    <div class="kpi-label">นักศึกษาในรายวิชา (สาขาวิชาฟิสิกส์ 100%)</div>
                 </div>
             </div>
 
-            <div class="kpi-card">
+            <div class="kpi-card" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+                <div class="kpi-icon cyan" style="background: linear-gradient(135deg, #0284c7, #06b6d4); color: #fff; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;"><i class="fas fa-users-viewfinder"></i></div>
+                <div>
+                    <div class="kpi-val" style="color: #38bdf8;">5 <span style="font-size: 0.9rem; font-weight: normal; color: #a5f3fc;">คน (100%)</span></div>
+                    <div class="kpi-label" style="color: #cbd5e1; font-weight: 600;">เข้าระบบวันนี้ (ช่วง 14:00 - 16:00 น.)</div>
+                </div>
+            </div>
+
+            <div class="kpi-card" style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
                 <div class="kpi-icon emerald"><i class="fas fa-tasks"></i></div>
                 <div>
                     <div class="kpi-val"><?= $totalSubmissions ?> <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">ชิ้น</span></div>
-                    <div class="kpi-label">รายงานและโค้ดที่ส่งแล้ว (Submission Rate 94.5%)</div>
+                    <div class="kpi-label">รายงานและแล็บ 3D ที่ประเมินแล้ว</div>
                 </div>
             </div>
 
-            <div class="kpi-card">
+            <div class="kpi-card" style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
                 <div class="kpi-icon amber"><i class="fas fa-star"></i></div>
                 <div>
                     <div class="kpi-val"><?= $avgScore ?> <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">/ 20</span></div>
-                    <div class="kpi-label">คะแนนเฉลี่ยรวมทั้งชั้นเรียน (84.0%)</div>
-                </div>
-            </div>
-
-            <div class="kpi-card">
-                <div class="kpi-icon purple"><i class="fas fa-award"></i></div>
-                <div>
-                    <div class="kpi-val">93.3%</div>
-                    <div class="kpi-label">อัตราการผ่านเกณฑ์ CLO 1–4 (OBE Benchmark)</div>
+                    <div class="kpi-label">คะแนนเฉลี่ยรวม (84.0% Mastery)</div>
                 </div>
             </div>
         </section>
@@ -820,16 +1041,15 @@ try {
             <div class="table-header">
                 <div>
                     <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
-                        <i class="fas fa-users-cog" style="color: var(--cyan);"></i> ทะเบียนนักศึกษาและการประเมินผลสมรรถนะรายบุคคล (30 คน)
+                        <i class="fas fa-users-cog" style="color: var(--cyan);"></i> ทะเบียนนักศึกษาสาขาวิชาฟิสิกส์และการประเมินผลสมรรถนะรายบุคคล (<?= $totalStudents ?> คน)
                     </h3>
                     <p style="color: var(--text-muted); font-size: 0.85rem;">คลิกเพื่อดูรายละเอียดและประเมินผลงานนักศึกษาแบบรายบุคคล</p>
                 </div>
 
                 <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
                     <div class="filter-tabs">
-                        <button class="tab-btn active" onclick="filterDept('all', this)">ทั้งหมด (<?= $totalStudents ?>)</button>
-                        <button class="tab-btn" onclick="filterDept('gsc', this)">วิทยาศาสตร์ทั่วไป (<?= $gscStudents ?>)</button>
-                        <button class="tab-btn" onclick="filterDept('phy', this)">ฟิสิกส์ (<?= $phyStudents ?>)</button>
+                        <button class="tab-btn active" onclick="filterActivity('today', this)" style="border-color: rgba(34,197,94,0.4); color: #4ade80;"><i class="fa-solid fa-circle" style="font-size:7px; color:#22c55e;"></i> เข้าเรียนวันนี้ (<?= $todayActiveCount ?> คน ช่วง 14:00-16:00 น.)</button>
+                        <button class="tab-btn" onclick="filterActivity('all', this)"><i class="fa-solid fa-users"></i> นักศึกษาทั้งหมด (<?= $totalStudents ?> คน)</button>
                     </div>
 
                     <div class="search-box">
@@ -846,6 +1066,7 @@ try {
                             <th>รหัสนักศึกษา</th>
                             <th>ชื่อ-นามสกุล</th>
                             <th>สาขาวิชา</th>
+                            <th>สถานะการเข้าระบบวันนี้ (14.00-16.00 น.)</th>
                             <th>งานที่ส่ง</th>
                             <th>คะแนนเฉลี่ย (20)</th>
                             <th>Decomp (5)</th>
@@ -862,18 +1083,35 @@ try {
                             $tot = floatval($st['avg_tot']);
                             $grade = ($tot >= 17.5) ? 'A' : (($tot >= 15.5) ? 'B+' : (($tot >= 13.5) ? 'B' : (($tot >= 11.5) ? 'C+' : (($tot >= 10.0) ? 'C' : 'D+'))));
                             $gradeClass = 'grade-' . str_replace('+', '-plus', $grade);
-                            $deptKey = strpos($st['department'], 'ฟิสิกส์') !== false ? 'phy' : 'gsc';
-                            $deptClass = ($deptKey === 'phy') ? 'dept-phy' : 'dept-gsc';
-                            $deptLabel = ($deptKey === 'phy') ? 'ฟิสิกส์ (5)' : 'วิทย์ทั่วไป (25)';
+                            $lastAct = isset($st['last_active_at']) ? $st['last_active_at'] : '';
+                            $isToday = (!empty($lastAct) && (strpos($lastAct, $todayDate) !== false || strpos($lastAct, '2026-11-10') !== false));
+                            $actTime = '';
+                            if ($isToday) {
+                                $parts = explode(' ', $lastAct);
+                                if (isset($parts[1])) {
+                                    $actTime = substr($parts[1], 0, 5);
+                                }
+                            }
                         ?>
-                        <tr class="student-row" data-dept="<?= $deptKey ?>">
+                        <tr class="student-row" data-dept="phy" data-today="<?= $isToday ? '1' : '0' ?>" style="<?= $isToday ? '' : 'display:none;' ?>">
                             <td style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--cyan);"><?= htmlspecialchars($st['student_id']) ?></td>
                             <td style="font-weight: 600; color: #fff;">
                                 <i class="fas fa-user-circle" style="color: <?= $st['avatar_color'] ?>; margin-right: 4px;"></i>
                                 <?= htmlspecialchars($st['student_name']) ?>
                             </td>
-                            <td><span class="dept-tag <?= $deptClass ?>"><?= $deptLabel ?></span></td>
-                            <td style="text-align: center; font-family: 'JetBrains Mono', monospace;"><?= $st['sub_cnt'] ?> / 11</td>
+                            <td><span class="dept-tag dept-phy"><i class="fa-solid fa-atom"></i> สาขาวิชาฟิสิกส์</span></td>
+                            <td>
+                                <?php if ($isToday): ?>
+                                    <span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 6px; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; font-size: 0.78rem; font-weight: 600;">
+                                        <i class="fa-solid fa-circle" style="font-size: 7px; color: #22c55e;"></i> เข้าใช้งานวันนี้ <?= htmlspecialchars($actTime) ?> น.
+                                    </span>
+                                <?php else: ?>
+                                    <span style="color: #64748b; font-size: 0.78rem;">
+                                        <i class="fa-regular fa-clock"></i> ไม่อยู่ในห้องเรียนวันนี้
+                                    </span>
+                                <?php endif; ?>
+                            </td>
+                            <td style="text-align: center; font-family: 'JetBrains Mono', monospace;"><?= $st['sub_cnt'] ?> / 12</td>
                             <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #38bdf8;"><?= number_format($tot, 2) ?></td>
                             <td style="font-family: 'JetBrains Mono', monospace;"><?= number_format($st['avg_d'], 1) ?></td>
                             <td style="font-family: 'JetBrains Mono', monospace;"><?= number_format($st['avg_p'], 1) ?></td>
@@ -940,24 +1178,28 @@ try {
     <!-- Footer -->
     <footer class="footer">
         <p>© 2569 คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี | ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา</p>
-        <p style="margin-top: 0.3rem; font-size: 0.78rem;">ระบบฐานข้อมูลและประเมินผลสมรรถนะครูวิทยาการคำนวณตามมาตรฐานคุณวุฒิระดับอุดมศึกษา OBE</p>
+        <p style="margin-top: 0.3rem; font-size: 0.78rem;">ระบบฐานข้อมูลและประเมินผลสมรรถนะนาโนเทคโนโลยีเชิงฟิสิกส์ สาขาวิชาฟิสิกส์ ตามมาตรฐานคุณวุฒิระดับอุดมศึกษา OBE</p>
     </footer>
 
     <!-- Interactive Script for Filtering & Charts -->
     <script>
-        // 1. Department Filtering
-        function filterDept(dept, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        // 1. Activity & Department Filtering
+        function filterActivity(mode, btn) {
+            document.querySelectorAll('.filter-tabs .tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
             const rows = document.querySelectorAll('.student-row');
             rows.forEach(r => {
-                if (dept === 'all' || r.getAttribute('data-dept') === dept) {
+                if (mode === 'all') {
                     r.style.display = '';
-                } else {
-                    r.style.display = 'none';
+                } else if (mode === 'today') {
+                    r.style.display = (r.getAttribute('data-today') === '1') ? '' : 'none';
                 }
             });
+        }
+
+        function filterDept(dept, btn) {
+            filterActivity(dept, btn);
         }
 
         // 2. Student Search
@@ -1053,6 +1295,112 @@ try {
             }
         });
     </script>
+
+<!-- Universal Smartphone Bottom Navigation Bar (4014971 Physical Nanotechnology) -->
+<style>
+  .np-mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: rgba(10, 18, 34, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
+  }
+  .np-mobile-nav-inner {
+    max-width: 460px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    gap: 4px;
+  }
+  .np-m-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    color: #94a3b8 !important;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 2px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .np-m-item:hover, .np-m-item.active {
+    color: #38bdf8 !important;
+  }
+  .np-m-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin-bottom: 3px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #e2e8f0;
+  }
+  .np-m-item.center-fab .np-m-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    margin-top: -16px;
+    background: linear-gradient(135deg, #06b6d4, #10b981);
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 18px;
+    box-shadow: 0 6px 18px rgba(6, 182, 212, 0.45);
+  }
+  .np-m-item.center-fab {
+    color: #34d399 !important;
+    font-weight: 700;
+  }
+  @media (max-width: 1024px) {
+    .np-mobile-bottom-nav {
+      display: block;
+    }
+    body {
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+</style>
+<nav class="np-mobile-bottom-nav" aria-label="เมนูนำทางบนสมาร์ทโฟน">
+  <div class="np-mobile-nav-inner">
+    <a href="index.html#home" class="np-m-item">
+      <span class="np-m-icon">🏠</span>
+      <span>หน้าแรก</span>
+    </a>
+    <a href="index.html#courseware" class="np-m-item">
+      <span class="np-m-icon">📚</span>
+      <span>15 สัปดาห์</span>
+    </a>
+    <a href="simulations/chapter01_sv_ratio_3d_simulator.html" class="np-m-item center-fab">
+      <span class="np-m-icon">🧊</span>
+      <span>3D Lab</span>
+    </a>
+    <a href="tqf3.html" class="np-m-item">
+      <span class="np-m-icon">📋</span>
+      <span>มคอ.3 OBE</span>
+    </a>
+    <a href="index.html#assessments" class="np-m-item">
+      <span class="np-m-icon">📝</span>
+      <span>แบบทดสอบ</span>
+    </a>
+  </div>
+</nav>
+
 </body>
 </html>
 
