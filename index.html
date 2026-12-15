@@ -1183,14 +1183,97 @@
                 <!-- Callout Box: Rubrics & Certification -->
                 <div class="p-8 rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
                     <div class="space-y-2">
-                        <h3 class="text-xl sm:text-2xl font-heading font-bold">ระบบประเมินผลรูบริกส์และการออกใบประกาศนียบัตร</h3>
+                        <h3 class="text-xl sm:text-2xl font-heading font-bold">ระบบประเมินผลรูบริกส์และการออกเกียรติบัตรออนไลน์</h3>
                         <p class="text-slate-200 text-sm max-w-2xl font-sans">
-                            นิสิต-นักศึกษาครูที่ผ่านการประเมินชิ้นงานและแบบทดสอบครบตามเกณฑ์มาตรฐานคุณวุฒิฯ พ.ศ. 2565 จะได้รับใบประกาศนียบัตรรับรองสมรรถนะดิจิทัลจากรายวิชา
+                            ผู้เรียนศูนย์การเรียนรู้นาโนเทคโนโลยีที่ผ่านการประเมินชิ้นงานและแบบทดสอบครบตามเกณฑ์ จะได้รับเกียรติบัตรออนไลน์รับรองสมรรถนะพร้อมลายเซ็นผู้สอนและรหัสตรวจสอบได้ทันที
                         </p>
                     </div>
                     <button onclick="Auth.requireAuth(() => RubricEvaluator.showCertificate({ student_id: Auth.currentUser.student_id, student_name: Auth.currentUser.student_name }))" class="px-6 py-3 rounded-xl bg-white text-brand-700 hover:bg-slate-100 font-heading font-bold text-sm shadow-md transition whitespace-nowrap">
-                        <i class="fa-solid fa-award mr-1.5 text-amber-500"></i> ตรวจสอบเกียรติบัตร
+                        <i class="fa-solid fa-award mr-1.5 text-amber-500"></i> ออกเกียรติบัตรของคุณ
                     </button>
+                </div>
+
+                <!-- Online Certificate Visual Preview Card -->
+                <div class="mt-10 max-w-4xl mx-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+                        <span class="inline-flex items-center gap-2 text-xs font-heading font-bold text-slate-600 dark:text-slate-300">
+                            <i class="fa-solid fa-certificate text-amber-500"></i> ตัวอย่างเกียรติบัตรออนไลน์ (E-Certificate Preview)
+                        </span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">
+                            * เมื่อเข้าสู่ระบบและกด "ออกเกียรติบัตรของคุณ" ชื่อ-นามสกุลและคะแนนจริงจะแสดงแทนตัวอย่างโดยอัตโนมัติ
+                        </span>
+                    </div>
+
+                    <div style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); color: #0b192c; padding: 2.25rem 2rem; border-radius: 16px; border: 8px double #1e3e62; box-shadow: 0 18px 45px rgba(15,23,42,0.16); text-align: center; position: relative; font-family: 'Sarabun', sans-serif; overflow: hidden;">
+                        <!-- Sample Corner Ribbon -->
+                        <div style="position: absolute; top: 16px; right: 16px; background: rgba(245, 158, 11, 0.14); color: #b45309; border: 1px solid rgba(245, 158, 11, 0.45); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.05em;">
+                            ตัวอย่าง (SAMPLE)
+                        </div>
+                        <!-- Atom Watermark -->
+                        <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0.04; pointer-events: none;">
+                            <i class="fa-solid fa-atom" style="font-size: 16rem; color: #1e3e62;"></i>
+                        </div>
+
+                        <div style="width: 100px; height: 4px; background: linear-gradient(90deg, #0284c7, #f59e0b, #0284c7); border-radius: 99px; margin: 0 auto 1rem;"></div>
+
+                        <div style="position: relative; z-index: 1; margin-bottom: 0.85rem;">
+                            <div style="font-size: 1.05rem; font-weight: 800; color: #0b192c; letter-spacing: 0.08em; font-family: 'Outfit', sans-serif;">RAMBHAI BARNI RAJABHAT UNIVERSITY</div>
+                            <div style="font-size: 0.92rem; font-weight: 600; color: #1e3e62;">ศูนย์การเรียนรู้นาโนเทคโนโลยีเชิงฟิสิกส์ • คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี</div>
+                        </div>
+
+                        <div style="font-size: 1.65rem; font-weight: 800; color: #d97706; margin-bottom: 0.25rem; font-family: 'Outfit', sans-serif; letter-spacing: 0.04em; position: relative; z-index: 1;">
+                            CERTIFICATE OF ACHIEVEMENT
+                        </div>
+                        <p style="font-size: 0.9rem; color: #475569; margin-bottom: 0.45rem; position: relative; z-index: 1;">ขอมอบเกียรติบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า</p>
+
+                        <div style="font-size: 1.55rem; font-weight: 800; color: #0f172a; margin-bottom: 0.85rem; position: relative; z-index: 1;">
+                            นางสาว/นาย สมมติ ใฝ่เรียนรู้ (ตัวอย่างชื่อผู้เรียน)
+                        </div>
+
+                        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 0.85rem 1.15rem; margin: 0 auto 1.25rem; max-width: 560px; position: relative; z-index: 1;">
+                            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 0.15rem;">ได้ผ่านการเรียนรู้และประเมินสมรรถนะในหลักสูตร</div>
+                            <div style="font-size: 1.1rem; font-weight: 700; color: #0b192c;">4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology)</div>
+                            <div style="font-size: 0.82rem; color: #1e3e62;">สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; padding: 1rem 1rem 0; border-top: 1px solid #e2e8f0; position: relative; z-index: 1;">
+                            <div style="text-align: left; font-size: 0.78rem; color: #64748b; line-height: 1.6;">
+                                <div>ให้ไว้ ณ วันที่: <strong style="color: #0f172a;">15 ธันวาคม 2569</strong></div>
+                                <div>รหัสตรวจสอบ: <strong style="color: #0284c7; font-family: 'JetBrains Mono', monospace;">RBRU-NANO2027-SAMPLE</strong></div>
+                            </div>
+
+                            <div style="width: 58px; height: 58px; border-radius: 50%; border: 2px dashed #d97706; background: radial-gradient(circle, #fef3c7 0%, #fde68a 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #92400e; font-size: 0.56rem; font-weight: 800; box-shadow: 0 4px 10px rgba(217,119,6,0.22);">
+                                <i class="fa-solid fa-award" style="font-size: 1rem; color: #b45309; margin-bottom: 1px;"></i>
+                                <span>RBRU</span>
+                                <span>NANO</span>
+                            </div>
+
+                            <div style="text-align: center; min-width: 210px;">
+                                <div style="height: 54px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px;">
+                                    <img src="assets/images/signature_chewa.png" alt="ลายเซ็น ผศ.ดร.ชีวะ ทัศนา"
+                                         style="max-height: 52px; max-width: 195px; object-fit: contain; display: block;"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                    <svg viewBox="0 0 260 76" width="195" height="54" style="display: none; overflow: visible;" aria-label="ลายเซ็น ผศ.ดร.ชีวะ ทัศนา">
+                                        <defs>
+                                            <linearGradient id="chewaInkPreview" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#1e3a8a"/>
+                                                <stop offset="55%" stop-color="#1d4ed8"/>
+                                                <stop offset="100%" stop-color="#1e3a8a"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M 24 44 C 14 26, 36 10, 52 18 C 36 22, 22 46, 38 52 C 50 56, 62 34, 70 22 C 66 36, 64 48, 72 48 C 78 48, 84 36, 90 36 C 96 36, 92 48, 100 47 C 108 46, 114 35, 120 38 C 124 40, 122 47, 130 46 C 138 45, 146 28, 152 18 C 147 32, 145 48, 154 48 C 162 48, 170 34, 178 36 C 184 38, 182 47, 192 46 C 202 45, 212 34, 224 38 C 232 40, 236 44, 246 40"
+                                              fill="none" stroke="url(#chewaInkPreview)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M 32 61 C 92 53, 172 51, 238 56" fill="none" stroke="url(#chewaInkPreview)" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/>
+                                        <path d="M 74 66 C 122 61, 168 61, 206 64" fill="none" stroke="url(#chewaInkPreview)" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
+                                    </svg>
+                                </div>
+                                <div style="font-size: 0.78rem; color: #334155; border-top: 1px solid #94a3b8; padding-top: 0.28rem; line-height: 1.4;">
+                                    <strong style="color: #0f172a;">(ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา)</strong><br>
+                                    อาจารย์ผู้รับผิดชอบรายวิชาและผู้อำนวยการศูนย์การเรียนรู้ฯ
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
