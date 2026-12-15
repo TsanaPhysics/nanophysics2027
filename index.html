@@ -137,44 +137,94 @@
                     </div>
                 </a>
 
-                <!-- DESKTOP MENU: EXACTLY 5 MAIN NAVIGATION ITEMS -->
+                <!-- DESKTOP MENU: 3 CLEAN GROUPED ITEMS WITH DROPDOWN SUBMENUS -->
                 <div class="hidden lg:flex items-center space-x-1 font-heading text-sm font-medium">
                     <!-- Menu 1: หน้าแรก -->
-                    <a href="#home" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                    <a href="#home" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2 whitespace-nowrap">
                         <i class="fa-solid fa-house text-brand-500"></i>
                         <span>หน้าแรก</span>
                     </a>
 
-                    <!-- Menu 2: คลังบทเรียน 15 สัปดาห์ -->
-                    <a href="#courseware" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
-                        <i class="fa-solid fa-book-open text-blue-500"></i>
-                        <span>บทเรียน 15 สัปดาห์</span>
-                    </a>
+                    <!-- Menu 2: การเรียนรู้ (Dropdown) -->
+                    <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @click.outside="open = false">
+                        <button type="button" @click="open = !open"
+                                class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2 whitespace-nowrap">
+                            <i class="fa-solid fa-book-open text-blue-500"></i>
+                            <span>การเรียนรู้</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] opacity-70 transition-transform duration-200" :style="open ? 'transform:rotate(180deg)' : ''"></i>
+                        </button>
+                        <div x-show="open" x-transition.origin.top.duration.150ms x-cloak
+                             class="absolute left-0 mt-2 w-64 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-xl py-2 z-50">
+                            <a href="#courseware" @click="open = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-cyan-400 transition">
+                                <i class="fa-solid fa-book-open text-blue-500 w-4 text-center"></i>
+                                <div>
+                                    <div class="font-semibold">บทเรียน 15 สัปดาห์</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">เนื้อหาและใบงานรายสัปดาห์</div>
+                                </div>
+                            </a>
+                            <a href="#research" @click="open = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-cyan-400 transition">
+                                <i class="fa-solid fa-microscope text-purple-500 w-4 text-center"></i>
+                                <div>
+                                    <div class="font-semibold">งานวิจัยนาโนของผู้สอน</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">กรณีศึกษาและบทความวิชาการ</div>
+                                </div>
+                            </a>
+                            <a href="#labs-library" @click="open = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-cyan-400 transition">
+                                <i class="fa-solid fa-flask text-amber-500 w-4 text-center"></i>
+                                <div>
+                                    <div class="font-semibold">คลังปฏิบัติการ &amp; มคอ.3</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">ใบงานปฏิบัติการ 12 ชุด &amp; เอกสาร</div>
+                                </div>
+                            </a>
+                            <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+                            <a href="tqf3.html" target="_blank" @click="open = false" class="flex items-center gap-3 px-4 py-2 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-cyan-400 transition">
+                                <i class="fa-solid fa-file-lines text-slate-400 w-4 text-center"></i>
+                                <span>เปิดเอกสาร มคอ.3 ฉบับเต็ม ↗</span>
+                            </a>
+                        </div>
+                    </div>
 
-                    <!-- Menu 3: ห้องทดลองเสมือนจริง AR 3D -->
-                    <a href="#ar-lab" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2 relative">
-                        <i class="fa-solid fa-vr-cardboard text-cyan-500"></i>
-                        <span>AR & 3D Lab</span>
-                        <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-800 animate-pulse">ใหม่</span>
-                    </a>
-
-                    <!-- Menu 4: แบบทดสอบวัดผล Pre/Post -->
-                    <a href="#assessments" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
-                        <i class="fa-solid fa-clipboard-check text-emerald-500"></i>
-                        <span>แบบทดสอบวัดผล</span>
-                    </a>
-
-                    <!-- Menu 4b: ส่งงาน & บันทึกผลลงฐานข้อมูล -->
-                    <a href="#student-submit" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
-                        <i class="fa-solid fa-paper-plane text-indigo-500"></i>
-                        <span>ส่งงาน</span>
-                    </a>
-
-                    <!-- Menu 5: คลังปฏิบัติการ & มคอ.3 -->
-                    <a href="#labs-library" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
-                        <i class="fa-solid fa-flask text-amber-500"></i>
-                        <span>ปฏิบัติการ & มคอ.3</span>
-                    </a>
+                    <!-- Menu 3: แล็บ & ประเมินผล (Dropdown) -->
+                    <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @click.outside="open = false">
+                        <button type="button" @click="open = !open"
+                                class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2 whitespace-nowrap">
+                            <i class="fa-solid fa-vr-cardboard text-cyan-500"></i>
+                            <span>แล็บ &amp; ประเมินผล</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] opacity-70 transition-transform duration-200" :style="open ? 'transform:rotate(180deg)' : ''"></i>
+                        </button>
+                        <div x-show="open" x-transition.origin.top.duration.150ms x-cloak
+                             class="absolute right-0 mt-2 w-64 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-xl py-2 z-50">
+                            <a href="simulations/nanolab3d/index.html" @click="open = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-cyan-400 transition">
+                                <i class="fa-solid fa-cube text-cyan-500 w-4 text-center"></i>
+                                <div>
+                                    <div class="font-semibold">NanoLab 3D เสมือนจริง</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">ทดลอง 3 มิติ 12 ปฏิบัติการ</div>
+                                </div>
+                            </a>
+                            <a href="#ar-lab" @click="open = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-cyan-400 transition">
+                                <i class="fa-solid fa-vr-cardboard text-sky-500 w-4 text-center"></i>
+                                <div>
+                                    <div class="font-semibold">คลังแบบจำลอง AR &amp; 3D</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">MediaPipe Hands &amp; Spatial Labs</div>
+                                </div>
+                            </a>
+                            <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+                            <a href="#assessments" @click="open = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-cyan-400 transition">
+                                <i class="fa-solid fa-clipboard-check text-emerald-500 w-4 text-center"></i>
+                                <div>
+                                    <div class="font-semibold">แบบทดสอบวัดผล Pre/Post</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">คลังข้อสอบและรูบริกส์</div>
+                                </div>
+                            </a>
+                            <a href="#student-submit" @click="open = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-cyan-400 transition">
+                                <i class="fa-solid fa-paper-plane text-indigo-500 w-4 text-center"></i>
+                                <div>
+                                    <div class="font-semibold">ส่งงาน &amp; บันทึกผล</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">ส่งภาระงานลงฐานข้อมูล</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Right Action Bar: Student Auth Badge & Dark Mode Toggle -->
@@ -208,23 +258,40 @@
             </div>
         </div>
 
-        <!-- Mobile Drawer Menu: 5 MAIN MENUS -->
+        <!-- Mobile Drawer Menu: GROUPED SUBMENUS -->
         <div x-show="mobileMenu" x-transition.origin.top.duration.250ms x-cloak class="lg:hidden bg-white/95 dark:bg-darkCard/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 space-y-2 font-heading shadow-xl">
-            <a href="#home" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
+            <a href="#home" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-slate-800 dark:text-slate-100">
                 <i class="fa-solid fa-house mr-2 text-brand-500"></i> หน้าแรก
             </a>
-            <a href="#courseware" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
-                <i class="fa-solid fa-book-open mr-2 text-blue-500"></i> บทเรียน 15 สัปดาห์
-            </a>
-            <a href="#ar-lab" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
-                <i class="fa-solid fa-vr-cardboard mr-2 text-cyan-500"></i> AR & 3D Lab
-            </a>
-            <a href="#assessments" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
-                <i class="fa-solid fa-clipboard-check mr-2 text-emerald-500"></i> แบบทดสอบวัดผล
-            </a>
-            <a href="#labs-library" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
-                <i class="fa-solid fa-flask mr-2 text-amber-500"></i> ปฏิบัติการ & มคอ.3
-            </a>
+
+            <div class="pt-1">
+                <div class="px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">การเรียนรู้</div>
+                <a href="#courseware" @click="mobileMenu = false" class="block px-4 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm text-slate-700 dark:text-slate-200">
+                    <i class="fa-solid fa-book-open mr-2 text-blue-500 w-4"></i> บทเรียน 15 สัปดาห์
+                </a>
+                <a href="#research" @click="mobileMenu = false" class="block px-4 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm text-slate-700 dark:text-slate-200">
+                    <i class="fa-solid fa-microscope mr-2 text-purple-500 w-4"></i> งานวิจัยนาโนของผู้สอน
+                </a>
+                <a href="#labs-library" @click="mobileMenu = false" class="block px-4 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm text-slate-700 dark:text-slate-200">
+                    <i class="fa-solid fa-flask mr-2 text-amber-500 w-4"></i> คลังปฏิบัติการ &amp; มคอ.3
+                </a>
+            </div>
+
+            <div class="pt-1">
+                <div class="px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">แล็บ &amp; ประเมินผล</div>
+                <a href="simulations/nanolab3d/index.html" @click="mobileMenu = false" class="block px-4 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm text-slate-700 dark:text-slate-200">
+                    <i class="fa-solid fa-cube mr-2 text-cyan-500 w-4"></i> NanoLab 3D เสมือนจริง
+                </a>
+                <a href="#ar-lab" @click="mobileMenu = false" class="block px-4 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm text-slate-700 dark:text-slate-200">
+                    <i class="fa-solid fa-vr-cardboard mr-2 text-sky-500 w-4"></i> คลังแบบจำลอง AR &amp; 3D
+                </a>
+                <a href="#assessments" @click="mobileMenu = false" class="block px-4 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm text-slate-700 dark:text-slate-200">
+                    <i class="fa-solid fa-clipboard-check mr-2 text-emerald-500 w-4"></i> แบบทดสอบวัดผล Pre/Post
+                </a>
+                <a href="#student-submit" @click="mobileMenu = false" class="block px-4 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-sm text-slate-700 dark:text-slate-200">
+                    <i class="fa-solid fa-paper-plane mr-2 text-indigo-500 w-4"></i> ส่งงาน &amp; บันทึกผล
+                </a>
+            </div>
             
             <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
                 <div class="mobile-auth-container p-2 flex flex-col gap-2">
