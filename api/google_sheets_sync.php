@@ -43,7 +43,7 @@ function saveGoogleSheetsSettings($settings) {
  */
 function syncToGoogleSheets($record) {
     $settings = getGoogleSheetsSettings();
-    $url = trim($settings['webhook_url'] ?? '');
+    $url = trim(isset($settings['webhook_url']) ? $settings['webhook_url'] : '');
 
     if (empty($settings['enabled']) || empty($url)) {
         return [
@@ -52,40 +52,40 @@ function syncToGoogleSheets($record) {
         ];
     }
 
-    $eval = $record['evaluation'] ?? [];
-    $scores = $eval['scores'] ?? [];
-    $input = $record['student_input'] ?? [];
+    $eval = isset($record['evaluation']) ? $record['evaluation'] : [];
+    $scores = isset($eval['scores']) ? $eval['scores'] : [];
+    $input = isset($record['student_input']) ? $record['student_input'] : [];
 
     $payload = [
         'action' => 'new_submission',
-        'submission_id' => $record['submission_id'] ?? '',
-        'timestamp' => $record['timestamp'] ?? date('c'),
-        'student_id' => $record['student_id'] ?? '',
-        'student_name' => $record['student_name'] ?? '',
-        'week' => $record['week'] ?? 1,
-        'assignment_title' => $record['assignment_title'] ?? '',
-        'work_link' => $record['work_link'] ?? '',
+        'submission_id' => isset($record['submission_id']) ? $record['submission_id'] : '',
+        'timestamp' => isset($record['timestamp']) ? $record['timestamp'] : date('c'),
+        'student_id' => isset($record['student_id']) ? $record['student_id'] : '',
+        'student_name' => isset($record['student_name']) ? $record['student_name'] : '',
+        'week' => isset($record['week']) ? $record['week'] : 1,
+        'assignment_title' => isset($record['assignment_title']) ? $record['assignment_title'] : '',
+        'work_link' => isset($record['work_link']) ? $record['work_link'] : '',
         'scores' => [
-            'decomp' => $scores['decomp'] ?? 0,
-            'pattern' => $scores['pattern'] ?? 0,
-            'abstr' => $scores['abstr'] ?? 0,
-            'algo' => $scores['algo'] ?? 0,
-            'total' => $scores['total'] ?? 0,
-            'max_total' => $scores['max_total'] ?? 20,
-            'percentage' => $scores['percentage'] ?? 0,
-            'grade' => $scores['grade'] ?? ''
+            'decomp' => isset($scores['decomp']) ? $scores['decomp'] : 0,
+            'pattern' => isset($scores['pattern']) ? $scores['pattern'] : 0,
+            'abstr' => isset($scores['abstr']) ? $scores['abstr'] : 0,
+            'algo' => isset($scores['algo']) ? $scores['algo'] : 0,
+            'total' => isset($scores['total']) ? $scores['total'] : 0,
+            'max_total' => isset($scores['max_total']) ? $scores['max_total'] : 20,
+            'percentage' => isset($scores['percentage']) ? $scores['percentage'] : 0,
+            'grade' => isset($scores['grade']) ? $scores['grade'] : ''
         ],
-        'cognitive_level' => $eval['cognitive_level'] ?? '',
+        'cognitive_level' => isset($eval['cognitive_level']) ? $eval['cognitive_level'] : '',
         'student_input' => [
-            'decomp' => $input['decomp'] ?? '',
-            'pattern' => $input['pattern'] ?? '',
-            'abstr' => $input['abstr'] ?? '',
-            'algo' => $input['algo'] ?? '',
-            'reflection' => $input['reflection'] ?? ''
+            'decomp' => isset($input['decomp']) ? $input['decomp'] : '',
+            'pattern' => isset($input['pattern']) ? $input['pattern'] : '',
+            'abstr' => isset($input['abstr']) ? $input['abstr'] : '',
+            'algo' => isset($input['algo']) ? $input['algo'] : '',
+            'reflection' => isset($input['reflection']) ? $input['reflection'] : ''
         ],
-        'personalized_feedback' => $eval['personalized_feedback'] ?? '',
-        'strengths' => implode(" | ", $eval['strengths'] ?? []),
-        'growth_areas' => implode(" | ", $eval['growth_areas'] ?? [])
+        'personalized_feedback' => isset($eval['personalized_feedback']) ? $eval['personalized_feedback'] : '',
+        'strengths' => implode(" | ", isset($eval['strengths']) ? $eval['strengths'] : []),
+        'growth_areas' => implode(" | ", isset($eval['growth_areas']) ? $eval['growth_areas'] : [])
     ];
 
     $jsonPayload = json_encode($payload, JSON_UNESCAPED_UNICODE);
@@ -101,7 +101,7 @@ function syncToGoogleSheets($record) {
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
     curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
-    curl_setopt($ch, CURLOPT_TIMEOUT, intval($settings['timeout_seconds'] ?? 8));
+    curl_setopt($ch, CURLOPT_TIMEOUT, intval(isset($settings['timeout_seconds']) ? $settings['timeout_seconds'] : 8));
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);   // ตรวจใบรับรอง TLS
     curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
 
@@ -136,25 +136,25 @@ function syncToGoogleSheets($record) {
 // -------------------------------------------------------------
 // Direct Endpoint Handling for Settings / Test Ping
 // -------------------------------------------------------------
-if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) {
+if (basename(isset($_SERVER['SCRIPT_FILENAME']) ? $_SERVER['SCRIPT_FILENAME'] : '') === basename(__FILE__)) {
     $method = $_SERVER['REQUEST_METHOD'];
 
     if ($method === 'GET') {
         $settings = getGoogleSheetsSettings();
         // Mask URL for security display
-        $url = $settings['webhook_url'] ?? '';
+        $url = isset($settings['webhook_url']) ? $settings['webhook_url'] : '';
         $maskedUrl = !empty($url) ? (substr($url, 0, 35) . '...' . substr($url, -10)) : '';
 
         echo json_encode([
             'status' => 'success',
             'settings' => [
-                'enabled' => $settings['enabled'] ?? true,
+                'enabled' => isset($settings['enabled']) ? $settings['enabled'] : true,
                 'webhook_url' => nano_is_instructor() ? $url : '',
                 'masked_url' => $maskedUrl,
-                'timeout_seconds' => $settings['timeout_seconds'] ?? 5,
-                'sheet_name' => $settings['sheet_name'] ?? 'CT_Submissions_2027',
-                'last_sync_status' => $settings['last_sync_status'] ?? 'none',
-                'last_sync_time' => $settings['last_sync_time'] ?? null
+                'timeout_seconds' => isset($settings['timeout_seconds']) ? $settings['timeout_seconds'] : 5,
+                'sheet_name' => isset($settings['sheet_name']) ? $settings['sheet_name'] : 'CT_Submissions_2027',
+                'last_sync_status' => isset($settings['last_sync_status']) ? $settings['last_sync_status'] : 'none',
+                'last_sync_time' => isset($settings['last_sync_time']) ? $settings['last_sync_time'] : null
             ]
         ], JSON_UNESCAPED_UNICODE);
         exit;
@@ -167,7 +167,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === basename(__FILE__)) {
             $input = json_decode(file_get_contents('php://stdin'), true);
         }
 
-        $action = $input['action'] ?? 'save_settings';
+        $action = isset($input['action']) ? $input['action'] : 'save_settings';
 
         if ($action === 'save_settings') {
             $settings = getGoogleSheetsSettings();

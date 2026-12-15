@@ -199,8 +199,63 @@ const QuizEngine = {
     saveProgress();
     updateProgressUI();
 
+    const isPassed = percentage >= (this.currentQuiz.pass_percentage || 60);
+    // บันทึกผลแบบทดสอบลงฐานข้อมูล SQLite/MySQL เมื่อเข้าสู่ระบบแล้ว
+    this.saveQuizToDatabase(correctCount, total, percentage, scaledScore, weight, isPassed);
+
     // Render Result View in Dialog
     this.renderResultView(correctCount, total, percentage, scaledScore, weight, reviewDetails);
+  },
+
+  async saveQuizToDatabase(correctCount, total, percentage, scaledScore, weight, isPassed) {
+    const user = (window.Auth && Auth.currentUser) ? Auth.currentUser : null;
+    const quizTitle = this.currentQuiz ? this.currentQuiz.title : this.currentQuizId;
+
+    if (window.GSheetsDB) {
+      window.GSheetsDB.dualSync('QuizResults', {
+        student_id: user ? user.student_id : 'guest',
+        student_name: user ? user.student_name : 'Guest',
+        quiz_id: this.currentQuizId,
+        quiz_title: quizTitle,
+        correct_count: correctCount,
+        total_questions: total,
+        percentage: percentage,
+        scaled_score: scaledScore,
+        max_score: weight,
+        passed: isPassed ? 1 : 0
+      }).then(gRes => {
+        if (window.GSheetsDB.isStaticHost() && gRes && gRes.ok && typeof showToast === 'function') {
+          showToast(gRes.queued ? 'บันทึกผลแบบทดสอบลงคิวออฟไลน์แล้ว' : 'บันทึกผลแบบทดสอบขึ้น Google Sheets เรียบร้อยแล้ว', 'success');
+        }
+      }).catch(() => {});
+    }
+
+    if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) return;
+
+    try {
+      const res = await fetch('api/student_progress.php?action=save_quiz', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          quiz_id: this.currentQuizId,
+          quiz_title: quizTitle,
+          correct_count: correctCount,
+          total_questions: total,
+          percentage: percentage,
+          scaled_score: scaledScore,
+          max_score: weight,
+          passed: isPassed,
+          answers: this.userAnswers
+        })
+      });
+      const json = await res.json();
+      if (json.status === 'success' && typeof showToast === 'function') {
+        showToast('บันทึกผลแบบทดสอบลงฐานข้อมูลเรียบร้อยแล้ว', 'success');
+      }
+    } catch (e) {
+      // Offline fallback: saved in localStorage + GSheetsDB queue
+    }
   },
 
   // Render Result Screen

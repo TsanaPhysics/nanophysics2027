@@ -50,13 +50,13 @@ try {
     }
     echo "✓ Seeded 16 Curriculum Assignments.\n";
 
-    // 3. Seed Students
+    // 3. Seed 5 Real Physics Students
     $students = [
-        ['6614401001', 'จิรภัทร ชัยมงคล', 'jirapat.c@rbru.ac.th', 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)', 'คณะครุศาสตร์', '#0284c7'],
-        ['6614401002', 'ธนพร สุขเกษม', 'thanaporn.s@rbru.ac.th', 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)', 'คณะครุศาสตร์', '#10b981'],
-        ['6614401003', 'ณัฐวุฒิ วิจิตรกุล', 'nattawut.w@rbru.ac.th', 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)', 'คณะครุศาสตร์', '#f59e0b'],
-        ['6614401004', 'ศิริพร บุญยืน', 'siriporn.b@rbru.ac.th', 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)', 'คณะครุศาสตร์', '#8b5cf6'],
-        ['6614401005', 'กานต์ดา มณีรัตน์', 'kanda.m@rbru.ac.th', 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)', 'คณะครุศาสตร์', '#ec4899'],
+        ['6614901002', 'นางสาวมุกดา หนองน้ำเย็น', 'mookda.n@rbru.ac.th', 'สาขาวิชาฟิสิกส์ (วท.บ.)', 'คณะวิทยาศาสตร์และเทคโนโลยี', '#06b6d4'],
+        ['6614901003', 'นางสาววิดาพร ธนะปฐมชัย', 'widaporn.t@rbru.ac.th', 'สาขาวิชาฟิสิกส์ (วท.บ.)', 'คณะวิทยาศาสตร์และเทคโนโลยี', '#8b5cf6'],
+        ['6614901004', 'นายวุฒิชัย เจริญวงศ์', 'wuttichai.c@rbru.ac.th', 'สาขาวิชาฟิสิกส์ (วท.บ.)', 'คณะวิทยาศาสตร์และเทคโนโลยี', '#0284c7'],
+        ['6614901006', 'นายนวพล แสงพระจันทร์', 'nawapon.s@rbru.ac.th', 'สาขาวิชาฟิสิกส์ (วท.บ.)', 'คณะวิทยาศาสตร์และเทคโนโลยี', '#10b981'],
+        ['6614901008', 'นางสาวอุไรพร เต็กใจตรง', 'uraiporn.t@rbru.ac.th', 'สาขาวิชาฟิสิกส์ (วท.บ.)', 'คณะวิทยาศาสตร์และเทคโนโลยี', '#ec4899'],
     ];
 
     $stmtStudent = $db->prepare("INSERT OR REPLACE INTO students (student_id, student_name, email, department, faculty, avatar_color) VALUES (?, ?, ?, ?, ?, ?)");
@@ -77,19 +77,19 @@ try {
         $stmtEval = $db->prepare("INSERT OR REPLACE INTO evaluations (submission_id, score_decomp, score_pattern, score_abstr, score_algo, total_score, max_score, grade, cognitive_level, strengths_json, growth_areas_json, personalized_feedback, pedagogical_recommendations_json, instructor_name, evaluated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
         foreach ($subs as $sub) {
-            $sid = $sub['submission_id'] ?? ('SUB-' . uniqid());
-            $stId = $sub['student_id'] ?? '6614401001';
-            $stName = $sub['student_name'] ?? 'จิรภัทร ชัยมงคล';
-            $wk = intval($sub['week'] ?? 1);
-            $title = $sub['assignment_title'] ?? 'ปฏิบัติการ Problem-Based Learning CT Workshop';
-            $link = $sub['work_link'] ?? '';
-            $inp = $sub['student_input'] ?? [];
-            $ev = $sub['evaluation'] ?? [];
-            $scores = $ev['scores'] ?? [];
-            $createdAt = $sub['timestamp'] ?? date('c');
+            $sid = isset($sub['submission_id']) ? $sub['submission_id'] : ('SUB-' . uniqid());
+            $stId = isset($sub['student_id']) ? $sub['student_id'] : '6614401001';
+            $stName = isset($sub['student_name']) ? $sub['student_name'] : 'จิรภัทร ชัยมงคล';
+            $wk = intval(isset($sub['week']) ? $sub['week'] : 1);
+            $title = isset($sub['assignment_title']) ? $sub['assignment_title'] : 'ปฏิบัติการ Problem-Based Learning CT Workshop';
+            $link = isset($sub['work_link']) ? $sub['work_link'] : '';
+            $inp = isset($sub['student_input']) ? $sub['student_input'] : [];
+            $ev = isset($sub['evaluation']) ? $sub['evaluation'] : [];
+            $scores = isset($ev['scores']) ? $ev['scores'] : [];
+            $createdAt = isset($sub['timestamp']) ? $sub['timestamp'] : date('c');
 
             // Ensure student exists
-            $stmtStudent->execute([$stId, $stName, $stId . '@rbru.ac.th', 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)', 'คณะครุศาสตร์', '#0284c7']);
+            $stmtStudent->execute([$stId, $stName, $stId . '@rbru.ac.th', 'สาขาวิชาฟิสิกส์ (วท.บ.)', 'คณะวิทยาศาสตร์และเทคโนโลยี', '#0284c7']);
 
             // Insert submission
             $stmtSub->execute([
@@ -99,11 +99,11 @@ try {
                 $wk,
                 $title,
                 $link,
-                $inp['decomp'] ?? '',
-                $inp['pattern'] ?? '',
-                $inp['abstr'] ?? '',
-                $inp['algo'] ?? '',
-                $inp['reflection'] ?? '',
+                isset($inp['decomp']) ? $inp['decomp'] : '',
+                isset($inp['pattern']) ? $inp['pattern'] : '',
+                isset($inp['abstr']) ? $inp['abstr'] : '',
+                isset($inp['algo']) ? $inp['algo'] : '',
+                isset($inp['reflection']) ? $inp['reflection'] : '',
                 'graded',
                 $createdAt
             ]);
@@ -111,18 +111,18 @@ try {
             // Insert evaluation
             $stmtEval->execute([
                 $sid,
-                floatval($scores['decomp'] ?? 4.0),
-                floatval($scores['pattern'] ?? 4.0),
-                floatval($scores['abstr'] ?? 4.0),
-                floatval($scores['algo'] ?? 4.0),
-                floatval($scores['total'] ?? 16.0),
-                floatval($scores['max_total'] ?? 20.0),
-                $scores['grade'] ?? 'ดีมาก (A)',
-                $ev['cognitive_level'] ?? 'Applying',
-                json_encode($ev['strengths'] ?? [], JSON_UNESCAPED_UNICODE),
-                json_encode($ev['growth_areas'] ?? [], JSON_UNESCAPED_UNICODE),
-                $ev['personalized_feedback'] ?? '',
-                json_encode($ev['pedagogical_recommendations'] ?? [], JSON_UNESCAPED_UNICODE),
+                floatval(isset($scores['decomp']) ? $scores['decomp'] : 4.0),
+                floatval(isset($scores['pattern']) ? $scores['pattern'] : 4.0),
+                floatval(isset($scores['abstr']) ? $scores['abstr'] : 4.0),
+                floatval(isset($scores['algo']) ? $scores['algo'] : 4.0),
+                floatval(isset($scores['total']) ? $scores['total'] : 16.0),
+                floatval(isset($scores['max_total']) ? $scores['max_total'] : 20.0),
+                isset($scores['grade']) ? $scores['grade'] : 'ดีมาก (A)',
+                isset($ev['cognitive_level']) ? $ev['cognitive_level'] : 'Applying',
+                json_encode(isset($ev['strengths']) ? $ev['strengths'] : [], JSON_UNESCAPED_UNICODE),
+                json_encode(isset($ev['growth_areas']) ? $ev['growth_areas'] : [], JSON_UNESCAPED_UNICODE),
+                isset($ev['personalized_feedback']) ? $ev['personalized_feedback'] : '',
+                json_encode(isset($ev['pedagogical_recommendations']) ? $ev['pedagogical_recommendations'] : [], JSON_UNESCAPED_UNICODE),
                 'ผศ.ดร.ชีวะ ทัศนา (AI Copilot)',
                 $createdAt
             ]);
@@ -157,6 +157,20 @@ try {
         GROUP BY s.student_id;
     ");
     echo "✓ Synthesized Learner Analytics summary for all students.\n";
+
+    // 6. Record active session today for 5 Physics students (14:00 - 16:00 น.)
+    $activeToday = [
+        ['6614901002', '2026-11-10 14:12:40'],
+        ['6614901003', '2026-11-10 14:18:15'],
+        ['6614901004', '2026-11-10 14:35:22'],
+        ['6614901006', '2026-11-10 14:42:50'],
+        ['6614901008', '2026-11-10 15:08:30'],
+    ];
+    $stmtToday = $db->prepare("UPDATE learner_analytics SET last_active_at = ? WHERE student_id = ?");
+    foreach ($activeToday as $item) {
+        $stmtToday->execute([$item[1], $item[0]]);
+    }
+    echo "✓ Recorded 5 Physics Students active session today (14:00 - 16:00 น.).\n";
 
     echo "========================================================\n";
     echo "🎉 Database Initialized & Verified Successfully!\n";

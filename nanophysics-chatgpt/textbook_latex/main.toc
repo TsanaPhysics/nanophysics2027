@@ -1,0 +1,419 @@
+\xpg@aux {}{thai}
+\contentsline {chapter}{คำนำ}{iii}{chapter*.1}%
+\contentsline {chapter}{กรอบโครงสร้างรายวิชาตามแนวทาง OBE (มคอ. 3)}{vii}{chapter*.2}%
+\contentsline {chapter}{\numberline {1}มาตราส่วนนาโนและฟิสิกส์พื้นผิว}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}แผนการเรียนรู้และผลลัพธ์ที่คาดหวัง}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}เมื่อเรียนจบบท นักศึกษาควรทำได้}{2}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}ความรู้พื้นฐานที่ใช้}{2}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}คำถามก่อนเรียน}{2}{subsection.1.1.3}%
+\contentsline {section}{\numberline {1.2}มาตราส่วนนาโนและความหมายทางฟิสิกส์}{3}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}การแปลงหน่วยอย่างเป็นขั้นตอน}{3}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}ทำไมขนาดที่เกี่ยวข้องจึงอาจมีหลายค่า}{3}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}ตรวจความเข้าใจ}{4}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3}จากแนวคิดการย่อส่วนสู่การศึกษาพื้นผิว}{4}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}สองเส้นทางหลักในการอธิบาย}{4}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}ตัวอย่างการตั้งคำถามให้ถูกกลไก}{5}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}ข้อสรุปสำหรับนักศึกษาฟิสิกส์}{5}{subsection.1.3.3}%
+\contentsline {section}{\numberline {1.4}พื้นที่ผิวต่อปริมาตรของรูปทรงพื้นฐาน}{5}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}ลูกบาศก์และทรงกลม}{5}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}แผ่นบางและข้อควรระวังเรื่องผิวสัมผัส}{6}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}การแบ่งย่อยเมื่อปริมาตรรวมคงที่}{6}{section.1.5}%
+\contentsline {section}{\numberline {1.6}กฎสเกลและการอ่านกราฟ}{7}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}คำถามอภิปราย}{8}{subsection.1.6.1}%
+\contentsline {section}{\numberline {1.7}พื้นที่ผิวต่อมวลและการกระจายขนาด}{9}{section.1.7}%
+\contentsline {subsection}{\numberline {1.7.1}ทำไมแทนขนาดเฉลี่ยอย่างเดียวอาจผิด}{9}{subsection.1.7.1}%
+\contentsline {subsection}{\numberline {1.7.2}ความไม่แน่นอนของขนาด}{9}{subsection.1.7.2}%
+\contentsline {section}{\numberline {1.8}พลังงานอิสระพื้นผิวและเสถียรภาพ}{10}{section.1.8}%
+\contentsline {subsection}{\numberline {1.8.1}ระบบลดพลังงานผิวได้อย่างไร}{10}{subsection.1.8.1}%
+\contentsline {subsection}{\numberline {1.8.2}คำถามตรวจเหตุผล}{10}{subsection.1.8.2}%
+\contentsline {section}{\numberline {1.9}แบบจำลองเปลือกผิวและสัดส่วนอะตอม}{11}{section.1.9}%
+\contentsline {section}{\numberline {1.10}การเกาะกลุ่มและพื้นที่ที่เข้าถึงได้}{12}{section.1.10}%
+\contentsline {subsection}{\numberline {1.10.1}พิสูจน์ตัวอย่างการหลอมรวม}{12}{subsection.1.10.1}%
+\contentsline {subsection}{\numberline {1.10.2}พื้นที่สามความหมายที่ต้องแยก}{13}{subsection.1.10.2}%
+\contentsline {subsection}{\numberline {1.10.3}เชื่อมสู่การทดลอง}{13}{subsection.1.10.3}%
+\contentsline {section}{\numberline {1.11}จากพื้นที่ผิวสู่สมบัติของวัสดุ}{13}{section.1.11}%
+\contentsline {subsection}{\numberline {1.11.1}อัตราปฏิกิริยาและการขนส่ง}{13}{subsection.1.11.1}%
+\contentsline {subsection}{\numberline {1.11.2}จุดหลอมเหลวและขนาด}{13}{subsection.1.11.2}%
+\contentsline {subsection}{\numberline {1.11.3}ผลควอนตัมเป็นอีกกลไกหนึ่ง}{14}{subsection.1.11.3}%
+\contentsline {section}{\numberline {1.12}กรณีศึกษาใบบัวและการใช้หลักฐาน}{14}{section.1.12}%
+\contentsline {subsection}{\numberline {1.12.1}สิ่งที่สังเกตได้และสิ่งที่ยังสรุปไม่ได้}{14}{subsection.1.12.1}%
+\contentsline {subsection}{\numberline {1.12.2}กิจกรรมอภิปรายในชั้นเรียน}{15}{subsection.1.12.2}%
+\contentsline {subsection}{\numberline {1.12.3}การประยุกต์ที่เชื่อมบทต่อไป}{15}{subsection.1.12.3}%
+\contentsline {section}{\numberline {1.13}ปฏิบัติการจำลองและการทดลองขนาด}{15}{section.1.13}%
+\contentsline {subsection}{\numberline {1.13.1}ตอนที่หนึ่ง การจำลองเชิงเรขาคณิต}{15}{subsection.1.13.1}%
+\contentsline {subsection}{\numberline {1.13.2}ตอนที่สอง การทดลองตัวแทนระดับมหภาค}{16}{subsection.1.13.2}%
+\contentsline {section}{\numberline {1.14}การวิเคราะห์ข้อมูลและความซื่อสัตย์}{17}{section.1.14}%
+\contentsline {subsection}{\numberline {1.14.1}โครงสร้างรายงานที่ตรวจสอบได้}{17}{subsection.1.14.1}%
+\contentsline {subsection}{\numberline {1.14.2}เกณฑ์ประเมินกิจกรรมที่เสนอ}{17}{subsection.1.14.2}%
+\contentsline {section}{\numberline {1.15}ตัวอย่างโค้ดสำหรับการเรียนรู้}{18}{section.1.15}%
+\contentsline {subsection}{\numberline {1.15.1}งานขยายผล}{19}{subsection.1.15.1}%
+\contentsline {section}{\numberline {1.16}แบบฝึกหัดท้ายบท}{19}{section.1.16}%
+\contentsline {subsection}{\numberline {1.16.1}โจทย์สำหรับสมรรถนะครูฟิสิกส์}{20}{subsection.1.16.1}%
+\contentsline {section}{\numberline {1.17}แนวคำตอบและสรุปมโนทัศน์}{20}{section.1.17}%
+\contentsline {subsection}{\numberline {1.17.1}สาระที่ต้องนำไปใช้ต่อ}{21}{subsection.1.17.1}%
+\contentsline {section}{\numberline {1.18}เอกสารอ้างอิงและที่มาของภาพ}{22}{section.1.18}%
+\contentsline {subsection}{\numberline {1.18.1}เอกสารรายวิชาที่ใช้กำหนดขอบเขต}{23}{subsection.1.18.1}%
+\contentsline {subsection}{\numberline {1.18.2}ที่มาของรูปและสถานะข้อมูล}{23}{subsection.1.18.2}%
+\contentsline {chapter}{\numberline {2}ฟิสิกส์ควอนตัมสำหรับโครงสร้างนาโน}{25}{chapter.2}%
+\contentsline {subsection}{\numberline {2.0.1}แนวคิดหลัก}{25}{subsection.2.0.1}%
+\contentsline {section}{\numberline {2.1}แผนการเรียนรู้และสัญลักษณ์}{25}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}เมื่อเรียนจบบท นักศึกษาควรทำได้}{26}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}ค่าคงที่ที่ใช้ในบท}{26}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}คลื่นสสารและขนาดที่เกี่ยวข้อง}{27}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}ความยาวคลื่นเฟอร์มีไม่ได้หมายถึงทุกอิเล็กตรอน}{27}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}ขนาดเล็กกับการเห็นผลควอนตัม}{27}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}ตรวจความเข้าใจ}{28}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}ฟังก์ชันคลื่นและความน่าจะเป็น}{28}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}ความหมายของเครื่องหมายและโหนด}{29}{subsection.2.3.1}%
+\contentsline {section}{\numberline {2.4}สมการชเรอดิงเงอร์และเงื่อนไขขอบเขต}{29}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}บ่อศักย์อนันต์}{29}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}อ่านกราฟสถานะในบ่อศักย์}{30}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}กิจกรรมอ่านกราฟ}{31}{subsection.2.5.1}%
+\contentsline {section}{\numberline {2.6}ระดับพลังงานและการเปลี่ยนขนาด}{31}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}ขอบเขตการใช้กับโครงสร้างนาโน}{32}{subsection.2.6.1}%
+\contentsline {section}{\numberline {2.7}ความไม่แน่นอนและสถานะซ้อนทับ}{32}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}การซ้อนทับของสองระดับ}{32}{subsection.2.7.1}%
+\contentsline {section}{\numberline {2.8}บ่อจำกัดและกำแพงศักย์}{33}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}ตั้งปัญหาการส่งผ่าน}{33}{subsection.2.8.1}%
+\contentsline {section}{\numberline {2.9}สัมประสิทธิ์การส่งผ่าน}{34}{section.2.9}%
+\contentsline {section}{\numberline {2.10}การประยุกต์กับกล้อง STM}{35}{section.2.10}%
+\contentsline {subsection}{\numberline {2.10.1}ภาพ STM บอกอะไร}{36}{subsection.2.10.1}%
+\contentsline {subsection}{\numberline {2.10.2}คำถามเชื่อมการออกแบบเครื่องมือ}{36}{subsection.2.10.2}%
+\contentsline {section}{\numberline {2.11}ปฏิบัติการจำลองและการประเมิน}{37}{section.2.11}%
+\contentsline {subsection}{\numberline {2.11.1}ตอนที่หนึ่ง บ่อศักย์และความน่าจะเป็น}{37}{subsection.2.11.1}%
+\contentsline {subsection}{\numberline {2.11.2}ตอนที่สอง กำแพงศักย์}{37}{subsection.2.11.2}%
+\contentsline {subsection}{\numberline {2.11.3}รายงานและเกณฑ์คะแนน 10 คะแนน}{37}{subsection.2.11.3}%
+\contentsline {section}{\numberline {2.12}โค้ดคำนวณสำหรับการเรียนรู้}{38}{section.2.12}%
+\contentsline {section}{\numberline {2.13}แบบฝึกหัดท้ายบท}{39}{section.2.13}%
+\contentsline {subsection}{\numberline {2.13.1}คำถามอภิปรายเชื่อมบทถัดไป}{40}{subsection.2.13.1}%
+\contentsline {section}{\numberline {2.14}แนวคำตอบและสรุปมโนทัศน์}{40}{section.2.14}%
+\contentsline {subsection}{\numberline {2.14.1}สิ่งที่ควรจดจำ}{41}{subsection.2.14.1}%
+\contentsline {section}{\numberline {2.15}เอกสารอ้างอิงและที่มาของภาพ}{41}{section.2.15}%
+\contentsline {subsection}{\numberline {2.15.1}แนวทางอ่านต่อ}{42}{subsection.2.15.1}%
+\contentsline {subsection}{\numberline {2.15.2}เอกสารรายวิชาที่ใช้กำหนดขอบเขต}{42}{subsection.2.15.2}%
+\contentsline {subsection}{\numberline {2.15.3}ภาพและสถานะข้อมูล}{42}{subsection.2.15.3}%
+\contentsline {chapter}{\numberline {3}การกักขังเชิงควอนตัมและมิติของวัสดุนาโน}{43}{chapter.3}%
+\contentsline {subsection}{\numberline {3.0.1}แนวคิดหลัก}{43}{subsection.3.0.1}%
+\contentsline {section}{\numberline {3.1}แผนการเรียนรู้และขอบเขต}{43}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}จุดประสงค์การเรียนรู้}{44}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}สมมติฐานหลัก}{44}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}มิติทางเรขาคณิตและมิติทางอิเล็กทรอนิกส์}{45}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}รูปร่างไม่ได้ยืนยันการกักขังเพียงลำพัง}{45}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}กรณีที่ควรแยกให้ชัด}{46}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}จากบ่อหนึ่งมิติสู่กล่องสามมิติ}{46}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}ความเสื่อมของระดับพลังงาน}{46}{subsection.3.3.1}%
+\contentsline {section}{\numberline {3.4}แถบย่อยของบ่อและลวดควอนตัม}{47}{section.3.4}%
+\contentsline {section}{\numberline {3.5}ความหนาแน่นของสถานะและการนับในปริภูมิ k}{48}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}พิสูจน์แบบ 3D}{48}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}พิสูจน์แบบ 2D}{48}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}พิสูจน์แบบ 1D}{49}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}สูตรและกราฟ DOS สำหรับมิติต่างกัน}{49}{section.3.6}%
+\contentsline {section}{\numberline {3.7}การอ่านขอบแถบและการใช้หน่วย}{50}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}จุดสูงมากใน 1D ไม่ได้ให้จำนวนสถานะอนันต์ในช่วงจำกัด}{50}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}กราฟีนเป็นข้อยกเว้นของสมมติฐานพาราโบลา}{50}{subsection.3.7.2}%
+\contentsline {section}{\numberline {3.8}การครองสถานะและการแผ่กว้าง}{51}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}แยกสาเหตุที่กราฟทดลองไม่คม}{51}{subsection.3.8.1}%
+\contentsline {section}{\numberline {3.9}สถานะไม่ต่อเนื่องและน้ำหนักสเปกตรัม}{52}{section.3.9}%
+\contentsline {subsection}{\numberline {3.9.1}การแผ่กว้างกับความเสื่อม}{53}{subsection.3.9.1}%
+\contentsline {section}{\numberline {3.10}เอกซิตอนและผลของขนาด}{53}{section.3.10}%
+\contentsline {subsection}{\numberline {3.10.1}จากพลังงานกักขังสู่พลังงานการเปลี่ยนสถานะ}{53}{subsection.3.10.1}%
+\contentsline {section}{\numberline {3.11}ปฏิบัติการจำลอง DOS}{54}{section.3.11}%
+\contentsline {subsection}{\numberline {3.11.1}ขั้นตอน}{54}{subsection.3.11.1}%
+\contentsline {subsection}{\numberline {3.11.2}คำถามสำหรับรายงาน}{55}{subsection.3.11.2}%
+\contentsline {subsection}{\numberline {3.11.3}การประเมิน 10 คะแนน}{55}{subsection.3.11.3}%
+\contentsline {section}{\numberline {3.12}โค้ดสำหรับสร้างกราฟเปรียบเทียบ}{55}{section.3.12}%
+\contentsline {subsection}{\numberline {3.12.1}การตรวจผลก่อนใช้สอน}{56}{subsection.3.12.1}%
+\contentsline {section}{\numberline {3.13}แบบฝึกหัดท้ายบท}{57}{section.3.13}%
+\contentsline {subsection}{\numberline {3.13.1}งานอภิปราย}{57}{subsection.3.13.1}%
+\contentsline {section}{\numberline {3.14}แนวคำตอบและสรุป}{58}{section.3.14}%
+\contentsline {subsection}{\numberline {3.14.1}สรุปมโนทัศน์}{58}{subsection.3.14.1}%
+\contentsline {section}{\numberline {3.15}เอกสารอ้างอิงและที่มาของภาพ}{59}{section.3.15}%
+\contentsline {subsection}{\numberline {3.15.1}การอ่านต่อ}{59}{subsection.3.15.1}%
+\contentsline {subsection}{\numberline {3.15.2}เอกสารรายวิชา}{60}{subsection.3.15.2}%
+\contentsline {subsection}{\numberline {3.15.3}ที่มาของภาพ}{60}{subsection.3.15.3}%
+\contentsline {chapter}{\numberline {4}โครงสร้างผลึกและวัสดุนาโนคาร์บอน}{61}{chapter.4}%
+\contentsline {subsection}{\numberline {4.0.1}แนวคิดหลัก}{61}{subsection.4.0.1}%
+\contentsline {section}{\numberline {4.1}แผนการเรียนรู้และคำศัพท์}{61}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}ผลลัพธ์การเรียนรู้}{61}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}สัญลักษณ์ที่ใช้}{62}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}แลตทิซ ฐานอะตอม และหน่วยเซลล์}{62}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}ความหนาแน่นมวลจากโครงสร้าง}{63}{subsection.4.2.1}%
+\contentsline {section}{\numberline {4.3}ทิศทางผลึกและดัชนีมิลเลอร์}{64}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}หาดัชนีจากจุดตัดแกน}{64}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}ทิศตั้งฉากกับระนาบ}{65}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}ระยะระหว่างระนาบและการเลี้ยวเบน}{65}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}เชื่อมกับกฎของแบรกก์}{65}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}จุดที่มักเข้าใจผิด}{66}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}พันธะคาร์บอนและโครงสร้างกราฟีน}{66}{section.4.5}%
+\contentsline {section}{\numberline {4.6}จากแผ่นกราฟีนสู่ท่อนาโนคาร์บอน}{67}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}ผนังเดียวและหลายผนัง}{68}{subsection.4.6.1}%
+\contentsline {section}{\numberline {4.7}ไครัลลิตีกับสมบัติอิเล็กทรอนิกส์}{68}{section.4.7}%
+\contentsline {section}{\numberline {4.8}ข้อบกพร่องและความสัมพันธ์กับสมบัติ}{69}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}ขอบเกรนกับผิวภายนอก}{70}{subsection.4.8.1}%
+\contentsline {subsection}{\numberline {4.8.2}หลักฐานที่ใช้แยกสาเหตุ}{70}{subsection.4.8.2}%
+\contentsline {section}{\numberline {4.9}ฟูลเลอรีนและวัสดุสองมิติต่างตระกูล}{70}{section.4.9}%
+\contentsline {subsection}{\numberline {4.9.1}จำนวนชั้นเป็นตัวแปรทางฟิสิกส์}{71}{subsection.4.9.1}%
+\contentsline {section}{\numberline {4.10}ปฏิบัติการแบบจำลองผลึกและ CNT}{71}{section.4.10}%
+\contentsline {subsection}{\numberline {4.10.1}ตอนที่หนึ่ง ระนาบผลึก}{72}{subsection.4.10.1}%
+\contentsline {subsection}{\numberline {4.10.2}ตอนที่สอง เวกเตอร์ไครัล}{72}{subsection.4.10.2}%
+\contentsline {subsection}{\numberline {4.10.3}ตอนที่สาม สรุปข้อจำกัด}{72}{subsection.4.10.3}%
+\contentsline {section}{\numberline {4.11}โค้ดคำนวณระนาบและไครัลลิตี}{73}{section.4.11}%
+\contentsline {subsection}{\numberline {4.11.1}งานต่อยอด}{74}{subsection.4.11.1}%
+\contentsline {section}{\numberline {4.12}แบบฝึกหัดท้ายบท}{74}{section.4.12}%
+\contentsline {subsection}{\numberline {4.12.1}คำถามสำหรับนักศึกษาครู}{75}{subsection.4.12.1}%
+\contentsline {section}{\numberline {4.13}แนวคำตอบและสรุป}{75}{section.4.13}%
+\contentsline {subsection}{\numberline {4.13.1}สรุปมโนทัศน์}{76}{subsection.4.13.1}%
+\contentsline {section}{\numberline {4.14}เอกสารอ้างอิงและที่มาของภาพ}{76}{section.4.14}%
+\contentsline {subsection}{\numberline {4.14.1}เอกสารรายวิชาและภาพ}{77}{subsection.4.14.1}%
+\contentsline {chapter}{\numberline {5}สมบัติทางแสงและพลาสมอนิกส์ระดับนาโน}{79}{chapter.5}%
+\contentsline {subsection}{\numberline {5.0.1}แนวคิดหลัก}{79}{subsection.5.0.1}%
+\contentsline {section}{\numberline {5.1}แผนการเรียนรู้}{79}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}ผลลัพธ์ที่คาดหวัง}{80}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}สัญลักษณ์และหน่วย}{80}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}พลังงานโฟตอนและสีที่สังเกต}{80}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}สีไม่ได้บอกกลไกเพียงอย่างเดียว}{81}{subsection.5.2.1}%
+\contentsline {section}{\numberline {5.3}การดูดกลืนและการเปล่งแสงของควอนตัมดอท}{81}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Stokes shift และประสิทธิภาพการเปล่งแสง}{82}{subsection.5.3.1}%
+\contentsline {section}{\numberline {5.4}พลาสมอนพื้นผิวเฉพาะที่}{83}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}แบบจำลองทรงกลมในขีดจำกัดกึ่งสถิต}{83}{subsection.5.4.1}%
+\contentsline {section}{\numberline {5.5}รูปร่าง การเกาะกลุ่ม และการตรวจวัด}{84}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}สิ่งที่รายงานเพื่อเปรียบเทียบเซนเซอร์}{85}{subsection.5.5.1}%
+\contentsline {section}{\numberline {5.6}จากการส่งผ่านสู่สัมประสิทธิ์การดูดกลืน}{85}{section.5.6}%
+\contentsline {section}{\numberline {5.7}การสร้าง Tauc plot และเลือกแบบจำลอง}{86}{section.5.7}%
+\contentsline {section}{\numberline {5.8}ตรวจความน่าเชื่อถือของค่าช่องว่างทางแสง}{87}{section.5.8}%
+\contentsline {subsection}{\numberline {5.8.1}ขั้นตอนก่อนรายงานผล}{88}{subsection.5.8.1}%
+\contentsline {subsection}{\numberline {5.8.2}ควอนตัมดอทและโลหะนาโนต้องแยกพิจารณา}{88}{subsection.5.8.2}%
+\contentsline {section}{\numberline {5.9}ปฏิบัติการวิเคราะห์ UV--Vis}{89}{section.5.9}%
+\contentsline {subsection}{\numberline {5.9.1}การทดลองทางความคิดที่ต้องทำ}{89}{subsection.5.9.1}%
+\contentsline {subsection}{\numberline {5.9.2}เกณฑ์ประเมิน 10 คะแนน}{90}{subsection.5.9.2}%
+\contentsline {section}{\numberline {5.10}โค้ด Python สำหรับฝึกฟิตข้อมูล}{90}{section.5.10}%
+\contentsline {section}{\numberline {5.11}แบบฝึกหัดท้ายบท}{91}{section.5.11}%
+\contentsline {subsection}{\numberline {5.11.1}คำถามอภิปรายสำหรับนักศึกษาครู}{92}{subsection.5.11.1}%
+\contentsline {section}{\numberline {5.12}แนวคำตอบและสรุป}{92}{section.5.12}%
+\contentsline {subsection}{\numberline {5.12.1}สรุปท้ายบท}{93}{subsection.5.12.1}%
+\contentsline {section}{\numberline {5.13}เอกสารอ้างอิงและที่มาภาพ}{93}{section.5.13}%
+\contentsline {subsection}{\numberline {5.13.1}แหล่งข้อมูลรายวิชาและภาพประกอบ}{94}{subsection.5.13.1}%
+\contentsline {chapter}{\numberline {6}สมบัติทางไฟฟ้า แม่เหล็ก ความร้อน และกลศาสตร์}{95}{chapter.6}%
+\contentsline {subsection}{\numberline {6.0.1}แนวคิดหลัก}{95}{subsection.6.0.1}%
+\contentsline {section}{\numberline {6.1}แผนการเรียนรู้และสัญลักษณ์}{95}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}ผลลัพธ์การเรียนรู้}{96}{subsection.6.1.1}%
+\contentsline {section}{\numberline {6.2}การขนส่งประจุจากแบบแพร่สู่บอลลิสติก}{96}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}ค่าที่วัดจากสองขั้วกับสี่ขั้ว}{97}{subsection.6.2.1}%
+\contentsline {section}{\numberline {6.3}การนำไฟฟ้าเชิงควอนตัมและพลังงานชาร์จ}{98}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}เกาะนำไฟฟ้าและต้นทุนการเพิ่มประจุ}{98}{subsection.6.3.1}%
+\contentsline {section}{\numberline {6.4}เปรียบเทียบพลังงานไฟฟ้ากับความร้อน}{99}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}การวางแผนทดสอบสมมติฐาน}{100}{subsection.6.4.1}%
+\contentsline {section}{\numberline {6.5}แม่เหล็กโดเมนเดียวและเวลาคลายตัว}{100}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}นิยามอุณหภูมิบล็อกในแบบจำลอง}{100}{subsection.6.5.1}%
+\contentsline {section}{\numberline {6.6}ตัวอย่างแม่เหล็กและการแปลผล ferrofluid}{101}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Néel และ Brownian relaxation ต่างกัน}{101}{subsection.6.6.1}%
+\contentsline {section}{\numberline {6.7}การนำความร้อนและความต้านทานรอยต่อ}{102}{section.6.7}%
+\contentsline {section}{\numberline {6.8}การถ่ายเทความร้อนและจุดหลอมเหลว}{103}{section.6.8}%
+\contentsline {subsection}{\numberline {6.8.1}จุดหลอมเหลวกับพลังงานผิว}{104}{subsection.6.8.1}%
+\contentsline {section}{\numberline {6.9}ความแข็งแรง ความแข็ง และขนาดเกรน}{104}{section.6.9}%
+\contentsline {section}{\numberline {6.10}ปฏิบัติการและการประเมินหลักฐาน}{106}{section.6.10}%
+\contentsline {subsection}{\numberline {6.10.1}แนวทางแปลผล}{106}{subsection.6.10.1}%
+\contentsline {subsection}{\numberline {6.10.2}เกณฑ์ประเมินกิจกรรม 10 คะแนน}{107}{subsection.6.10.2}%
+\contentsline {section}{\numberline {6.11}โค้ดคำนวณสเกลพลังงานและเวลา}{107}{section.6.11}%
+\contentsline {section}{\numberline {6.12}แบบฝึกหัดท้ายบท}{108}{section.6.12}%
+\contentsline {subsection}{\numberline {6.12.1}คำถามอภิปราย}{109}{subsection.6.12.1}%
+\contentsline {section}{\numberline {6.13}แนวคำตอบและสรุป}{109}{section.6.13}%
+\contentsline {subsection}{\numberline {6.13.1}สรุปท้ายบท}{110}{subsection.6.13.1}%
+\contentsline {section}{\numberline {6.14}เอกสารอ้างอิงและที่มาภาพ}{110}{section.6.14}%
+\contentsline {chapter}{\numberline {7}การประดิษฐ์เชิงกายภาพและการเคลือบฟิล์มบาง}{113}{chapter.7}%
+\contentsline {subsection}{\numberline {7.0.1}แนวคิดหลัก}{113}{subsection.7.0.1}%
+\contentsline {section}{\numberline {7.1}แผนการเรียนรู้}{113}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}สัญลักษณ์ที่ใช้}{114}{subsection.7.1.1}%
+\contentsline {section}{\numberline {7.2}การขึ้นรูปและการสะสมจากไอ}{114}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}การระเหยด้วยความร้อนและลำอิเล็กตรอน}{115}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}ข้อจำกัดขององค์ประกอบ}{115}{subsection.7.2.2}%
+\contentsline {section}{\numberline {7.3}สุญญากาศและระยะวิถีอิสระเฉลี่ย}{116}{section.7.3}%
+\contentsline {section}{\numberline {7.4}หลักการ sputtering และ magnetron}{117}{section.7.4}%
+\contentsline {section}{\numberline {7.5}RF และการสปัตเตอร์แบบไวปฏิกิริยา}{118}{section.7.5}%
+\contentsline {subsection}{\numberline {7.5.1}Reactive sputtering และ target poisoning}{118}{subsection.7.5.1}%
+\contentsline {section}{\numberline {7.6}การเกิดนิวเคลียสและการเติบโตของฟิล์ม}{119}{section.7.6}%
+\contentsline {subsection}{\numberline {7.6.1}ตัวแปรที่ควรแยก}{120}{subsection.7.6.1}%
+\contentsline {section}{\numberline {7.7}อัตราสะสมและการวัดความหนา}{120}{section.7.7}%
+\contentsline {subsection}{\numberline {7.7.1}QCM และการแปลงมวลเป็นความหนา}{120}{subsection.7.7.1}%
+\contentsline {section}{\numberline {7.8}ความสม่ำเสมอและการออกแบบการสำรวจ}{121}{section.7.8}%
+\contentsline {subsection}{\numberline {7.8.1}เปลี่ยนทีละปัจจัยและผลร่วม}{122}{subsection.7.8.1}%
+\contentsline {section}{\numberline {7.9}ปฏิบัติการสำรวจ Reactive RF Magnetron Sputtering}{123}{section.7.9}%
+\contentsline {subsection}{\numberline {7.9.1}ข้อมูลที่ต้องบันทึก}{123}{subsection.7.9.1}%
+\contentsline {subsection}{\numberline {7.9.2}คำถามวิเคราะห์}{123}{subsection.7.9.2}%
+\contentsline {subsection}{\numberline {7.9.3}เกณฑ์ประเมิน 10 คะแนน}{124}{subsection.7.9.3}%
+\contentsline {section}{\numberline {7.10}โค้ดตรวจการคำนวณ}{124}{section.7.10}%
+\contentsline {section}{\numberline {7.11}แบบฝึกหัดท้ายบท}{125}{section.7.11}%
+\contentsline {subsection}{\numberline {7.11.1}คำถามสำหรับนักศึกษาครู}{126}{subsection.7.11.1}%
+\contentsline {section}{\numberline {7.12}แนวคำตอบและสรุป}{126}{section.7.12}%
+\contentsline {subsection}{\numberline {7.12.1}สรุปท้ายบท}{127}{subsection.7.12.1}%
+\contentsline {section}{\numberline {7.13}เอกสารอ้างอิงและที่มาภาพ}{127}{section.7.13}%
+\contentsline {subsection}{\numberline {7.13.1}แหล่งรายวิชาและภาพ}{128}{subsection.7.13.1}%
+\contentsline {chapter}{\numberline {8}การสังเคราะห์แบบล่างขึ้นบนและเคมีเชิงฟิสิกส์}{129}{chapter.8}%
+\contentsline {subsection}{\numberline {8.0.1}แนวคิดหลัก}{129}{subsection.8.0.1}%
+\contentsline {section}{\numberline {8.1}แผนการเรียนรู้}{129}{section.8.1}%
+\contentsline {subsection}{\numberline {8.1.1}พื้นฐานและสัญลักษณ์}{130}{subsection.8.1.1}%
+\contentsline {section}{\numberline {8.2}พลังงานการเกิดนิวเคลียส}{130}{section.8.2}%
+\contentsline {section}{\numberline {8.3}แรงขับและข้อจำกัดของแบบจำลอง}{132}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}เชื่อมกับสภาวะอิ่มตัวยิ่งยวด}{132}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}การเกิดนิวเคลียสบนผิว}{132}{subsection.8.3.2}%
+\contentsline {subsection}{\numberline {8.3.3}เมื่อใดควรระวังการใช้ทฤษฎีคลาสสิก}{133}{subsection.8.3.3}%
+\contentsline {section}{\numberline {8.4}การเกิดและการเติบโตตามเวลา}{133}{section.8.4}%
+\contentsline {subsection}{\numberline {8.4.1}แบบจำลองการเติบโตที่จำกัดด้วยการแพร่}{134}{subsection.8.4.1}%
+\contentsline {section}{\numberline {8.5}การเปลี่ยนขนาดและการรวมตัว}{134}{section.8.5}%
+\contentsline {subsection}{\numberline {8.5.1}สารเคลือบผิวและเสถียรภาพ}{135}{subsection.8.5.1}%
+\contentsline {subsection}{\numberline {8.5.2}คำถามเชื่อมกับการวัด}{135}{subsection.8.5.2}%
+\contentsline {section}{\numberline {8.6}เปรียบเทียบวิธีสังเคราะห์}{135}{section.8.6}%
+\contentsline {subsection}{\numberline {8.6.1}การตกสะกอนและกรณี ZnO}{136}{subsection.8.6.1}%
+\contentsline {subsection}{\numberline {8.6.2}โซล--เจล}{136}{subsection.8.6.2}%
+\contentsline {subsection}{\numberline {8.6.3}การเลือกวิธีตามเป้าหมาย}{136}{subsection.8.6.3}%
+\contentsline {section}{\numberline {8.7}CVD กับการขนส่งและปฏิกิริยา}{137}{section.8.7}%
+\contentsline {section}{\numberline {8.8}สารสกัดพืชและหลักฐานของผลิตภัณฑ์}{138}{section.8.8}%
+\contentsline {subsection}{\numberline {8.8.1}กรณีศึกษาจากงานวิจัย}{138}{subsection.8.8.1}%
+\contentsline {subsection}{\numberline {8.8.2}ความทำซ้ำได้และคำว่า green}{139}{subsection.8.8.2}%
+\contentsline {section}{\numberline {8.9}ขนาดที่วัดขึ้นกับวิธีวัด}{139}{section.8.9}%
+\contentsline {section}{\numberline {8.10}กิจกรรมข้อมูลและการตรวจคำนวณ}{140}{section.8.10}%
+\contentsline {subsection}{\numberline {8.10.1}โจทย์ตัดสินใจ}{141}{subsection.8.10.1}%
+\contentsline {subsection}{\numberline {8.10.2}โค้ดตรวจตัวอย่างด้วย Python}{141}{subsection.8.10.2}%
+\contentsline {section}{\numberline {8.11}แบบฝึกหัดท้ายบท}{142}{section.8.11}%
+\contentsline {subsection}{\numberline {8.11.1}คำถามสำหรับนักศึกษาครู}{142}{subsection.8.11.1}%
+\contentsline {section}{\numberline {8.12}แนวคำตอบและสรุป}{143}{section.8.12}%
+\contentsline {subsection}{\numberline {8.12.1}สรุปท้ายบท}{143}{subsection.8.12.1}%
+\contentsline {section}{\numberline {8.13}เอกสารอ้างอิงและที่มาภาพ}{144}{section.8.13}%
+\contentsline {subsection}{\numberline {8.13.1}ที่มาของโครงบทและภาพประกอบ}{144}{subsection.8.13.1}%
+\contentsline {chapter}{\numberline {9}การเลี้ยวเบนรังสีเอกซ์และการวิเคราะห์โครงสร้างผลึก}{145}{chapter.9}%
+\contentsline {subsection}{\numberline {9.0.1}แนวคิดหลัก}{145}{subsection.9.0.1}%
+\contentsline {section}{\numberline {9.1}แผนการเรียนรู้}{145}{section.9.1}%
+\contentsline {subsection}{\numberline {9.1.1}สัญลักษณ์และข้อตกลง}{146}{subsection.9.1.1}%
+\contentsline {section}{\numberline {9.2}กฎแบรกก์และแกนมุม}{146}{section.9.2}%
+\contentsline {section}{\numberline {9.3}ระนาบผลึกและการระบุเฟส}{148}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}โครงสร้างกำหนดความเข้มด้วย}{148}{subsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.3.2}แนวทางตรวจเฟส}{149}{subsection.9.3.2}%
+\contentsline {section}{\numberline {9.4}อ่านรูปแบบและความกว้างพีก}{149}{section.9.4}%
+\contentsline {section}{\numberline {9.5}การแก้ผลของเครื่องมือ}{150}{section.9.5}%
+\contentsline {section}{\numberline {9.6}สมการ Scherrer และขนาดโดเมน}{151}{section.9.6}%
+\contentsline {section}{\numberline {9.7}ความเครียดและความไม่แน่นอน}{152}{section.9.7}%
+\contentsline {subsection}{\numberline {9.7.1}แบบจำลอง Williamson--Hall อย่างง่าย}{152}{subsection.9.7.1}%
+\contentsline {subsection}{\numberline {9.7.2}การแพร่ความไม่แน่นอน}{153}{subsection.9.7.2}%
+\contentsline {section}{\numberline {9.8}กิจกรรมฟิตสามพีก}{153}{section.9.8}%
+\contentsline {subsection}{\numberline {9.8.1}แผนกิจกรรม 120 นาที}{154}{subsection.9.8.1}%
+\contentsline {section}{\numberline {9.9}โค้ดวิเคราะห์และรายการที่ต้องรายงาน}{155}{section.9.9}%
+\contentsline {subsection}{\numberline {9.9.1}ข้อมูลขั้นต่ำในรายงาน}{156}{subsection.9.9.1}%
+\contentsline {section}{\numberline {9.10}แบบฝึกหัดและแนวคำตอบ}{156}{section.9.10}%
+\contentsline {section}{\numberline {9.11}สรุปและเอกสารอ้างอิง}{157}{section.9.11}%
+\contentsline {subsection}{\numberline {9.11.1}เอกสารอ้างอิง}{157}{subsection.9.11.1}%
+\contentsline {subsection}{\numberline {9.11.2}ที่มาภาพและชุดข้อมูล}{158}{subsection.9.11.2}%
+\contentsline {chapter}{\numberline {10}กล้องจุลทรรศน์อิเล็กตรอนและหัววัดระดับนาโน}{159}{chapter.10}%
+\contentsline {subsection}{\numberline {10.0.1}แนวคิดหลัก}{159}{subsection.10.0.1}%
+\contentsline {section}{\numberline {10.1}แผนการเรียนรู้}{159}{section.10.1}%
+\contentsline {subsection}{\numberline {10.1.1}สัญลักษณ์ที่ใช้}{160}{subsection.10.1.1}%
+\contentsline {section}{\numberline {10.2}SEM และ TEM วัดสัญญาณใด}{160}{section.10.2}%
+\contentsline {section}{\numberline {10.3}STM และ AFM}{162}{section.10.3}%
+\contentsline {subsection}{\numberline {10.3.1}AFM วัดปฏิสัมพันธ์กับผิว}{162}{subsection.10.3.1}%
+\contentsline {section}{\numberline {10.4}กำลังขยาย ความละเอียด และสเกล}{163}{section.10.4}%
+\contentsline {subsection}{\numberline {10.4.1}แนวทางก่อนวัด}{164}{subsection.10.4.1}%
+\contentsline {section}{\numberline {10.5}นิยามขนาดและการแบ่งขอบ}{164}{section.10.5}%
+\contentsline {section}{\numberline {10.6}การสุ่มและสถิติการกระจายขนาด}{165}{section.10.6}%
+\contentsline {section}{\numberline {10.7}ข้อจำกัดของหัววัด AFM}{166}{section.10.7}%
+\contentsline {subsection}{\numberline {10.7.1}เหตุใดความสูงมักเหมาะกับการวัดอนุภาค}{167}{subsection.10.7.1}%
+\contentsline {section}{\numberline {10.8}ความขรุขระและการปรับระดับ}{168}{section.10.8}%
+\contentsline {section}{\numberline {10.9}ขั้นตอน ImageJ และกิจกรรม}{169}{section.10.9}%
+\contentsline {subsection}{\numberline {10.9.1}ปฏิบัติการ 120 นาที}{169}{subsection.10.9.1}%
+\contentsline {subsection}{\numberline {10.9.2}คำถามอภิปราย}{170}{subsection.10.9.2}%
+\contentsline {section}{\numberline {10.10}โค้ดฝึกวัดพื้นที่และความขรุขระ}{170}{section.10.10}%
+\contentsline {subsection}{\numberline {10.10.1}การใช้กับข้อมูลจริง}{171}{subsection.10.10.1}%
+\contentsline {section}{\numberline {10.11}แบบฝึกหัดและแนวคำตอบ}{171}{section.10.11}%
+\contentsline {section}{\numberline {10.12}สรุปและเอกสารอ้างอิง}{173}{section.10.12}%
+\contentsline {subsection}{\numberline {10.12.1}ที่มาของภาพและกิจกรรม}{173}{subsection.10.12.1}%
+\contentsline {chapter}{\numberline {11}การประยุกต์ใช้ด้านพลังงานและการเร่งปฏิกิริยาด้วยแสง}{175}{chapter.11}%
+\contentsline {subsection}{\numberline {11.0.1}แนวคิดหลัก}{175}{subsection.11.0.1}%
+\contentsline {section}{\numberline {11.1}แผนการเรียนรู้}{175}{section.11.1}%
+\contentsline {subsection}{\numberline {11.1.1}เมื่อเรียนจบบท นักศึกษาควรทำได้}{176}{subsection.11.1.1}%
+\contentsline {subsection}{\numberline {11.1.2}สัญลักษณ์และหน่วย}{176}{subsection.11.1.2}%
+\contentsline {section}{\numberline {11.2}โครงสร้างนาโนกับการแปลงพลังงาน}{176}{section.11.2}%
+\contentsline {subsection}{\numberline {11.2.1}ลำดับกระบวนการที่ต้องตรวจ}{177}{subsection.11.2.1}%
+\contentsline {section}{\numberline {11.3}กลไกของเซลล์แสงอาทิตย์ชนิดสีย้อมไวแสง}{178}{section.11.3}%
+\contentsline {section}{\numberline {11.4}กราฟกระแสและแรงดันกับกำลังสูงสุด}{179}{section.11.4}%
+\contentsline {section}{\numberline {11.5}ประสิทธิภาพและความน่าเชื่อถือของการวัด}{180}{section.11.5}%
+\contentsline {section}{\numberline {11.6}เพอรอฟสไกต์และการกักเก็บพลังงาน}{181}{section.11.6}%
+\contentsline {section}{\numberline {11.7}การเร่งปฏิกิริยาด้วยแสงในสารกึ่งตัวนำ}{182}{section.11.7}%
+\contentsline {section}{\numberline {11.8}การออกแบบชุดควบคุมและอ่านผลการลดสี}{183}{section.11.8}%
+\contentsline {section}{\numberline {11.9}จลนพลศาสตร์ปรากฏและข้อจำกัดของการฟิต}{185}{section.11.9}%
+\contentsline {section}{\numberline {11.10}ปฏิบัติการและการออกแบบสื่อการเรียนรู้}{186}{section.11.10}%
+\contentsline {subsection}{\numberline {11.10.1}โค้ดตรวจการคำนวณจากข้อมูลสมมติ}{186}{subsection.11.10.1}%
+\contentsline {subsection}{\numberline {11.10.2}แนวทางประเมิน 10 คะแนน}{187}{subsection.11.10.2}%
+\contentsline {section}{\numberline {11.11}แบบฝึกหัดและแนวคำตอบ}{187}{section.11.11}%
+\contentsline {section}{\numberline {11.12}สรุปและเอกสารอ้างอิง}{188}{section.11.12}%
+\contentsline {chapter}{\numberline {12}เซนเซอร์นาโน การเกษตรอัจฉริยะและสิ่งแวดล้อม}{191}{chapter.12}%
+\contentsline {subsection}{\numberline {12.0.1}แนวคิดหลัก}{191}{subsection.12.0.1}%
+\contentsline {section}{\numberline {12.1}แผนการเรียนรู้}{191}{section.12.1}%
+\contentsline {subsection}{\numberline {12.1.1}สัญลักษณ์}{192}{subsection.12.1.1}%
+\contentsline {section}{\numberline {12.2}จากปฏิสัมพันธ์ที่ผิวสู่สัญญาณ}{192}{section.12.2}%
+\contentsline {section}{\numberline {12.3}นิยามการตอบสนองและพลวัต}{194}{section.12.3}%
+\contentsline {section}{\numberline {12.4}การสอบเทียบและช่วงใช้งาน}{195}{section.12.4}%
+\contentsline {section}{\numberline {12.5}ขีดจำกัดการตรวจพบและการตรวจสอบคุณภาพ}{196}{section.12.5}%
+\contentsline {section}{\numberline {12.6}การใช้ในเกษตรและสิ่งแวดล้อมท้องถิ่น}{197}{section.12.6}%
+\contentsline {section}{\numberline {12.7}มุมสัมผัสและสมการของ Young}{198}{section.12.7}%
+\contentsline {section}{\numberline {12.8}ผิวขรุขระและปรากฏการณ์ใบบัว}{199}{section.12.8}%
+\contentsline {section}{\numberline {12.9}ฮิสเทอรีซิสและการทำความสะอาดตัวเอง}{201}{section.12.9}%
+\contentsline {section}{\numberline {12.10}ปฏิบัติการหยดน้ำและกิจกรรมสอบเทียบ}{202}{section.12.10}%
+\contentsline {subsection}{\numberline {12.10.1}โค้ดตรวจการสอบเทียบจากข้อมูลสมมติ}{202}{subsection.12.10.1}%
+\contentsline {section}{\numberline {12.11}งานวิจัยของชีวะ ทัศนาที่เชื่อมโยงกับบทเรียน}{203}{section.12.11}%
+\contentsline {subsection}{\numberline {12.11.1}1. เครื่องมือวิเคราะห์ธาตุอาหารในดินด้วยการตรวจจับสี [9]}{203}{subsection.12.11.1}%
+\contentsline {subsection}{\numberline {12.11.2}2. ดัชนีหักเหของสารละลายโซเดียมคลอไรด์ [10]}{203}{subsection.12.11.2}%
+\contentsline {subsection}{\numberline {12.11.3}3. ออกซิเจนละลายในน้ำด้วยชุดทดสอบสมาร์ทโฟน [11]}{204}{subsection.12.11.3}%
+\contentsline {subsection}{\numberline {12.11.4}4. ชุดวัด pH ดินและการชดเชยด้วย AI [12]}{204}{subsection.12.11.4}%
+\contentsline {section}{\numberline {12.12}กรณีศึกษา ตัวแปรควบคุมในการวัดดัชนีหักเห}{204}{section.12.12}%
+\contentsline {subsection}{\numberline {12.12.1}ฟิสิกส์ที่ใช้ตีความ}{204}{subsection.12.12.1}%
+\contentsline {subsection}{\numberline {12.12.2}ตัวอย่างคำนวณเพื่อการเรียนรู้ --- ไม่ใช่ผลทดลองของบทความ}{205}{subsection.12.12.2}%
+\contentsline {subsection}{\numberline {12.12.3}ขอบเขตการนำไปใช้}{205}{subsection.12.12.3}%
+\contentsline {section}{\numberline {12.13}กิจกรรมต่อยอด ออกแบบชุดวัดสีที่ตรวจสอบได้}{205}{section.12.13}%
+\contentsline {subsection}{\numberline {12.13.1}ขั้นตอนและหลักฐานที่ต้องส่ง}{206}{subsection.12.13.1}%
+\contentsline {subsection}{\numberline {12.13.2}คำถามอภิปรายพร้อมแนวตอบ}{206}{subsection.12.13.2}%
+\contentsline {section}{\numberline {12.14}แบบฝึกหัดและแนวคำตอบ}{207}{section.12.14}%
+\contentsline {section}{\numberline {12.15}สรุปและเอกสารอ้างอิง}{208}{section.12.15}%
+\contentsline {section}{\numberline {12.16}แหล่งอ้างอิงเพิ่มเติม งานของชีวะ ทัศนา}{209}{section.12.16}%
+\contentsline {subsection}{\numberline {12.16.1}ขอบเขตการตรวจสอบแหล่งข้อมูล}{210}{subsection.12.16.1}%
+\contentsline {chapter}{\numberline {13}ความปลอดภัย จริยธรรม และการประเมินความเสี่ยงทางนาโนเทคโนโลยี}{211}{chapter.13}%
+\contentsline {subsection}{\numberline {13.0.1}แนวคิดหลัก}{211}{subsection.13.0.1}%
+\contentsline {section}{\numberline {13.1}แผนการเรียนรู้}{211}{section.13.1}%
+\contentsline {subsection}{\numberline {13.1.1}ผลลัพธ์การเรียนรู้ประจำบท}{212}{subsection.13.1.1}%
+\contentsline {subsection}{\numberline {13.1.2}พื้นฐานและคำศัพท์}{212}{subsection.13.1.2}%
+\contentsline {subsection}{\numberline {13.1.3}แผนกิจกรรมที่เสนอ 4 ชั่วโมง}{212}{subsection.13.1.3}%
+\contentsline {section}{\numberline {13.2}สมบัตินาโนและการประเมินอันตราย}{213}{section.13.2}%
+\contentsline {subsection}{\numberline {13.2.1}ตัวอย่างที่ 13.1}{213}{subsection.13.2.1}%
+\contentsline {section}{\numberline {13.3}เส้นทางรับสัมผัสและปริมาณที่เกี่ยวข้อง}{214}{section.13.3}%
+\contentsline {subsection}{\numberline {13.3.1}แบบจำลองปริมาณรับเข้าสู่ระบบหายใจ}{214}{subsection.13.3.1}%
+\contentsline {subsection}{\numberline {13.3.2}ตัวอย่างที่ 13.2 ข้อมูลสมมติ}{215}{subsection.13.3.2}%
+\contentsline {subsection}{\numberline {13.3.3}ขนาดที่เครื่องมือต่างชนิดรายงาน}{215}{subsection.13.3.3}%
+\contentsline {section}{\numberline {13.4}การควบคุมตามลำดับความสำคัญ}{215}{section.13.4}%
+\contentsline {section}{\numberline {13.5}การตรวจวัดและการตรวจสอบมาตรการ}{216}{section.13.5}%
+\contentsline {subsection}{\numberline {13.5.1}ตัวอย่างที่ 13.3}{217}{subsection.13.5.1}%
+\contentsline {subsection}{\numberline {13.5.2}การออกแบบการตรวจสอบ}{217}{subsection.13.5.2}%
+\contentsline {section}{\numberline {13.6}วัฏจักรชีวิตและความปลอดภัยตั้งแต่การออกแบบ}{217}{section.13.6}%
+\contentsline {subsection}{\numberline {13.6.1}การเปลี่ยนรูปในสิ่งแวดล้อม}{217}{subsection.13.6.1}%
+\contentsline {subsection}{\numberline {13.6.2}การจัดการในห้องปฏิบัติการ}{218}{subsection.13.6.2}%
+\contentsline {section}{\numberline {13.7}จริยธรรมการวิจัยและการสื่อสาร}{218}{section.13.7}%
+\contentsline {subsection}{\numberline {13.7.1}ตัวอย่างการแก้ข้อความกล่าวอ้าง}{219}{subsection.13.7.1}%
+\contentsline {subsection}{\numberline {13.7.2}คำถามเชิงจริยธรรม}{219}{subsection.13.7.2}%
+\contentsline {section}{\numberline {13.8}กรณีศึกษาวัสดุนาโนกับการเกษตร}{220}{section.13.8}%
+\contentsline {subsection}{\numberline {13.8.1}สิ่งที่หลักฐานแต่ละชนิดตอบได้}{220}{subsection.13.8.1}%
+\contentsline {subsection}{\numberline {13.8.2}สถานการณ์อภิปรายสมมติ}{220}{subsection.13.8.2}%
+\contentsline {subsection}{\numberline {13.8.3}ชิ้นงาน}{221}{subsection.13.8.3}%
+\contentsline {section}{\numberline {13.9}กิจกรรมวิเคราะห์ข้อมูลและแบบฝึกหัด}{221}{section.13.9}%
+\contentsline {subsection}{\numberline {13.9.1}กิจกรรมที่หนึ่ง พื้นที่ผิวและหน่วย}{221}{subsection.13.9.1}%
+\contentsline {subsection}{\numberline {13.9.2}กิจกรรมที่สอง ตรวจสัญญาณจำลอง}{221}{subsection.13.9.2}%
+\contentsline {subsection}{\numberline {13.9.3}กิจกรรมที่สาม ทบทวนแผนทำงาน}{221}{subsection.13.9.3}%
+\contentsline {subsection}{\numberline {13.9.4}แบบฝึกหัดท้ายบท}{221}{subsection.13.9.4}%
+\contentsline {section}{\numberline {13.10}แนวคำตอบและเอกสารอ้างอิง}{222}{section.13.10}%
+\contentsline {subsection}{\numberline {13.10.1}สรุปมโนทัศน์}{222}{subsection.13.10.1}%
+\contentsline {chapter}{รหัสต้นฉบับการจำลองฟิสิกส์ระดับนาโนด้วยภาษาไพทอน}{225}{appendix*.71}%
+\contentsline {section}{\numberline {.1}การคำนวณอัตราส่วนพื้นที่ผิวต่อปริมาตรและสัดส่วนอะตอมที่ผิว (บทที่ 1)}{225}{section.Alph0.1}%
+\contentsline {section}{\numberline {.2}การคำนวณการเลี้ยวเบนรังสีเอกซ์ (XRD) ตามกฎของแบรกก์และสมการเชอร์เรอร์ (บทที่ 9)}{227}{section.Alph0.2}%
+\contentsline {chapter}{ตารางค่าคงที่ฟิสิกส์สากลและสูตรคณิตศาสตร์พื้นฐาน}{229}{appendix*.72}%
+\contentsline {section}{\numberline {.3}ค่าคงที่ทางฟิสิกส์พื้นฐาน (Fundamental Physical Constants)}{229}{section.Alph0.3}%
+\contentsline {section}{\numberline {.4}ปัจจัยการแปลงหน่วยที่ใช้บ่อยในระดับนาโน (Unit Conversions)}{229}{section.Alph0.4}%
+\contentsline {section}{\numberline {.5}สมการแกนกลางทางนาโนฟิสิกส์ (Core Nanophysics Formulations)}{230}{section.Alph0.5}%
+\contentsline {chapter}{ชุดคำสั่งพรอมพ์ปัญญาประดิษฐ์เพื่อการเรียนรู้และวิจัยนาโนฟิสิกส์}{233}{appendix*.75}%
+\contentsline {chapter}{อภิธานศัพท์วิชาการ (Glossary)}{235}{appendix*.76}%
+\contentsline {chapter}{เอกสารอ้างอิงและบรรณานุกรม}{239}{appendix*.77}%
+\contentsline {chapter}{ดัชนีคำค้นและศัพท์วิชาการ (Subject Index)}{243}{section*.78}%

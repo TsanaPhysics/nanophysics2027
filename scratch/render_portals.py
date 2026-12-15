@@ -185,7 +185,7 @@ index_html = f"""<!DOCTYPE html>
           <rect x="26" y="24" width="295" height="24" rx="12" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8"/>
           <text x="173" y="40" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">RBRU OBE COURSE PORTAL • 4014971</text>
           <text x="26" y="78" fill="#ffffff" font-size="23" font-weight="bold" font-family="Sarabun, sans-serif">รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</text>
-          <text x="26" y="103" fill="#94a3b8" font-size="13.5" font-family="Sarabun, sans-serif">Physical Nanotechnology • หลักสูตรครุศาสตรบัณฑิต สาขาวิชาฟิสิกส์ (3 หน่วยกิต 2-2-5)</text>
+          <text x="26" y="103" fill="#94a3b8" font-size="13.5" font-family="Sarabun, sans-serif">Physical Nanotechnology • สาขาวิชาฟิสิกส์ (3 หน่วยกิต 2-2-5)</text>
           <text x="26" y="128" fill="#cbd5e1" font-size="12" font-family="Sarabun, sans-serif">สถาปัตยกรรมการเรียนรู้ตามรูปแบบวิชาวิทยาการคำนวณสำหรับการสอนวิทยาศาสตร์ (6-Tab Standard &amp; 3-Tier Lab)</text>
 
           <!-- Key Equations Pill Strip -->
@@ -281,7 +281,7 @@ index_html = f"""<!DOCTYPE html>
           </div>
           <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
             <div class="text-slate-400">3. หลักสูตรและประเภทของรายวิชา</div>
-            <div class="font-bold text-white mt-0.5">ครุศาสตรบัณฑิต สาขาวิชาฟิสิกส์ (4 ปี) พ.ศ. 2567</div>
+            <div class="font-bold text-white mt-0.5">สาขาวิชาฟิสิกส์ (4 ปี) พ.ศ. 2567</div>
             <div class="text-slate-300">หมวดวิชาเฉพาะ กลุ่มวิชาเอกเลือก (เทคโนโลยีพลังงานและวิทยาการสมัยใหม่)</div>
           </div>
           <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
@@ -821,7 +821,7 @@ index_html = f"""<!DOCTYPE html>
   <footer class="border-t border-slate-800 bg-slate-950 py-6 mt-10">
     <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
       <div>
-        <strong class="text-white">รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology)</strong> • หลักสูตรครุศาสตรบัณฑิต สาขาวิชาฟิสิกส์<br>
+        <strong class="text-white">รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology)</strong> • สาขาวิชาฟิสิกส์<br>
         คณะครุศาสตร์ และคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี • ผู้สอน: ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา
       </div>
       <div class="flex gap-3">

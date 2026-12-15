@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>สัปดาห์ที่ 12 นาโนเซนเซอร์ และนาโนเทคโนโลยีเพื่อการเกษตรและสิ่งแวดล้อม | 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์</title>
   <link rel="stylesheet" href="../assets/css/tailwind.pages.css">
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
@@ -39,6 +40,30 @@
       border-left: 6px solid #00f0ff;
       box-shadow: 0 8px 25px rgba(0, 240, 255, 0.12);
     }
+  
+    @media (max-width: 768px) {
+      header .max-w-7xl.pb-2\.5 {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 8px !important;
+      }
+      header .tab-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      pre {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+    }
+
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
@@ -64,7 +89,7 @@
 
       <div class="flex items-center gap-2">
         <a href="week_11.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs border border-slate-700">◀ สัปดาห์ก่อนหน้า</a>
-        <a href="../Nanoscale_SV_3D_Simulator_4014971.html" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">🎮 เปิด 3D Simulator</a>
+        <a href="../simulations/chapter01_sv_ratio_3d_simulator.html" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow">🎮 เปิด 3D Simulator</a>
         <a href="week_13.html" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs border border-slate-700">สัปดาห์ถัดไป ▶</a>
       </div>
     </div>
@@ -317,7 +342,7 @@ for fs in [1.0, 0.50, 0.25, 0.12, 0.06, 0.03]:
             <a href="../worksheets/lab_01_sv_ratio.html" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
               📄 เปิดใบงานปฏิบัติการ A4 &amp; เฉลย
             </a>
-            <a href="../Nanoscale_SV_3D_Simulator_4014971.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+            <a href="../simulations/chapter01_sv_ratio_3d_simulator.html" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
               🚀 เปิด Lotus Effect Contact Angle (Young / Wenzel / Cassie-Baxter) & Nanosensor Lab เต็มจอ
             </a>
           </div>
@@ -345,7 +370,7 @@ for fs in [1.0, 0.50, 0.25, 0.12, 0.06, 0.03]:
         <!-- Embedded Live 3D Simulator Iframe -->
         <div class="pt-3">
           <div class="text-xs font-bold text-cyan-300 mb-2">🖥️ หน้าต่างห้องปฏิบัติการจำลองเสมือนจริง 3 มิติประจำสัปดาห์ (Embedded Interactive 3D WebGL Lab):</div>
-          <iframe src="../Nanoscale_SV_3D_Simulator_4014971.html" class="w-full h-[540px] rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl"></iframe>
+          <iframe src="../simulations/chapter01_sv_ratio_3d_simulator.html" class="w-full h-[540px] rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl"></iframe>
         </div>
       </div>
     </section>
@@ -617,5 +642,111 @@ for fs in [1.0, 0.50, 0.25, 0.12, 0.06, 0.03]:
       document.getElementById(`q${qIdx}_exp`).classList.remove('hidden');
     }
   </script>
+
+<!-- Universal Smartphone Bottom Navigation Bar (4014971 Physical Nanotechnology) -->
+<style>
+  .np-mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: rgba(10, 18, 34, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
+  }
+  .np-mobile-nav-inner {
+    max-width: 460px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    gap: 4px;
+  }
+  .np-m-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    color: #94a3b8 !important;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 2px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .np-m-item:hover, .np-m-item.active {
+    color: #38bdf8 !important;
+  }
+  .np-m-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin-bottom: 3px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #e2e8f0;
+  }
+  .np-m-item.center-fab .np-m-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    margin-top: -16px;
+    background: linear-gradient(135deg, #06b6d4, #10b981);
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 18px;
+    box-shadow: 0 6px 18px rgba(6, 182, 212, 0.45);
+  }
+  .np-m-item.center-fab {
+    color: #34d399 !important;
+    font-weight: 700;
+  }
+  @media (max-width: 1024px) {
+    .np-mobile-bottom-nav {
+      display: block;
+    }
+    body {
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+</style>
+<nav class="np-mobile-bottom-nav" aria-label="เมนูนำทางบนสมาร์ทโฟน">
+  <div class="np-mobile-nav-inner">
+    <a href="../index.html#home" class="np-m-item">
+      <span class="np-m-icon">🏠</span>
+      <span>หน้าแรก</span>
+    </a>
+    <a href="../index.html#courseware" class="np-m-item">
+      <span class="np-m-icon">📚</span>
+      <span>15 สัปดาห์</span>
+    </a>
+    <a href="../simulations/chapter01_sv_ratio_3d_simulator.html" class="np-m-item center-fab">
+      <span class="np-m-icon">🧊</span>
+      <span>3D Lab</span>
+    </a>
+    <a href="../tqf3.html" class="np-m-item">
+      <span class="np-m-icon">📋</span>
+      <span>มคอ.3 OBE</span>
+    </a>
+    <a href="../index.html#assessments" class="np-m-item">
+      <span class="np-m-icon">📝</span>
+      <span>แบบทดสอบ</span>
+    </a>
+  </div>
+</nav>
+
 </body>
 </html>

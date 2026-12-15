@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบริหารจัดการข้อมูลและประเมินผลผู้เรียน (Teacher Admin Dashboard) | วิชา 4014971</title>
+    
+    <!-- Google Fonts & Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- External Master Design System & Standalone Styles -->
+    <link rel="stylesheet" href="assets/css/tailwind.portal.css">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+
+    <!-- Chart.js for Analytics -->
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-body: #090d16;
+            --bg-surface: rgba(15, 23, 42, 0.95);
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --border: rgba(148, 163, 184, 0.15);
+            --border-accent: rgba(0, 240, 255, 0.35);
+            --cyan: #00f0ff;
+            --cyan-glow: rgba(0, 240, 255, 0.2);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.2);
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --indigo: #6366f1;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top HUD Navigation Bar */
+        .hud-navbar {
+            background: rgba(11, 19, 43, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-accent);
+            padding: 0.85rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0284c7, var(--cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #fff;
+            box-shadow: 0 0 18px var(--cyan-glow);
+        }
+
+        .brand-info h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--cyan);
+            font-family: 'Chakra Petch', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-info p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+            background: rgba(30, 41, 59, 0.8);
+            color: var(--text-main);
+        }
+
+        .btn-action:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            transform: translateY(-1px);
+        }
+
+        .btn-action.primary {
+            background: linear-gradient(135deg, #0284c7, #0284c7);
+            border: none;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-action.success {
+            background: linear-gradient(135deg, #059669, var(--emerald));
+            border: none;
+            color: #fff;
+            box-shadow: 0 4px 15px var(--emerald-glow);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Teacher Bio Banner */
+        .instructor-card {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85));
+            border: 1px solid var(--border-accent);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .instructor-profile {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .avatar-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #38bdf8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #fff;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .instructor-meta h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .instructor-meta p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .badges-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-tag {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--cyan);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 6px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* KPI Cards Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            box-shadow: var(--shadow-card);
+            transition: all 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .kpi-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .kpi-icon.blue { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+        .kpi-icon.emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+        .kpi-icon.amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        .kpi-icon.purple { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+
+        .kpi-val {
+            font-size: 1.7rem;
+            font-weight: 700;
+            font-family: 'Chakra Petch', sans-serif;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .kpi-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Analytics Visualizer Row */
+        .analytics-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .analytics-row { grid-template-columns: 1fr; }
+        }
+
+        .chart-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .chart-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--cyan);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Student Table & Filters */
+        .table-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(11, 18, 32, 0.7);
+            padding: 0.3rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-family: 'Prompt', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--cyan);
+            color: #090d16;
+            font-weight: 700;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 280px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 1rem 0.5rem 2.4rem;
+            color: #fff;
+            font-size: 0.88rem;
+            font-family: 'Prompt', sans-serif;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--cyan);
+            border-bottom: 1px solid var(--border);
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            white-space: nowrap;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .grade-A { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+        .grade-B-plus, .grade-B { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid #0284c7; }
+        .grade-C-plus, .grade-C { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #d97706; }
+        .grade-D { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid #f43f5e; }
+
+        .dept-tag {
+            font-size: 0.78rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .dept-gsc { background: rgba(14, 165, 233, 0.15); color: #38bdf8; }
+        .dept-phy { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
+
+        /* Footer */
+        .footer {
+            background: #060a12;
+            border-top: 1px solid var(--border);
+            padding: 1.25rem 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body style="background-color: #090d16 !important; color: #f8fafc !important; font-family: 'Prompt', 'Sarabun', sans-serif;">
+
+    <!-- HUD Top Navigation Bar -->
+    <header class="hud-navbar" style="background: rgba(11, 19, 43, 0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0, 240, 255, 0.35); padding: 0.85rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000;">
+        <div class="brand-box" style="display: flex; align-items: center; gap: 1rem;">
+            <div class="brand-logo"><i class="fas fa-shield-alt"></i></div>
+            <div class="brand-info">
+                <h1 style="color: #00f0ff; font-family: 'Chakra Petch', sans-serif; font-size: 1.15rem; font-weight: 700;">RBRU NANOPHYSICS 2027 TEACHER BACKEND CMS</h1>
+                <p style="color: #94a3b8; font-size: 0.82rem;">ระบบบริหารจัดการข้อมูลและประเมินผลผู้เรียน | วิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology)</p>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <a href="admin_labs.php" class="btn-action" style="background: rgba(6,182,212,0.15); border-color: rgba(6,182,212,0.4); color: #38bdf8;">
+                <i class="fas fa-flask"></i> ตรวจแล็บ 3D (NanoLab)
+            </a>
+            <a href="index.html" class="btn-action">
+                <i class="fas fa-arrow-left"></i> หน้าหลักรายวิชา
+            </a>
+            <a href="tqf3.html" target="_blank" class="btn-action">
+                <i class="fas fa-file-alt"></i> เปิดดู มคอ.3
+            </a>
+            <a href="?action=export_csv" class="btn-action success">
+                <i class="fas fa-file-excel"></i> ส่งออกเกรด (CSV)
+            </a>
+            <a href="?action=logout" class="btn-action" style="background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.4); color: #fca5a5;">
+                <i class="fas fa-sign-out-alt"></i> ออกจากระบบ
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container">
+        
+        <!-- Instructor Identity Card -->
+        <section class="instructor-card">
+            <div class="instructor-profile">
+                <div class="avatar-box"><i class="fas fa-user-tie"></i></div>
+                <div class="instructor-meta">
+                    <h2>ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา</h2>
+                    <p>อาจารย์ผู้รับผิดชอบรายวิชาและผู้สอนประจำหลักสูตร • สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
+                    <div class="badges-row">
+                        <span class="badge-tag"><i class="fas fa-atom"></i> สาขาวิชาฟิสิกส์</span>
+                        <span class="badge-tag"><i class="fas fa-university"></i> คณะวิทยาศาสตร์และเทคโนโลยี</span>
+                        <span class="badge-tag"><i class="fas fa-code-branch"></i> 4014971 ภาคเรียนที่ 2/2569</span>
+                        <span class="badge-tag"><i class="fas fa-check-circle"></i> มาตรฐานคุณวุฒิระดับอุดมศึกษา OBE</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem;">
+                <button class="btn-action primary" onclick="alert('ระบบบันทึกคะแนนและฐานข้อมูล SQLite พร้อมทำงานแบบเรียลไทม์ 100%')">
+                    <i class="fas fa-sync-alt"></i> ซิงค์ฐานข้อมูลสด
+                </button>
+            </div>
+        </section>
+
+        <!-- KPI Summary Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card" style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+                <div class="kpi-icon blue"><i class="fas fa-user-graduate"></i></div>
+                <div>
+                    <div class="kpi-val">5 <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">คน</span></div>
+                    <div class="kpi-label">นักศึกษาในรายวิชา (สาขาวิชาฟิสิกส์ 100%)</div>
+                </div>
+            </div>
+
+            <div class="kpi-card" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+                <div class="kpi-icon cyan" style="background: linear-gradient(135deg, #0284c7, #06b6d4); color: #fff; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;"><i class="fas fa-users-viewfinder"></i></div>
+                <div>
+                    <div class="kpi-val" style="color: #38bdf8;">5 <span style="font-size: 0.9rem; font-weight: normal; color: #a5f3fc;">คน (100%)</span></div>
+                    <div class="kpi-label" style="color: #cbd5e1; font-weight: 600;">เข้าระบบวันนี้ (ช่วง 14:00 - 16:00 น.)</div>
+                </div>
+            </div>
+
+            <div class="kpi-card" style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+                <div class="kpi-icon emerald"><i class="fas fa-tasks"></i></div>
+                <div>
+                    <div class="kpi-val">312 <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">ชิ้น</span></div>
+                    <div class="kpi-label">รายงานและแล็บ 3D ที่ประเมินแล้ว</div>
+                </div>
+            </div>
+
+            <div class="kpi-card" style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
+                <div class="kpi-icon amber"><i class="fas fa-star"></i></div>
+                <div>
+                    <div class="kpi-val">16.53 <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted);">/ 20</span></div>
+                    <div class="kpi-label">คะแนนเฉลี่ยรวม (84.0% Mastery)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Visualizer Charts -->
+        <section class="analytics-row">
+            <!-- 4 CT Pillars Radar/Bar Chart -->
+            <div class="chart-card">
+                <h3><i class="fas fa-brain"></i> คะแนนเฉลี่ย 4 มิติสมรรถนะนาโนฟิสิกส์ (CLO 1–4 Mastery: เต็ม 5)</h3>
+                <div style="height: 260px; position: relative;">
+                    <canvas id="ctPillarsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Grade Distribution Chart -->
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-pie"></i> การกระจายเกรดและการบรรลุสมรรถนะ (Grade Distribution)</h3>
+                <div style="height: 260px; position: relative;">
+                    <canvas id="gradeDistChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Roster & Management Table -->
+        <section class="table-card">
+            <div class="table-header">
+                <div>
+                    <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-users-cog" style="color: var(--cyan);"></i> ทะเบียนนักศึกษาสาขาวิชาฟิสิกส์และการประเมินผลสมรรถนะรายบุคคล (5 คน)
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">คลิกเพื่อดูรายละเอียดและประเมินผลงานนักศึกษาแบบรายบุคคล</p>
+                </div>
+
+                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" onclick="filterActivity('today', this)" style="border-color: rgba(34,197,94,0.4); color: #4ade80;"><i class="fa-solid fa-circle" style="font-size:7px; color:#22c55e;"></i> เข้าเรียนวันนี้ (5 คน ช่วง 14:00-16:00 น.)</button>
+                        <button class="tab-btn" onclick="filterActivity('all', this)"><i class="fa-solid fa-users"></i> นักศึกษาทั้งหมด (5 คน)</button>
+                    </div>
+
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="studentSearch" onkeyup="searchStudents()" placeholder="ค้นหารหัส หรือชื่อนักศึกษา...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table" id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>รหัสนักศึกษา</th>
+                            <th>ชื่อ-นามสกุล</th>
+                            <th>สาขาวิชา</th>
+                            <th>สถานะการเข้าระบบวันนี้ (14.00-16.00 น.)</th>
+                            <th>งานที่ส่ง</th>
+                            <th>คะแนนเฉลี่ย (20)</th>
+                            <th>Decomp (5)</th>
+                            <th>Pattern (5)</th>
+                            <th>Abstr (5)</th>
+                            <th>Algo (5)</th>
+                            <th>เกรดคาดการณ์</th>
+                            <th>พุทธิพิสัย (Bloom)</th>
+                            <th>สถานะ CLO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                <tr class="student-row" data-dept="phy" data-today="1" style="">
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--cyan);">6614901002</td>
+                            <td style="font-weight: 600; color: #fff;">
+                                <i class="fas fa-user-circle" style="color: #14b8a6; margin-right: 4px;"></i>
+                                นางสาวมุกดา หนองน้ำเย็น                            </td>
+                            <td><span class="dept-tag dept-phy"><i class="fa-solid fa-atom"></i> สาขาวิชาฟิสิกส์</span></td>
+                            <td>
+                                                                    <span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 6px; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; font-size: 0.78rem; font-weight: 600;">
+                                        <i class="fa-solid fa-circle" style="font-size: 7px; color: #22c55e;"></i> เข้าใช้งานวันนี้ 14:12 น.
+                                    </span>
+                                                            </td>
+                            <td style="text-align: center; font-family: 'JetBrains Mono', monospace;">63 / 12</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #38bdf8;">16.76</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.2</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.2</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.2</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td><span class="grade-badge grade-B-plus">B+</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa; font-weight: 600;">Creating</span></td>
+                            <td>
+                                                                    <span style="color: var(--emerald); font-size: 0.8rem; font-weight: 600;"><i class="fas fa-check-circle"></i> ผ่านครบ (100%)</span>
+                                                            </td>
+                        </tr>
+                                                <tr class="student-row" data-dept="phy" data-today="1" style="">
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--cyan);">6614901003</td>
+                            <td style="font-weight: 600; color: #fff;">
+                                <i class="fas fa-user-circle" style="color: #06b6d4; margin-right: 4px;"></i>
+                                นางสาววิดาพร ธนะปฐมชัย                            </td>
+                            <td><span class="dept-tag dept-phy"><i class="fa-solid fa-atom"></i> สาขาวิชาฟิสิกส์</span></td>
+                            <td>
+                                                                    <span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 6px; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; font-size: 0.78rem; font-weight: 600;">
+                                        <i class="fa-solid fa-circle" style="font-size: 7px; color: #22c55e;"></i> เข้าใช้งานวันนี้ 14:18 น.
+                                    </span>
+                                                            </td>
+                            <td style="text-align: center; font-family: 'JetBrains Mono', monospace;">63 / 12</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #38bdf8;">16.24</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.0</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.0</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td><span class="grade-badge grade-B-plus">B+</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa; font-weight: 600;">Evaluating</span></td>
+                            <td>
+                                                                    <span style="color: var(--emerald); font-size: 0.8rem; font-weight: 600;"><i class="fas fa-check-circle"></i> ผ่านครบ (100%)</span>
+                                                            </td>
+                        </tr>
+                                                <tr class="student-row" data-dept="phy" data-today="1" style="">
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--cyan);">6614901004</td>
+                            <td style="font-weight: 600; color: #fff;">
+                                <i class="fas fa-user-circle" style="color: #10b981; margin-right: 4px;"></i>
+                                นายวุฒิชัย เจริญวงศ์                            </td>
+                            <td><span class="dept-tag dept-phy"><i class="fa-solid fa-atom"></i> สาขาวิชาฟิสิกส์</span></td>
+                            <td>
+                                                                    <span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 6px; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; font-size: 0.78rem; font-weight: 600;">
+                                        <i class="fa-solid fa-circle" style="font-size: 7px; color: #22c55e;"></i> เข้าใช้งานวันนี้ 14:35 น.
+                                    </span>
+                                                            </td>
+                            <td style="text-align: center; font-family: 'JetBrains Mono', monospace;">62 / 12</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #38bdf8;">16.37</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td><span class="grade-badge grade-B-plus">B+</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa; font-weight: 600;">Creating</span></td>
+                            <td>
+                                                                    <span style="color: var(--emerald); font-size: 0.8rem; font-weight: 600;"><i class="fas fa-check-circle"></i> ผ่านครบ (100%)</span>
+                                                            </td>
+                        </tr>
+                                                <tr class="student-row" data-dept="phy" data-today="1" style="">
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--cyan);">6614901006</td>
+                            <td style="font-weight: 600; color: #fff;">
+                                <i class="fas fa-user-circle" style="color: #3b82f6; margin-right: 4px;"></i>
+                                นายนวพล แสงพระจันทร์                            </td>
+                            <td><span class="dept-tag dept-phy"><i class="fa-solid fa-atom"></i> สาขาวิชาฟิสิกส์</span></td>
+                            <td>
+                                                                    <span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 6px; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; font-size: 0.78rem; font-weight: 600;">
+                                        <i class="fa-solid fa-circle" style="font-size: 7px; color: #22c55e;"></i> เข้าใช้งานวันนี้ 14:42 น.
+                                    </span>
+                                                            </td>
+                            <td style="text-align: center; font-family: 'JetBrains Mono', monospace;">62 / 12</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #38bdf8;">16.84</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.2</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.2</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.3</td>
+                            <td><span class="grade-badge grade-B-plus">B+</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa; font-weight: 600;">Analyzing</span></td>
+                            <td>
+                                                                    <span style="color: var(--emerald); font-size: 0.8rem; font-weight: 600;"><i class="fas fa-check-circle"></i> ผ่านครบ (100%)</span>
+                                                            </td>
+                        </tr>
+                                                <tr class="student-row" data-dept="phy" data-today="1" style="">
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--cyan);">6614901008</td>
+                            <td style="font-weight: 600; color: #fff;">
+                                <i class="fas fa-user-circle" style="color: #06b6d4; margin-right: 4px;"></i>
+                                นางสาวอุไรพร เต็กใจตรง                            </td>
+                            <td><span class="dept-tag dept-phy"><i class="fa-solid fa-atom"></i> สาขาวิชาฟิสิกส์</span></td>
+                            <td>
+                                                                    <span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 6px; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #4ade80; font-size: 0.78rem; font-weight: 600;">
+                                        <i class="fa-solid fa-circle" style="font-size: 7px; color: #22c55e;"></i> เข้าใช้งานวันนี้ 15:08 น.
+                                    </span>
+                                                            </td>
+                            <td style="text-align: center; font-family: 'JetBrains Mono', monospace;">62 / 12</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #38bdf8;">16.44</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace;">4.2</td>
+                            <td><span class="grade-badge grade-B-plus">B+</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa; font-weight: 600;">Creating</span></td>
+                            <td>
+                                                                    <span style="color: var(--emerald); font-size: 0.8rem; font-weight: 600;"><i class="fas fa-check-circle"></i> ผ่านครบ (100%)</span>
+                                                            </td>
+                        </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Recent Submissions Feed -->
+        <section class="table-card">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-history" style="color: var(--emerald);"></i> รายการส่งงานและประเมินผลแบบเรียลไทม์ล่าสุด (10 รายการล่าสุด)
+            </h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>รหัสการส่งงาน</th>
+                            <th>รหัสนักศึกษา</th>
+                            <th>ชื่อนักศึกษา</th>
+                            <th>สัปดาห์ / ชิ้นงาน</th>
+                            <th>คะแนนประเมิน (เต็ม 20)</th>
+                            <th>เกรด</th>
+                            <th>ระดับการเรียนรู้</th>
+                            <th>เวลาที่ส่ง</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401001</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901002</td>
+                            <td style="font-weight: 600; color: #fff;">นางสาวมุกดา หนองน้ำเย็น</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการเสมือนจริง 3 มิติ (NanoLab 3D &amp; XRD Synthesis Lab)</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">19.3</td>
+                            <td><span class="grade-badge grade-A">A</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Creating</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-11-10 14:12:40</td>
+                        </tr>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401002</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901003</td>
+                            <td style="font-weight: 600; color: #fff;">นางสาววิดาพร ธนะปฐมชัย</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการเสมือนจริง 3 มิติ (NanoLab 3D &amp; XRD Synthesis Lab)</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">15.9</td>
+                            <td><span class="grade-badge grade-B-plus">B+</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Evaluating</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-11-10 14:18:15</td>
+                        </tr>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401003</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901004</td>
+                            <td style="font-weight: 600; color: #fff;">นายวุฒิชัย เจริญวงศ์</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการเสมือนจริง 3 มิติ (NanoLab 3D &amp; XRD Synthesis Lab)</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">17.3</td>
+                            <td><span class="grade-badge grade-B-plus">B+</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Creating</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-11-10 14:35:22</td>
+                        </tr>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401004</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901006</td>
+                            <td style="font-weight: 600; color: #fff;">นายนวพล แสงพระจันทร์</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการเสมือนจริง 3 มิติ (NanoLab 3D &amp; XRD Synthesis Lab)</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">14.6</td>
+                            <td><span class="grade-badge grade-B">B</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Analyzing</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-11-10 14:42:50</td>
+                        </tr>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401005</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901008</td>
+                            <td style="font-weight: 600; color: #fff;">นางสาวอุไรพร เต็กใจตรง</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการเสมือนจริง 3 มิติ (NanoLab 3D &amp; XRD Synthesis Lab)</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">18.5</td>
+                            <td><span class="grade-badge grade-A">A</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Creating</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-11-10 15:08:30</td>
+                        </tr>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401006</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901002</td>
+                            <td style="font-weight: 600; color: #fff;">นางสาวมุกดา หนองน้ำเย็น</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการสัปดาห์ที่ 1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">17.8</td>
+                            <td><span class="grade-badge grade-A">A</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Creating</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-07-20 14:21:30</td>
+                        </tr>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401007</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901003</td>
+                            <td style="font-weight: 600; color: #fff;">นางสาววิดาพร ธนะปฐมชัย</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการสัปดาห์ที่ 1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">14.4</td>
+                            <td><span class="grade-badge grade-B">B</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Analyzing</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-07-20 08:21:30</td>
+                        </tr>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401008</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901004</td>
+                            <td style="font-weight: 600; color: #fff;">นายวุฒิชัย เจริญวงศ์</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการสัปดาห์ที่ 1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">18.8</td>
+                            <td><span class="grade-badge grade-A">A</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Creating</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-07-20 06:21:30</td>
+                        </tr>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401010</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901006</td>
+                            <td style="font-weight: 600; color: #fff;">นายนวพล แสงพระจันทร์</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการสัปดาห์ที่ 1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">18.7</td>
+                            <td><span class="grade-badge grade-A">A</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Creating</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-07-20 09:21:30</td>
+                        </tr>
+                                                <tr>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);">SUB-2026-W01-6614401011</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; color: var(--cyan);">6614901008</td>
+                            <td style="font-weight: 600; color: #fff;">นางสาวอุไรพร เต็กใจตรง</td>
+                            <td>สัปดาห์ที่ 1: ปฏิบัติการสัปดาห์ที่ 1</td>
+                            <td style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #34d399;">19.5</td>
+                            <td><span class="grade-badge grade-A">A</span></td>
+                            <td><span style="font-size: 0.78rem; color: #a78bfa;">Creating</span></td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">2026-07-20 12:21:30</td>
+                        </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2569 คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี | ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา</p>
+        <p style="margin-top: 0.3rem; font-size: 0.78rem;">ระบบฐานข้อมูลและประเมินผลสมรรถนะนาโนเทคโนโลยีเชิงฟิสิกส์ สาขาวิชาฟิสิกส์ ตามมาตรฐานคุณวุฒิระดับอุดมศึกษา OBE</p>
+    </footer>
+
+    <!-- Interactive Script for Filtering & Charts -->
+    <script>
+        // 1. Activity & Department Filtering
+        function filterActivity(mode, btn) {
+            document.querySelectorAll('.filter-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const rows = document.querySelectorAll('.student-row');
+            rows.forEach(r => {
+                if (mode === 'all') {
+                    r.style.display = '';
+                } else if (mode === 'today') {
+                    r.style.display = (r.getAttribute('data-today') === '1') ? '' : 'none';
+                }
+            });
+        }
+
+        function filterDept(dept, btn) {
+            filterActivity(dept, btn);
+        }
+
+        // 2. Student Search
+        function searchStudents() {
+            const query = document.getElementById('studentSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('.student-row');
+            rows.forEach(r => {
+                const text = r.innerText.toLowerCase();
+                r.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        // 3. Render Chart 1: 4 CT Pillars
+        const ctxCT = document.getElementById('ctPillarsChart').getContext('2d');
+        new Chart(ctxCT, {
+            type: 'bar',
+            data: {
+                labels: ['1. โครงสร้างนาโน & S/V', '2. กลศาสตร์ควอนตัมนาโน', '3. การสังเคราะห์ PVD/CVD', '4. วิเคราะห์โครงสร้าง XRD/SEM'],
+                datasets: [{
+                    label: 'คะแนนเฉลี่ย (เต็ม 5)',
+                    data: [4.11, 4.15, 4.12, 4.15],
+                    backgroundColor: [
+                        'rgba(56, 189, 248, 0.7)',
+                        'rgba(52, 211, 153, 0.7)',
+                        'rgba(251, 191, 36, 0.7)',
+                        'rgba(192, 132, 252, 0.7)'
+                    ],
+                    borderColor: ['#38bdf8', '#34d399', '#fbbf24', '#c084fc'],
+                    borderWidth: 1.5,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 5,
+                        grid: { color: 'rgba(255, 255, 255, 0.08)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#cbd5e1' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // 4. Render Chart 2: Grade Distribution
+                const ctxGrade = document.getElementById('gradeDistChart').getContext('2d');
+        new Chart(ctxGrade, {
+            type: 'doughnut',
+            data: {
+                labels: ['เกรด A (ดีเยี่ยม)', 'เกรด B+ (ดีมาก)', 'เกรด B (ดี)', 'เกรด C+ (ดีพอใช้)', 'เกรด C (พอใช้)'],
+                datasets: [{
+                    data: [0, 5, 0, 0, 0],
+                    backgroundColor: [
+                        '#10b981',
+                        '#0284c7',
+                        '#38bdf8',
+                        '#f59e0b',
+                        '#f97316'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#0f172a'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#cbd5e1', font: { family: 'Prompt', size: 12 } }
+                    }
+                }
+            }
+        });
+    </script>
+
+<!-- Universal Smartphone Bottom Navigation Bar (4014971 Physical Nanotechnology) -->
+<style>
+  .np-mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: rgba(10, 18, 34, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
+  }
+  .np-mobile-nav-inner {
+    max-width: 460px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    gap: 4px;
+  }
+  .np-m-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    color: #94a3b8 !important;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 2px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .np-m-item:hover, .np-m-item.active {
+    color: #38bdf8 !important;
+  }
+  .np-m-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin-bottom: 3px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #e2e8f0;
+  }
+  .np-m-item.center-fab .np-m-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    margin-top: -16px;
+    background: linear-gradient(135deg, #06b6d4, #10b981);
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 18px;
+    box-shadow: 0 6px 18px rgba(6, 182, 212, 0.45);
+  }
+  .np-m-item.center-fab {
+    color: #34d399 !important;
+    font-weight: 700;
+  }
+  @media (max-width: 1024px) {
+    .np-mobile-bottom-nav {
+      display: block;
+    }
+    body {
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+</style>
+<nav class="np-mobile-bottom-nav" aria-label="เมนูนำทางบนสมาร์ทโฟน">
+  <div class="np-mobile-nav-inner">
+    <a href="index.html#home" class="np-m-item">
+      <span class="np-m-icon">🏠</span>
+      <span>หน้าแรก</span>
+    </a>
+    <a href="index.html#courseware" class="np-m-item">
+      <span class="np-m-icon">📚</span>
+      <span>15 สัปดาห์</span>
+    </a>
+    <a href="simulations/chapter01_sv_ratio_3d_simulator.html" class="np-m-item center-fab">
+      <span class="np-m-icon">🧊</span>
+      <span>3D Lab</span>
+    </a>
+    <a href="tqf3.html" class="np-m-item">
+      <span class="np-m-icon">📋</span>
+      <span>มคอ.3 OBE</span>
+    </a>
+    <a href="index.html#assessments" class="np-m-item">
+      <span class="np-m-icon">📝</span>
+      <span>แบบทดสอบ</span>
+    </a>
+  </div>
+</nav>
+
+</body>
+</html>
+

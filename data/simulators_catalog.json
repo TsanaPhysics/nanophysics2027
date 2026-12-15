@@ -14,6 +14,13 @@
     "title": "NanoScope 3D: อนุภาคทองคำ LSPR • ท่อนาโนคาร์บอน (n,m) • จุดควอนตัม CdSe/ZnS"
   },
   {
+    "file": "sim08_nanomechanics_3d.html",
+    "path": "simulations/sim08_nanomechanics_3d.html",
+    "prefix": "chapter08",
+    "category": "บทที่ 8: นาโนเมคานิกส์ & AFM (งานวิจัยผู้สอน)",
+    "title": "LAB 08 3D AFM Micro-cantilever, Optical Tweezers & Hertzian Contact Mechanics"
+  },
+  {
     "file": "lab01_sv_ratio.html",
     "path": "simulations/nanolab3d/lab01_sv_ratio.html",
     "prefix": "chapter01",

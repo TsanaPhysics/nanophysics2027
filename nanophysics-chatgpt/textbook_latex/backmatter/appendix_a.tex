@@ -1,0 +1,111 @@
+% =======================================================================
+% ภาคผนวก ก: รหัสต้นฉบับการจำลองฟิสิกส์ระดับนาโนด้วยภาษาไพทอน
+% =======================================================================
+\chapter{รหัสต้นฉบับการจำลองฟิสิกส์ระดับนาโนด้วยภาษาไพทอน}
+\label{app:code}
+
+ภาคผนวกนี้รวบรวมสคริปต์คอมพิวเตอร์ภาษาไพทอน (Python 3) สำหรับการจำลองเชิงตัวเลขและการพล็อตข้อมูลทางนาโนฟิสิกส์ เพื่อให้นักศึกษาและอาจารย์ผู้สอนสามารถนำไปใช้งานในชั้นเรียน การทำโครงงานวิจัย หรือพัฒนาต่อยอดในห้องปฏิบัติการคอมพิวเตอร์
+
+\section{การคำนวณอัตราส่วนพื้นที่ผิวต่อปริมาตรและสัดส่วนอะตอมที่ผิว (บทที่ 1)}
+สคริปต์ต่อไปนี้ใช้คำนวณและพล็อตกราฟเปรียบเทียบสัดส่วนอะตอมบนพื้นผิว ($N_s/N$) และพื้นที่ผิวจำเพาะ ($SSA$) ของอนุภาคทรงกลมทองคำและลูกบาศก์ เมื่อขนาดลดลงจาก $100\text{ nm}$ สู่ $1\text{ nm}$
+
+\begin{lstlisting}[language=Python, caption={การจำลองกฎสเกลพื้นที่ผิวและสัดส่วนอะตอมบนผิว}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+# ค่าคงที่ทางกายภาพของทองคำ (fcc Gold)
+a = 0.408e-9          # ค่าคงที่แลตทิซ (m)
+d_atom = 0.288e-9     # เส้นผ่านศูนย์กลางอะตอม Au (m)
+rho_Au = 19300.0      # ความหนาแน่นทองคำ (kg/m^3)
+t_shell = d_atom      # ความหนาของชั้นผิวหนึ่งชั้นอะตอม
+
+# กำหนดช่วงขนาดอนุภาคจาก 1 nm ถึง 100 nm (สเกลลอการิทึม)
+d = np.logspace(np.log10(1e-9), np.log10(100e-9), 300)
+r = d / 2.0
+
+# 1. การคำนวณสัดส่วนอะตอมบนพื้นผิวตามแบบจำลองเปลือกทรงกลม
+# V_total = (4/3)*pi*r^3, V_core = (4/3)*pi*(r - t_shell)^3
+# F_surface = 1 - (V_core / V_total) = 1 - (1 - t_shell/r)^3
+F_surface = np.where(r > t_shell, 1.0 - (1.0 - t_shell / r)**3, 1.0)
+
+# 2. พื้นที่ผิวจำเพาะต่อมวล (Specific Surface Area: SSA = S / (rho * V) = 6 / (rho * d))
+SSA_m2_per_g = (6.0 / (rho_Au * d)) / 1000.0  # แปลงเป็น m^2/g
+
+# พล็อตผลการจำลอง
+fig, ax1 = plt.subplots(figsize=(8, 5))
+
+color = 'tab:blue'
+ax1.set_xlabel('Particle Diameter (nm)', fontsize=12)
+ax1.set_ylabel('Surface Atom Fraction (%)', color=color, fontsize=12)
+ax1.semilogx(d * 1e9, F_surface * 100, color=color, linewidth=2, label='Surface Fraction')
+ax1.tick_params(axis='y', labelcolor=color)
+ax1.grid(True, which='both', linestyle='--', alpha=0.5)
+
+ax2 = ax1.twinx()
+color = 'tab:red'
+ax2.set_ylabel('Specific Surface Area ($m^2/g$)', color=color, fontsize=12)
+ax2.loglog(d * 1e9, SSA_m2_per_g, color=color, linewidth=2, linestyle='--', label='SSA')
+ax2.tick_params(axis='y', labelcolor=color)
+
+plt.title('Scaling Laws in Nanoparticles: Surface Fraction and SSA vs Diameter', fontsize=13)
+fig.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\section{การคำนวณการเลี้ยวเบนรังสีเอกซ์ (XRD) ตามกฎของแบรกก์และสมการเชอร์เรอร์ (บทที่ 9)}
+สคริปต์สำหรับการสร้างรูปแบบการเลี้ยวเบนรังสีเอกซ์แบบจำลองของโครงสร้างลูกบาศก์กึ่งกลางหน้าร่วมกับการคำนวณการขยายกว้างของพีคจากขนาดผลึกระดับนาโน
+
+\begin{lstlisting}[language=Python, caption={การจำลองสเปกตรัม XRD และสมการเชอร์เรอร์}]
+import numpy as np
+import matplotlib.pyplot as plt
+
+# พารามิเตอร์การทดลอง: รังสีเอกซ์ Cu K-alpha
+wavelength = 0.15406e-9  # 1.5406 Angstrom (m)
+a_lat = 0.408e-9         # ค่าคงที่แลตทิซ (m)
+crystallite_size = 15e-9 # ขนาดผลึก 15 nm
+K = 0.94                 # ค่าคงที่รูปร่างเชอร์เรอร์
+
+# ระนาบดัชนีมิลเลอร์ (h, k, l) ของโครงสร้าง fcc
+planes = [
+    (1, 1, 1),
+    (2, 0, 0),
+    (2, 2, 0),
+    (3, 1, 1),
+    (2, 2, 2)
+]
+
+two_theta_deg = np.linspace(20, 90, 2000)
+two_theta_rad = np.radians(two_theta_deg)
+intensity = np.zeros_like(two_theta_deg)
+
+for (h, k, l) in planes:
+    d_hkl = a_lat / np.sqrt(h**2 + k**2 + l**2)
+    # กฎของแบรกก์: sin(theta) = lambda / (2*d)
+    sin_theta = wavelength / (2.0 * d_hkl)
+    if sin_theta <= 1.0:
+        theta_peak = np.arcsin(sin_theta)
+        two_theta_peak = np.degrees(2.0 * theta_peak)
+        
+        # คำนวณ FWHM (เรเดียน) จากสมการเชอร์เรอร์: beta = K*lambda / (D * cos(theta))
+        beta = (K * wavelength) / (crystallite_size * np.cos(theta_peak))
+        beta_deg = np.degrees(beta)
+        
+        # สร้างพีคแบบเกาส์เซียน (Gaussian Peak)
+        sigma = beta_deg / (2.0 * np.sqrt(2.0 * np.log(2.0)))
+        peak_intensity = (1.0 / (h**2 + k**2 + l**2)**0.5) * 100.0
+        intensity += peak_intensity * np.exp(-((two_theta_deg - two_theta_peak)**2) / (2 * sigma**2))
+
+# เพิ่มสัญญาณรบกวนพื้นหลัง (Background Noise)
+noise = np.random.normal(0, 1.2, size=intensity.shape)
+total_signal = np.clip(intensity + noise + 5.0, 0, None)
+
+plt.figure(figsize=(9, 4.5))
+plt.plot(two_theta_deg, total_signal, color='navy', linewidth=1.2)
+plt.xlabel(r'$2\theta$ (degrees)', fontsize=12)
+plt.ylabel('Diffracted Intensity (a.u.)', fontsize=12)
+plt.title(f'Simulated XRD Pattern of fcc Gold Nanoparticles ($D = {crystallite_size*1e9:.1f}$ nm)', fontsize=13)
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+

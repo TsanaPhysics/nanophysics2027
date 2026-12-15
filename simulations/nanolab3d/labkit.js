@@ -3,7 +3,7 @@
  * ฉาก 3 มิติ • ตารางบันทึกผล • กราฟ + การถดถอยเชิงเส้น + กราฟกำหนดเอง • ผู้ช่วยวิเคราะห์ข้อมูล
  * ทำนายก่อนวัด (POE) • ความยินยอมตาม PDPA • สองภาษา ไทย/อังกฤษ • การเข้าถึง (WCAG 2.2 AA) • โหมดประหยัดพลังงาน
  * พารามิเตอร์รายบุคคลและคะแนนอย่างเป็นทางการมาจากเซิร์ฟเวอร์ (api/lab_params.php, api/lab_submit.php)
- * ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+ * ผู้จัดทำ: ผศ.ดร.ชีวะ ทัศนา สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -321,7 +321,7 @@ export class LabKit {
             ${c.modelNote ? `<h4>${T.model}</h4><p class="lk-note">${L(c.modelNote)}</p>` : ''}
             ${refs ? `<h4>${T.refs}</h4><ol class="lk-refs">${refs}</ol>` : ''}
             <div id="lkParamNote" class="lk-note"></div>
-            <div class="lk-credit">${LANG === 'en' ? 'Developed by Chewa Thassana, Digital Agriculture and Environment Program, Faculty of Science and Technology, Rambhai Barni Rajabhat University' : 'ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี'}</div>
+            <div class="lk-credit">${LANG === 'en' ? 'Developed by Chewa Thassana, Physics Program, Faculty of Science and Technology, Rambhai Barni Rajabhat University' : 'ผู้จัดทำ: ผศ.ดร.ชีวะ ทัศนา สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี'}</div>
           </section>
           <section class="lk-sec" role="tabpanel" id="sec-data" aria-labelledby="tab-data" data-s="data" hidden>
             <p class="lk-note">${T.dataNote(c.minRows)}</p>
@@ -571,11 +571,30 @@ export class LabKit {
     const p = this.payload();
     if (this.rows.length < 2) { toast(T.needRows); this.tab('data'); return; }
     const btn = document.getElementById('lkSend'); btn.disabled = true; btn.textContent = T.sending;
+    const gsRow = (rid, sc) => ({
+      result_id: rid || ('NL-' + Date.now()),
+      student_id: p.student_id, student_name: p.student_name, section: p.section || '',
+      lab_id: p.lab_id, lab_title: p.lab_title, week: p.week, clo: p.clo || '',
+      n_rows: p.rows.length, score_data: sc.data, score_analysis: sc.analysis,
+      score_conclusion: sc.conclusion, score_total: sc.total
+    });
     try {
+      if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) throw new Error('static_host');
       const res = await this._post(p);
       this._showScore(res.score || p.auto_score, !!res.score, T.sent(res.result_id));
       toast(T.sent(res.result_id));
+      if (window.GSheetsDB) window.GSheetsDB.dualSync('LabResults', gsRow(res.result_id, res.score || p.auto_score)).catch(() => {});
     } catch (e) {
+      if (window.GSheetsDB && window.GSheetsDB.getUrl()) {
+        const rid = 'NL-' + Date.now();
+        const gRes = await window.GSheetsDB.insert('LabResults', gsRow(rid, p.auto_score));
+        if (gRes && !gRes.queued) {
+          this._showScore(p.auto_score, false, T.sent(rid));
+          toast(T.sent(rid));
+          btn.disabled = false; btn.textContent = T.send;
+          return;
+        }
+      }
       const box = store.json('nanolab_outbox', []); box.push(p); store.set('nanolab_outbox', JSON.stringify(box));
       this._showScore(p.auto_score, false, T.queued(e.message));
       document.getElementById('lkRetry').hidden = false;

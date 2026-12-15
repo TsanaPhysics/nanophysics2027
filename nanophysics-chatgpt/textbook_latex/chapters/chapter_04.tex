@@ -1,0 +1,595 @@
+% =======================================================================
+% บทที่ 4: โครงสร้างผลึกและวัสดุนาโนคาร์บอน (Crystals and Carbon Nanomaterials)
+% =======================================================================
+\chapter{โครงสร้างผลึกและวัสดุนาโนคาร์บอน}
+\label{ch:chapter_04}
+
+\begin{flushleft}
+\displayfont\large\color{nanoTeal!90!black}\textbf{Crystals and Carbon Nanomaterials}\\
+\displayfont\small\color{nanoSlate!80}แลตทิซผลึก พันธะโคเวเลนต์ sp$^2$ ฟูลเลอรีน C$_{60}$ ท่อนาโนคาร์บอน กราฟีน และดัชนีไครัล
+\end{flushleft}
+\vspace{6pt}
+
+\subsection{แนวคิดหลัก}\label{uxe41uxe19uxe27uxe04uxe14uxe2buxe25uxe01}
+
+รูปร่างระดับนาโนเพียงอย่างเดียวไม่กำหนดสมบัติทั้งหมด การจัดเรียงอะตอม พันธะ สมมาตร
+และจุดบกพร่องล้วนมีส่วน บทนี้เริ่มจากแลตทิซและระนาบผลึก
+แล้วใช้กราฟีน\index{กราฟีน (Graphene)}\index{Graphene}และท่อนาโนคาร์บอน\index{ท่อนาโนคาร์บอน (Carbon Nanotubes)}\index{Carbon Nanotubes}แสดงว่าโครงสร้างเชิงเรขาคณิตสัมพันธ์กับสถานะอิเล็กทรอนิกส์อย่างไร
+
+จัดทำวันที่ 3 พฤศจิกายน พ.ศ. 2569
+
+\section{แผนการเรียนรู้และคำศัพท์}\label{uxe41uxe1cuxe19uxe01uxe32uxe23uxe40uxe23uxe22uxe19uxe23uxe41uxe25uxe30uxe04uxe33uxe28uxe1euxe17}
+
+สอดคล้องกับบทที่ 4 ในร่างรายวิชา และ CLO 1 กับ CLO 2 ใช้บรรยาย 2 ชั่วโมง ปฏิบัติการ 2
+ชั่วโมง และศึกษาด้วยตนเอง โดยเชื่อมความรู้มิติและการกักขังจากบทที่ 3
+เข้ากับโครงสร้างผลึกจริง
+
+\subsection{ผลลัพธ์การเรียนรู้}\label{uxe1cuxe25uxe25uxe1euxe18uxe01uxe32uxe23uxe40uxe23uxe22uxe19uxe23}
+
+1. แยกแลตทิซ ฐานอะตอม หน่วยเซลล์ และโครงสร้างผลึกได้
+
+2. หาดัชนีมิลเลอร์จากจุดตัดแกน และคำนวณระยะระหว่างระนาบของผลึกลูกบาศก์
+
+3. อธิบายฐานสองอะตอมของกราฟีนและความต่างระหว่างระยะพันธะกับค่าคงตัวแลตทิซ
+
+4. คำนวณเส้นผ่านศูนย์กลาง มุมไครัล และจำแนก CNT ตามกฎประมาณพร้อมข้อจำกัด
+
+5. เปรียบเทียบคาร์บอนนาโนกับวัสดุ 2D ต่างตระกูลโดยใช้หลักฐานด้านโครงสร้างและสมบัติ
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1179}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4863}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3537}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{เวลา}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{กิจกรรม}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{หลักฐาน}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+30 นาที & แลตทิซและหน่วยเซลล์ & การนับอะตอม \\
+30 นาที & ระนาบและระยะ d & ตัวอย่างคำนวณ \\
+40 นาที & กราฟีนและ CNT & ตาราง (n,m) \\
+20 นาที & ข้อบกพร่องและวัสดุ 2D & คำอธิบายเชิงเหตุผล \\
+120 นาที & แบบจำลองกระดาษและโค้ด & รูปแบบจำลองและรายงาน \\
+\end{longtable}
+}
+
+\subsection{สัญลักษณ์ที่ใช้}\label{uxe2auxe0duxe25uxe01uxe29uxe13uxe17uxe43uxe0a}
+
+a คือค่าคงตัวแลตทิซ โดยแต่ละตัวอย่างจะระบุว่าเป็นผลึกลูกบาศก์หรือกราฟีน b
+คือระยะพันธะคาร์บอนที่ใกล้ที่สุด d(hkl) คือระยะระหว่างระนาบ Dt คือเส้นผ่านศูนย์กลางท่อ Ch
+คือเวกเตอร์ไครัล และ $\theta$ คือมุมไครัล อย่าใช้ d ของระนาบแทน Dt ของท่อ
+
+ค่ากราฟีนที่ใช้ในการฝึกคือ b $\approx$ 0.142 nm และ a = $\sqrt{}$3 b $\approx$ 0.246 nm
+ค่าเหล่านี้ใช้กับเรขาคณิตอุดมคติ ความเครียด สภาพแวดล้อม
+และวิธีวัดอาจเปลี่ยนค่าที่ได้จากตัวอย่างจริง
+
+\section{แลตทิซ ฐานอะตอม
+และหน่วยเซลล์}\label{uxe41uxe25uxe15uxe17uxe0b-uxe10uxe32uxe19uxe2duxe30uxe15uxe2duxe21-uxe41uxe25uxe30uxe2buxe19uxe27uxe22uxe40uxe0buxe25uxe25}
+
+แลตทิซเป็นเซตของจุดที่มีสภาพแวดล้อมเหมือนกันภายใต้การเลื่อนด้วยเวกเตอร์แลตทิซ
+ฐานอะตอมคือกลุ่มอะตอมที่วางซ้ำ ณ ทุกจุด โครงสร้างผลึกจึงเกิดจากแลตทิซร่วมกับฐาน
+ไม่จำเป็นต้องมีอะตอมเพียงหนึ่งอะตอมต่อจุด
+
+R = u a1 + v a2 + w a3 u,v,w are integers (4.1)
+
+หน่วยเซลล์ปฐมภูมิมีหนึ่งจุดแลตทิซเมื่อรวมส่วนที่แบ่งกับเซลล์ข้างเคียง
+ส่วนเซลล์แบบแผนเลือกให้แสดงสมมาตรชัดเจนและอาจมีหลายจุดแลตทิซ
+จึงไม่ควรนำจำนวนอะตอมที่เห็นในภาพมาใช้โดยไม่คิดส่วนแบ่ง
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 4.1 เซลล์ลูกบาศก์อย่างง่าย SC, BCC และ FCC สำหรับฐานอะตอมเดี่ยว สีทองแสดงตำแหน่งเพิ่มเติมจากมุม วงกลมไม่แสดงขนาดอะตอมจริง}]{images/chapter_04/media/image2.png}
+\caption{เซลล์ลูกบาศก์อย่างง่าย SC, BCC และ FCC สำหรับฐานอะตอมเดี่ยว
+สีทองแสดงตำแหน่งเพิ่มเติมจากมุม วงกลมไม่แสดงขนาดอะตอมจริง}
+\end{figure}
+
+\begin{worked}[ตัวอย่าง 4.1
+นับอะตอมต่อเซลล์แบบแผน]
+SC มีอะตอมมุม 8 อะตอม แต่ละอะตอมแบ่งกับ 8 เซลล์ จึงนับได้ 8$\times$1/8 = 1 อะตอมต่อเซลล์
+
+BCC เพิ่มอะตอมกลางเซลล์อีก 1 จึงมี 2 อะตอมต่อเซลล์ ส่วน FCC เพิ่มตำแหน่งกลางหน้า 6
+หน้า แต่ละตำแหน่งแบ่งกับ 2 เซลล์ จึงมี 8/8 + 6/2 = 4 อะตอมต่อเซลล์
+\end{worked}
+\subsection{ความหนาแน่นมวลจากโครงสร้าง}\label{uxe04uxe27uxe32uxe21uxe2buxe19uxe32uxe41uxe19uxe19uxe21uxe27uxe25uxe08uxe32uxe01uxe42uxe04uxe23uxe07uxe2auxe23uxe32uxe07}
+
+$\rho$ = Z M / (NA Vcell) (4.2)
+
+Z คือจำนวนอะตอมต่อเซลล์เมื่อเป็นธาตุชนิดเดียว M คือมวลโมลาร์ และ NA
+คือค่าคงที่อาโวกาโดร สำหรับสารประกอบต้องรวมมวลตามองค์ประกอบจริง
+การรู้เพียงรูปร่างลูกบาศก์ยังไม่พอระบุ Z หรือชนิดโครงสร้าง
+
+\section{ทิศทางผลึกและดัชนีมิลเลอร์}\label{uxe17uxe28uxe17uxe32uxe07uxe1cuxe25uxe01uxe41uxe25uxe30uxe14uxe0auxe19uxe21uxe25uxe40uxe25uxe2duxe23}
+
+ใช้ [uvw] แทนทิศทาง และ (hkl) แทนชุดระนาบขนานตามดัชนีที่กำหนด ส่วน $\langle$uvw$\rangle$ และ
+\{hkl\} ใช้แทนกลุ่มทิศทางหรือระนาบที่สมมูลกันโดยสมมาตร ต้องไม่สลับวงเล็บเมื่ออ่านเอกสาร
+[1,2]
+
+\subsection{หาดัชนีจากจุดตัดแกน}\label{uxe2buxe32uxe14uxe0auxe19uxe08uxe32uxe01uxe08uxe14uxe15uxe14uxe41uxe01uxe19}
+
+ขั้นที่ 1 เขียนจุดตัดในหน่วย a, b, c ของเซลล์ที่เลือก ขั้นที่ 2 หาส่วนกลับ
+โดยจุดตัดอนันต์ให้ศูนย์ ขั้นที่ 3 กำจัดเศษส่วนเพื่อแสดงอัตราส่วนจำนวนเต็ม
+สำหรับทิศทางระนาบทั่วไปใช้ชุดจำนวนเต็มที่เหมาะสม
+แต่ในการทำดัชนีการเลี้ยวเบนต้องรักษาลำดับ (200), (400) เป็นต้น เพราะระยะ d ต่างกัน
+
+ถ้าระนาบผ่านจุดกำเนิดให้ใช้ระนาบขนานที่ไม่ผ่านจุดกำเนิดในการอ่านจุดตัด
+ส่วนดัชนีลบมักเขียนขีดบนตัวเลข ในข้อความนี้อาจเขียนเครื่องหมายลบอย่างชัดเจน เช่น
+(-1,1,0)
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 4.2 ตัวแทนระนาบ (100), (110) และ (111) ในเซลล์ลูกบาศก์ หน่วยพิกัดเป็นความยาวด้านเซลล์}]{images/chapter_04/media/image3.png}
+\caption{ตัวแทนระนาบ (100), (110) และ (111) ในเซลล์ลูกบาศก์
+หน่วยพิกัดเป็นความยาวด้านเซลล์}
+\end{figure}
+
+\begin{worked}[ตัวอย่าง 4.2 ระนาบขนานแกน
+z]
+จุดตัดแกนเป็น (a, 2b, $\infty$) ให้ส่วนกลับ (1, 1/2, 0) จึงได้แนวระนาบ (210)
+ดัชนีศูนย์หมายถึงระนาบขนานแกนนั้น ไม่ได้หมายความว่าตัดแกนที่ศูนย์
+\end{worked}
+\subsection{ทิศตั้งฉากกับระนาบ}\label{uxe17uxe28uxe15uxe07uxe09uxe32uxe01uxe01uxe1auxe23uxe30uxe19uxe32uxe1a}
+
+สำหรับระบบลูกบาศก์ [hkl] ตั้งฉากกับ (hkl) แต่ไม่ใช่ข้อสรุปทั่วไปของทุกระบบผลึก
+ในระบบอื่นควรใช้เวกเตอร์แลตทิซส่วนกลับเพื่อหาระนาบตั้งฉาก [2]
+
+\section{ระยะระหว่างระนาบและการเลี้ยวเบน}\label{uxe23uxe30uxe22uxe30uxe23uxe30uxe2buxe27uxe32uxe07uxe23uxe30uxe19uxe32uxe1auxe41uxe25uxe30uxe01uxe32uxe23uxe40uxe25uxe22uxe27uxe40uxe1auxe19}
+
+ระยะระหว่างระนาบคือระยะตั้งฉากระหว่างระนาบขนานที่อยู่ติดกัน สำหรับระบบลูกบาศก์ที่มีด้าน a
+ใช้ความสัมพันธ์ต่อไปนี้ การใช้สูตรนี้กับผลึกหกเหลี่ยมหรือกราฟีนโดยตรงจะไม่ถูกต้อง
+
+d(hkl) = a / $\sqrt{}$(h$^2$ + k$^2$ + l$^2$) (4.3)
+
+\begin{worked}[ตัวอย่าง 4.3
+ระยะระนาบของผลึกลูกบาศก์]
+กำหนด a = 0.400 nm ได้ d200 = 0.200 nm, d111 = 0.400/$\sqrt{}$3 $\approx$ 0.231 nm และ
+d220 = 0.400/$\sqrt{}$8 $\approx$ 0.141 nm แม้ (100) และ (200) มีแนวขนานกัน
+แต่ระยะที่ใช้กับดัชนีการเลี้ยวเบนต่างกัน จึงไม่ตัดตัวประกอบร่วมทิ้งโดยอัตโนมัติ
+\end{worked}
+\subsection{เชื่อมกับกฎของแบรกก์\index{กฎของแบรกก์ (Bragg's Law)}\index{Bragg's Law}}\label{uxe40uxe0auxe2duxe21uxe01uxe1auxe01uxe0euxe02uxe2duxe07uxe41uxe1auxe23uxe01uxe01}
+
+2 d sin $\theta$B = q $\lambda$ q = 1, 2, 3, ... (4.4)
+
+$\theta$B คือมุมแบรกก์ระหว่างลำรังสีตกกระทบกับระนาบผลึก ส่วนเครื่อง XRD มักรายงานมุม 2$\theta$B
+สัญลักษณ์ q ในที่นี้หมายถึงลำดับการเลี้ยวเบน เพื่อไม่ให้สับสนกับ n ของท่อนาโน
+กฎนี้ให้เงื่อนไขทางเรขาคณิต
+แต่ความเข้มและการหายไปของพีกยังขึ้นกับฐานอะตอมและตัวประกอบโครงสร้าง
+
+\begin{worked}[ตัวอย่าง 4.4
+คำนวณมุมที่คาดหมาย]
+ให้ $\lambda$ = 0.154 nm และ d200 = 0.200 nm ที่ q = 1 ได้ sin $\theta$B = 0.154/(2$\times$0.200)
+= 0.385 จึงมี $\theta$B $\approx$ 22.6$^\circ$ และ 2$\theta$B $\approx$ 45.3$^\circ$ ค่านี้เป็นตำแหน่งที่สอดคล้องเชิงเรขาคณิต
+ต้องตรวจว่า reflection นี้ได้รับอนุญาตสำหรับโครงสร้างนั้นหรือไม่
+\end{worked}
+\subsection{จุดที่มักเข้าใจผิด}\label{uxe08uxe14uxe17uxe21uxe01uxe40uxe02uxe32uxe43uxe08uxe1cuxe14}
+
+ภาพอนุภาคกลมไม่ได้บอกว่าผลึกเป็นระบบลูกบาศก์ ส่วนขนาดเกรน ขนาดอนุภาค
+และโดเมนที่เลี้ยวเบนสอดคล้องกันอาจไม่เท่ากัน บทนี้เตรียมพื้นฐานสำหรับการวิเคราะห์ XRD
+ในบทต่อไป ไม่ใช้ความกว้างพีกเพียงค่าเดียวเพื่อยืนยันขนาดอนุภาคทั้งหมด
+
+\section{พันธะคาร์บอนและโครงสร้างกราฟีน}\label{uxe1euxe19uxe18uxe30uxe04uxe32uxe23uxe1auxe2duxe19uxe41uxe25uxe30uxe42uxe04uxe23uxe07uxe2auxe23uxe32uxe07uxe01uxe23uxe32uxe1fuxe19}
+
+คำอธิบายแบบไฮบริไดเซชันช่วยเริ่มต้นมองพันธะ ในเพชร
+คาร์บอนมีเพื่อนบ้านใกล้สี่อะตอมในโครงข่ายสามมิติ
+ส่วนกราฟีนมีเพื่อนบ้านใกล้สามอะตอมและพันธะในระนาบแบบ $sp^2$
+โดยออร์บิทัลนอกระนาบเกี่ยวข้องกับระบบ $\pi$ แนวคิดนี้เป็นแบบจำลองพันธะ
+ไม่ได้แทนการคำนวณแถบพลังงานทั้งหมด
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 4.3 กราฟีนแบบรังผึ้งสร้างจากเวกเตอร์ปฐมภูมิ a1 และ a2 ซึ่งทำมุม 60° กับฐานสองอะตอม A และ B กรอบแดงเป็นเซลล์ปฐมภูมิหนึ่งเซลล์}]{images/chapter_04/media/image1.png}
+\caption{กราฟีนแบบรังผึ้งสร้างจากเวกเตอร์ปฐมภูมิ a1 และ a2 ซึ่งทำมุม 60$^\circ$
+กับฐานสองอะตอม A และ B กรอบแดงเป็นเซลล์ปฐมภูมิหนึ่งเซลล์}
+\end{figure}
+
+โครงข่ายรังผึ้งไม่ใช่ Bravais lattice
+ที่มีจุดเทียบเท่าทุกอะตอมภายใต้การเลื่อนเพียงอย่างเดียว
+แต่เขียนเป็นแลตทิซสามเหลี่ยมร่วมกับฐานสองอะตอมได้ พื้นหลังรางวัลโนเบลฟิสิกส์ 2010
+อธิบายความสำคัญของกราฟีนในฐานะผลึกคาร์บอนสองมิติ [3]
+
+a = $\sqrt{}$3 b Acell = ($\sqrt{}$3/2) a$^2$ (4.5)
+
+\begin{worked}[ตัวอย่าง 4.5
+จำนวนอะตอมต่อพื้นที่]
+เมื่อ a = 0.246 nm พื้นที่เซลล์ปฐมภูมิเท่ากับ ($\sqrt{}$3/2)(0.246)$^2$ $\approx$ 0.0524 $\text{nm}^2$
+ฐานมีสองอะตอม จึงมีความหนาแน่นเชิงพื้นที่ประมาณ 2/0.0524 = 38.2 อะตอม/$\text{nm}^2$ หรือ
+3.82$\times$10$^{19}$ อะตอม/$\text{m}^2$ สำหรับแผ่นอุดมคติที่ไม่มีตำหนิ
+
+ระยะพันธะ b $\approx$ 0.142 nm จึงไม่เท่ากับ a $\approx$ 0.246 nm การใช้ b แทน a ในสูตรเส้นรอบวง
+CNT จะให้ขนาดท่อผิดด้วยตัวประกอบ $\sqrt{}$3
+\end{worked}
+\section{จากแผ่นกราฟีนสู่ท่อนาโนคาร์บอน}\label{uxe08uxe32uxe01uxe41uxe1cuxe19uxe01uxe23uxe32uxe1fuxe19uxe2auxe17uxe2duxe19uxe32uxe42uxe19uxe04uxe32uxe23uxe1auxe2duxe19}
+
+ท่อนาโนคาร์บอนผนังเดียวมองเชิงเรขาคณิตได้ว่าเป็นแผ่นกราฟีนที่ระบุจุดสองจุดให้ตรงกันหลังม้วน
+เวกเตอร์ที่เชื่อมจุดเหล่านั้นกลายเป็นเส้นรอบวงของท่อ เรียกว่าเวกเตอร์ไครัล Ch
+การม้วนกระดาษเป็นแบบจำลอง ไม่ใช่เส้นทางสังเคราะห์ท่อจริง
+
+Ch = n a1 + m a2 (4.6)
+
+เมื่อ a1 และ a2 มีความยาว a เท่ากันและทำมุม 60$^\circ$ ผลคูณสเกลาร์ให้
+\textbar Ch\textbar$^2$ = a$^2$(n$^2$ + nm + $\text{m}^2$)
+เส้นผ่านศูนย์กลางและมุมไครัลจึงคำนวณได้จากเรขาคณิตโดยตรง
+
+Dt = (a/$\pi$) $\sqrt{}$(n$^2$ + nm + $\text{m}^2$) (4.7)
+
+$\theta$ = atan[$\sqrt{}$3 m/(2n + m)] for n $\ge$ m $\ge$ 0 (4.8)
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 4.4 เวกเตอร์ Ch สำหรับสามตัวอย่างบนกราฟีน องค์ประกอบตาม a1 และ a2 กำหนดทิศเส้นรอบวง แกนท่ออยู่ตั้งฉากกับ Ch บนแผ่นก่อนม้วน}]{images/chapter_04/media/image4.png}
+\caption{เวกเตอร์ Ch สำหรับสามตัวอย่างบนกราฟีน องค์ประกอบตาม a1 และ a2
+กำหนดทิศเส้นรอบวง แกนท่ออยู่ตั้งฉากกับ Ch บนแผ่นก่อนม้วน}
+\end{figure}
+
+เมื่อ m = 0 ได้ zigzag และ $\theta$ = 0$^\circ$ เมื่อ n = m ได้ armchair และ $\theta$ = 30$^\circ$ ส่วน 0
+\textless{} m \textless{} n เป็นท่อไครัล มุมเหล่านี้นิยามเทียบกับ a1 ตามภาพ
+จึงต้องตรวจนิยามแกนก่อนเปรียบเทียบกับแหล่งอื่น [4]
+
+\subsection{ผนังเดียวและหลายผนัง}\label{uxe1cuxe19uxe07uxe40uxe14uxe22uxe27uxe41uxe25uxe30uxe2buxe25uxe32uxe22uxe1cuxe19uxe07}
+
+SWCNT มีผนังคาร์บอนหนึ่งชั้น ส่วน MWCNT มีหลายผนังซ้อนร่วมแกน
+แต่ละผนังอาจมีดัชนีและขนาดต่างกัน จึงไม่กำหนด (n,m)
+ชุดเดียวแทนสมบัติของท่อหลายผนังทั้งหมด
+
+\section{ไครัลลิตีกับสมบัติอิเล็กทรอนิกส์}\label{uxe44uxe04uxe23uxe25uxe25uxe15uxe01uxe1auxe2auxe21uxe1auxe15uxe2duxe40uxe25uxe01uxe17uxe23uxe2duxe19uxe01uxe2a}
+
+เมื่อต่อคลื่นรอบเส้นรอบวงให้กลับมามีเฟสเดิม จะได้เงื่อนไข k·Ch = 2$\pi$j โดย j
+เป็นจำนวนเต็ม การม้วนจึงเลือกชุดค่า k ที่เป็นไปได้จากโครงสร้างแถบของกราฟีน
+นี่เป็นการเชื่อมโครงสร้างจริงกับการกักขังจากบทที่ 3
+
+(n - m) mod 3 = 0 $\rightarrow$ metallic family in ideal model (4.9)
+
+ในแบบจำลอง zone folding อย่างง่าย ถ้า n-m หารด้วย 3 ลงตัว จัดเป็นกลุ่มโลหะ
+มิฉะนั้นจัดเป็นสารกึ่งตัวนำ [4] แต่กฎนี้ไม่รับประกันช่องว่างพลังงานเป็นศูนย์ในท่อจริง
+ความโค้ง การเสียสมมาตร ความเครียด และสิ่งแวดล้อมอาจเปลี่ยนสเปกตรัมได้ งาน Ouyang
+และคณะศึกษาช่องว่างในท่อที่ถูกจัดเป็น ``โลหะ'' ตามกฎพื้นฐาน [5]
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 4.5 ซ้ายเป็นการจัดกลุ่มตามกฎ zone folding โดยยังไม่รวมความโค้งและสิ่งแวดล้อม ขวาเป็นเส้นผ่านศูนย์กลางจาก a = 0.246 nm}]{images/chapter_04/media/image5.png}
+\caption{ซ้ายเป็นการจัดกลุ่มตามกฎ zone folding
+โดยยังไม่รวมความโค้งและสิ่งแวดล้อม ขวาเป็นเส้นผ่านศูนย์กลางจาก a = 0.246 nm}
+\end{figure}
+
+\begin{worked}[ตัวอย่าง 4.6
+เปรียบเทียบสามท่อ]
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1475}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1475}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1475}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.5163}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ดัชนี}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Dt nm}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{$\theta$ องศา}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{กลุ่มในแบบจำลอง}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(6,6) & 0.814 & 30.0 & โลหะ แบบ armchair \\
+(10,0) & 0.783 & 0.0 & สารกึ่งตัวนำ แบบ zigzag \\
+(9,0) & 0.705 & 0.0 & กลุ่มโลหะ อาจมีช่องว่างจากความโค้ง \\
+\end{longtable}
+}
+
+ท่อ (6,6) กับ (10,0) มีขนาดใกล้กันแต่ถูกจัดคนละกลุ่ม
+แสดงว่าเส้นผ่านศูนย์กลางเพียงค่าเดียวไม่พอกำหนดสมบัติอิเล็กทรอนิกส์ของ CNT
+\end{worked}
+\section{ข้อบกพร่องและความสัมพันธ์กับสมบัติ}\label{uxe02uxe2duxe1auxe01uxe1euxe23uxe2duxe07uxe41uxe25uxe30uxe04uxe27uxe32uxe21uxe2auxe21uxe1euxe19uxe18uxe01uxe1auxe2auxe21uxe1auxe15}
+
+ผลึกจริงอาจมีช่องว่างอะตอม อะตอมแทรก อะตอมแทนที่ ดิสโลเคชัน และขอบเกรน
+จุดบกพร่องเปลี่ยนศักย์ที่อิเล็กตรอนและโฟนอนพบ จึงอาจเปลี่ยนการกระเจิง การนำไฟฟ้า
+การนำความร้อน และความแข็งแรง แต่ทิศทางของผลต้องระบุชนิดและความเข้มข้นของข้อบกพร่อง
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 4.6 ภาพแนวคิดตำแหน่งว่างและอะตอมแทนที่บนตารางสองมิติ ไม่ใช่โครงสร้างกราฟีนและไม่แสดงการคลายตัวของอะตอมรอบข้อบกพร่อง}]{images/chapter_04/media/image6.png}
+\caption{ภาพแนวคิดตำแหน่งว่างและอะตอมแทนที่บนตารางสองมิติ
+ไม่ใช่โครงสร้างกราฟีนและไม่แสดงการคลายตัวของอะตอมรอบข้อบกพร่อง}
+\end{figure}
+
+\begin{worked}[ตัวอย่าง 4.7
+สัดส่วนช่องว่างอะตอม]
+แบบจำลองมี 1000 ตำแหน่งและขาดอะตอม 10 ตำแหน่ง สัดส่วนช่องว่างคือ 10/1000 = 0.010
+หรือ 1.0\% ค่านี้เพียงอย่างเดียวไม่ให้ค่าความต้านทานหรือความแข็งแรง ต้องรู้ตำแหน่ง
+การกระจาย และกลไกตอบสนองของระบบด้วย
+\end{worked}
+\subsection{ขอบเกรนกับผิวภายนอก}\label{uxe02uxe2duxe1auxe40uxe01uxe23uxe19uxe01uxe1auxe1cuxe27uxe20uxe32uxe22uxe19uxe2duxe01}
+
+ขอบเกรนเป็นรอยต่อระหว่างบริเวณผลึกที่มีแนวผลึกต่างกัน
+ส่วนผิวภายนอกเป็นรอยต่อวัสดุกับสิ่งแวดล้อม ทั้งสองบริเวณมีการจัดเรียงต่างจากภายใน
+แต่ไม่ใช่สิ่งเดียวกัน เมื่อขนาดเกรนเล็กลงสัดส่วนบริเวณขอบอาจเพิ่ม แม้ขนาดอนุภาครวมไม่เปลี่ยน
+
+\subsection{หลักฐานที่ใช้แยกสาเหตุ}\label{uxe2buxe25uxe01uxe10uxe32uxe19uxe17uxe43uxe0auxe41uxe22uxe01uxe2auxe32uxe40uxe2buxe15}
+
+ภาพจุลทรรศน์ใช้ดูรูปร่างและตำหนิบางชนิด การเลี้ยวเบนใช้ตรวจระยะและสมมาตร Raman
+ให้ข้อมูลโหมดการสั่นและความไม่เป็นระเบียบ ส่วนการวัดไฟฟ้าให้การตอบสนองรวม
+ไม่ควรใช้ผลจากวิธีเดียวสรุปโครงสร้างและกลไกทั้งหมดโดยไม่มีข้อมูลสนับสนุน
+
+\section{ฟูลเลอรีนและวัสดุสองมิติต่างตระกูล}\label{uxe1fuxe25uxe40uxe25uxe2duxe23uxe19uxe41uxe25uxe30uxe27uxe2auxe14uxe2auxe2duxe07uxe21uxe15uxe15uxe32uxe07uxe15uxe23uxe30uxe01uxe25}
+
+C60 เป็นกรงคาร์บอน 60 อะตอมที่มีหน้าเพนตากอน 12 หน้าและเฮกซากอน 20 หน้า [6]
+ต่างจากกราฟีนแผ่นราบและ CNT ทรงท่อยาว
+การมีเพนตากอนร่วมกับเฮกซากอนช่วยให้โครงข่ายปิดเป็นกรงได้
+
+\begin{worked}[ตัวอย่าง 4.8 ตรวจโครงสร้าง C60
+ด้วยทอพอโลยี]
+จำนวนหน้า F = 12 + 20 = 32 ผลรวมด้านทุกหน้าคือ 12$\times$5 + 20$\times$6 = 180
+แต่แต่ละขอบถูกนับสองครั้งจึงมี E = 90 จากสูตรออยเลอร์ V-E+F = 2 ได้ V = 60
+สอดคล้องกับอะตอม 60 ตำแหน่ง และเมื่อแต่ละตำแหน่งมีเพื่อนบ้านสามตำแหน่ง จะมี 3V/2 = 90
+พันธะ
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1621}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3684}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4273}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{วัสดุ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{โครงสร้างสำคัญ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ข้อมูลที่ต้องระบุ}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+กราฟีน & คาร์บอนแผ่นรังผึ้ง & จำนวนชั้น ตำหนิ ซับสเตรต \\
+CNT & คาร์บอนเป็นท่อ & (n,m) ขนาด จำนวนผนัง \\
+C60 & กรงโมเลกุลคาร์บอน & สภาพโมเลกุล การจัดเรียงในของแข็ง \\
+MoS2 & ชั้น S--Mo--S & เฟส จำนวนชั้น ความเครียด \\
+MXenes & คาร์ไบด์หรือไนไตรด์ของโลหะทรานซิชันเป็นชั้น & องค์ประกอบ หมู่ผิว
+การออกซิไดซ์ \\
+\end{longtable}
+}
+\end{worked}
+\subsection{จำนวนชั้นเป็นตัวแปรทางฟิสิกส์}\label{uxe08uxe33uxe19uxe27uxe19uxe0auxe19uxe40uxe1buxe19uxe15uxe27uxe41uxe1buxe23uxe17uxe32uxe07uxe1fuxe2auxe01uxe2a}
+
+Mak และคณะศึกษาผลึก MoS2 บางด้วยสเปกโทรสโกปี
+และพบการเปลี่ยนลักษณะช่องว่างจากแบบอ้อมในวัสดุหนาไปเป็นแบบตรงในขีดจำกัดชั้นเดียวของระบบที่ศึกษา
+[7] จึงไม่ควรย้ายข้อสรุปของชั้นเดียวไปใช้กับทุกเฟสหรือทุกจำนวนชั้นโดยไม่ตรวจสอบ
+
+MXenes เป็นตระกูลวัสดุคนละชนิดกับกราฟีน มีองค์ประกอบโลหะและเคมีผิวที่เปลี่ยนได้ กลุ่มวิจัย
+Drexel อธิบายโครงสร้างชั้นและหมู่ผิว เช่น O, OH และ F [8] คำว่า ``วัสดุ 2D''
+จึงไม่ได้หมายความว่าทุกชนิดโปร่งใส นำไฟฟ้า หรือมีแถบพลังงานเหมือนกัน
+
+\section{ปฏิบัติการแบบจำลองผลึกและ
+CNT}\label{uxe1buxe0fuxe1auxe15uxe01uxe32uxe23uxe41uxe1auxe1auxe08uxe33uxe25uxe2duxe07uxe1cuxe25uxe01uxe41uxe25uxe30-cnt}
+
+ใช้เวลาประมาณ 120 นาที ทำกลุ่มละ 2--3 คน ใช้กระดาษลายกราฟีน ปากกาสี ไม้บรรทัด เทป
+และโค้ดหน้าถัดไป กิจกรรมเป็นแบบจำลองเชิงเรขาคณิต
+ไม่ต้องใช้ผงคาร์บอนนาโนหรือสารเคมีสังเคราะห์
+
+\subsection{ตอนที่หนึ่ง
+ระนาบผลึก}\label{uxe15uxe2duxe19uxe17uxe2buxe19uxe07-uxe23uxe30uxe19uxe32uxe1auxe1cuxe25uxe01}
+
+1. วาดลูกบาศก์และแกน x y z ระบุระนาบ (100), (110), (111) พร้อมเขียนจุดตัดแกน
+
+2. ให้ a = 0.400 nm คำนวณ d111, d200 และ d220
+แล้วอธิบายว่าเหตุใดแนวเดียวกันจึงมีดัชนี reflection ที่ระยะต่างกันได้
+
+\subsection{ตอนที่สอง
+เวกเตอร์ไครัล}\label{uxe15uxe2duxe19uxe17uxe2auxe2duxe07-uxe40uxe27uxe01uxe40uxe15uxe2duxe23uxe44uxe04uxe23uxe25}
+
+3. เลือกจุดกำเนิดบนตำแหน่ง A กำหนด a1 และ a2 ตามรูป 4.3
+แล้วเดินเวกเตอร์ไปยังจุดปลายของ (6,6), (10,0) และ (8,4)
+
+4. วาด Ch และเส้นตั้งฉากซึ่งเป็นทิศแกนท่อบนแผ่น นำจุดกำเนิดกับจุดปลาย Ch
+มาประกบกันโดยไม่ยืดกระดาษ ตรวจว่าขอบโครงข่ายต่อเนื่องกัน
+
+5. คำนวณ Dt และ $\theta$ เปรียบเทียบกับผลโค้ดและการวัดแบบจำลอง ระบุสเกลที่ขยาย เช่น 1 cm
+บนกระดาษแทน 0.142 nm ของระยะพันธะ
+
+\subsection{ตอนที่สาม
+สรุปข้อจำกัด}\label{uxe15uxe2duxe19uxe17uxe2auxe32uxe21-uxe2auxe23uxe1buxe02uxe2duxe08uxe33uxe01uxe14}
+
+จัดกลุ่มตาม (n-m) mod 3 แล้วเขียนว่าเป็นคำทำนายของแบบจำลองใด
+เสนอข้อมูลวัดอย่างน้อยหนึ่งชนิดที่ใช้ตรวจสมบัติจริง เช่น
+สเปกโทรสโกปีหรือการวัดไฟฟ้าร่วมกับการระบุโครงสร้าง
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3537}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1179}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4863}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{รายการ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{คะแนน}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{หลักฐาน}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ระนาบและหน่วย & 3 & จุดตัดและวิธีคำนวณ \\
+เวกเตอร์และขนาด CNT & 4 & ภาพแบบจำลอง ตารางผล \\
+การตีความและข้อจำกัด & 3 & เหตุผลพร้อมแหล่งอ้างอิง \\
+\end{longtable}
+}
+
+รายงานควรมีภาพแบบจำลองที่ระบุแกน ตารางผลอย่างน้อยสามท่อ
+และย่อหน้าที่แยกสิ่งที่วัดจากกระดาษออกจากสิ่งที่คำนวณในสเกลนาโน
+เกณฑ์คะแนนนี้เป็นเกณฑ์กิจกรรม ไม่แทนสัดส่วนคะแนนรวมของรายวิชา
+
+\section{โค้ดคำนวณระนาบและไครัลลิตี}\label{uxe42uxe04uxe14uxe04uxe33uxe19uxe27uxe13uxe23uxe30uxe19uxe32uxe1auxe41uxe25uxe30uxe44uxe04uxe23uxe25uxe25uxe15}
+
+โค้ด Python ใช้เฉพาะไลบรารีมาตรฐาน กำหนด 0 $\le$ m $\le$ n และ n \textgreater{} 0
+เพื่อแสดงชนิดท่อในช่วงมุม 0--30 องศา ข้อความผลลัพธ์ระบุว่าเป็นกลุ่มในแบบจำลองอุดมคติ
+
+from math import sqrt, pi, atan2, degrees, asin\\
+\strut \\
+def spacing($a_{\text{nm}}$, h, k, l):\\
+if $a_{\text{nm}}$ \textless= 0 or h*h+k*k+l*l == 0:\\
+raise ValueError("Positive a and nonzero hkl required")\\
+return $a_{\text{nm}}$/sqrt(h*h+k*k+l*l)\\
+\strut \\
+def nanotube(n, m, $a_{\text{nm}}$=0.246):\\
+if not (isinstance(n, int) and isinstance(m, int)\\
+and n \textgreater{} 0 and 0 \textless= m \textless= n):\\
+raise ValueError("Use integers n \textgreater{} 0, 0 \textless= m
+\textless= n")\\
+diameter = $a_{\text{nm}}$*sqrt(n*n+n*m+m*m)/pi\\
+angle = degrees(atan2(sqrt(3)*m, 2*n+m))\\
+family = ("metallic-family (ideal)" if (n-m)\%3 == 0\\
+else "semiconducting-family (ideal)")\\
+return diameter, angle, family\\
+\strut \\
+for hkl in [(1,1,1), (2,0,0), (2,2,0)]:\\
+print(hkl, "d(nm) =", round(spacing(.400,*hkl), 6))\\
+for nm in [(6,6), (10,0), (9,0), (8,4)]:\\
+d, theta, family = nanotube(*nm)\\
+print(nm, f"D=\{d:.3f\} nm, theta=\{theta:.2f\} deg", family)\\
+\strut \\
+d200 = spacing(.400, 2,0,0)\\
+ratio = .154/(2*d200)\\
+if ratio \textless= 1:\\
+print("2theta(deg) =", 2*degrees(asin(ratio)))
+
+\subsection{งานต่อยอด}\label{uxe07uxe32uxe19uxe15uxe2duxe22uxe2duxe14}
+
+สร้างตาราง n = 2 ถึง 15 และ m = 0 ถึง n แล้วทำกราฟแยกกลุ่มด้วยสี
+ลองค้นหาท่อที่เส้นผ่านศูนย์กลางใกล้กันแต่ต่างกลุ่ม
+อธิบายว่าทำไมจึงไม่ใช้เพียงเส้นผ่านศูนย์กลางจัดประเภทอิเล็กทรอนิกส์
+
+ตรวจกรณี m = 0 ต้องได้ $\theta$ = 0$^\circ$ และ n = m ต้องได้ $\theta$ = 30$^\circ$
+ผลจากโค้ดเป็นเรขาคณิตและกฎประมาณ ไม่ใช่การคำนวณแถบพลังงานของท่อที่มีตำหนิ
+
+\section{แบบฝึกหัดท้ายบท}\label{uxe41uxe1auxe1auxe1duxe01uxe2buxe14uxe17uxe32uxe22uxe1auxe17}
+
+1. อธิบายว่าแลตทิซ ฐานอะตอม และโครงสร้างผลึกต่างกันอย่างไร โดยใช้กราฟีนเป็นตัวอย่าง
+
+2. นับอะตอมต่อเซลล์แบบแผนของ BCC และ FCC พร้อมระบุส่วนแบ่ง
+
+3. ระนาบตัดแกนที่ (2a, 3b, $\infty$) มีดัชนีแนวระนาบใด
+
+4. เมื่อ a = 0.360 nm จงหา d111 และ d220 สำหรับผลึกลูกบาศก์
+
+5. ให้ d = 0.200 nm และ $\lambda$ = 0.154 nm จงหา $\theta$B และ 2$\theta$B สำหรับลำดับหนึ่ง
+
+6. เมื่อ a ของกราฟีนเท่ากับ 0.246 nm จงหาระยะพันธะ b และพื้นที่เซลล์ปฐมภูมิ
+
+7. คำนวณ Dt และ $\theta$ ของ CNT (8,4) แล้วจัดกลุ่มตามกฎพื้นฐาน
+
+8. เปรียบเทียบท่อ (6,6) และ (9,0)
+เหตุใดการอยู่ในกลุ่มโลหะเดียวกันจึงไม่รับประกันว่าช่องว่างจริงเหมือนกัน
+
+9. ท่อ (12,0) มีขนาดเป็นกี่เท่าของ (6,0) และมีมุมเท่ากันหรือไม่
+
+10. ใช้จำนวนหน้าเพนตากอน 12 และเฮกซากอน 20 หา E และ V ของ C60
+
+11. มีตัวอย่างคาร์บอนที่ขาด 25 อะตอมจาก 5000 ตำแหน่ง จงหาสัดส่วนช่องว่าง
+และระบุสิ่งที่ยังสรุปจากตัวเลขนี้ไม่ได้
+
+12. อธิบายว่าทำไมการรายงาน ``วัสดุ 2D นำไฟฟ้าดี'' จึงไม่พอสำหรับเปรียบเทียบกราฟีน
+MoS2 และ MXenes
+
+\subsection{คำถามสำหรับนักศึกษาครู}\label{uxe04uxe33uxe16uxe32uxe21uxe2auxe33uxe2buxe23uxe1auxe19uxe01uxe28uxe01uxe29uxe32uxe04uxe23}
+
+ออกแบบกิจกรรมห้านาทีเพื่อแก้ความเข้าใจผิดว่า ``ทุกจุดบนรังผึ้งเป็นจุด Bravais lattice
+ที่เทียบเท่ากันด้วยการเลื่อน'' ให้ใช้สีแยก A กับ B
+และทดสอบการเลื่อนโครงข่ายด้วยเวกเตอร์ที่ผู้เรียนเลือก
+
+\section{แนวคำตอบและสรุป}\label{uxe41uxe19uxe27uxe04uxe33uxe15uxe2duxe1auxe41uxe25uxe30uxe2auxe23uxe1b}
+
+1. แลตทิซบอกการเลื่อนซ้ำ ฐานบอกกลุ่มอะตอมที่วางซ้ำ
+กราฟีนใช้แลตทิซสามเหลี่ยมและฐานคาร์บอนสองอะตอม
+
+2. BCC = 8/8 + 1 = 2; FCC = 8/8 + 6/2 = 4 อะตอมต่อเซลล์สำหรับฐานอะตอมเดี่ยว
+
+3. ส่วนกลับ (1/2,1/3,0) คูณ 6 ได้ (320)
+
+4. d111 $\approx$ 0.208 nm และ d220 $\approx$ 0.127 nm
+
+5. $\theta$B $\approx$ 22.6$^\circ$ และ 2$\theta$B $\approx$ 45.3$^\circ$ ต้องไม่สลับมุมทั้งสอง
+
+6. b = a/$\sqrt{}$3 $\approx$ 0.142 nm; Acell $\approx$ 0.0524 $\text{nm}^2$
+
+7. Dt = (0.246/$\pi$)$\sqrt{}$112 $\approx$ 0.829 nm; $\theta$ $\approx$ 19.1$^\circ$; n-m = 4
+จึงเป็นกลุ่มสารกึ่งตัวนำในแบบจำลอง
+
+8. (6,6) เป็น armchair ส่วน (9,0) เป็น zigzag
+ความโค้งและการเสียสมมาตรอาจเปิดช่องว่างในท่อที่กฎง่ายจัดเป็นโลหะ
+จึงต้องพิจารณาแบบจำลองและสภาพตัวอย่าง
+
+9. Dt เพิ่มสองเท่า และ $\theta$ = 0$^\circ$ เท่ากันทั้งคู่
+
+10. F = 32, E = (12$\times$5+20$\times$6)/2 = 90 และ V = 2+E-F = 60
+
+11. 25/5000 = 0.005 หรือ 0.50\%
+ยังสรุปค่าการนำไฟฟ้าหรือความแข็งแรงไม่ได้โดยไม่มีข้อมูลกลไกและการกระจายตำหนิ
+
+12. องค์ประกอบ พันธะ เฟส จำนวนชั้น และหมู่ผิวต่างกัน
+ต้องระบุสภาวะการวัดและปริมาณที่เปรียบเทียบ ไม่ใช้คำว่า 2D แทนข้อมูลแถบพลังงาน
+
+\subsection{สรุปมโนทัศน์}\label{uxe2auxe23uxe1buxe21uxe42uxe19uxe17uxe28uxe19}
+
+โครงสร้างผลึกคือแลตทิซร่วมกับฐานอะตอม ดัชนีระนาบต้องใช้กับระบบแกนและหน่วยเซลล์ที่กำหนด
+กราฟีนมีฐานสองอะตอมและระยะพันธะต่างจากค่าคงตัวแลตทิซ ส่วน CNT ใช้ดัชนี (n,m)
+เชื่อมเรขาคณิตกับเงื่อนไขคลื่นรอบท่อ
+กฎอิเล็กทรอนิกส์แบบง่ายเป็นจุดเริ่มต้นที่ต้องตรวจด้วยข้อมูลจริง
+
+\begin{researchbox}[การประยุกต์ใช้ในงานวิจัยของผู้แต่ง วัสดุคาร์บอนแบล็กและสมบัติทางความร้อน]
+ในการศึกษาวิจัยของ \textbf{Thassana et al. (2017)} เรื่อง \textit{Effect of carbon black on thermal properties of charcoal and salacca leafstalk briquettes} ได้นำโครงสร้างคาร์บอนระดับนาโน (Carbon Black) ที่มีโครงสร้างอสัณฐานและอนุภาคย่อยขนาดเล็ก มาผสมกับถ่านก้านสละเพื่อปรับปรุงการนำความร้อนและเพิ่มค่าความร้อนของเชื้อเพลิงชีวมวล แสดงให้เห็นถึงการใช้ประโยชน์จากโครงตาข่ายคาร์บอนและการถ่ายโอนความร้อนในวัสดุคอมโพสิตเชิงพื้นที่
+\end{researchbox}
+
+\section{เอกสารอ้างอิงและที่มาของภาพ}\label{uxe40uxe2duxe01uxe2auxe32uxe23uxe2duxe32uxe07uxe2duxe07uxe41uxe25uxe30uxe17uxe21uxe32uxe02uxe2duxe07uxe20uxe32uxe1e}
+
+ตรวจสอบแหล่งออนไลน์วันที่ 3 พฤศจิกายน พ.ศ. 2569
+ตัวอย่างคำนวณและภาพเรียบเรียงใหม่สำหรับการสอน
+แหล่งงานวิจัยใช้ประกอบคำอธิบายเฉพาะข้อสรุปที่ระบุ ไม่ได้นำข้อมูลดิบมาวิเคราะห์ซ้ำ
+
+[1] IUCr. Miller indices. Online Dictionary of Crystallography.
+https://dictionary.iucr.org/Miller\_indices
+
+[2] IUCr. Projections of cubic crystals. Educational pamphlet.
+https://www.iucr.org/what-we-do/education/pamphlets/projections-of-cubic-crystals
+
+[3] The Royal Swedish Academy of Sciences. (2010). Scientific
+Background on the Nobel Prize in Physics 2010 Graphene.
+https://www.nobelprize.org/uploads/2018/06/advanced-physicsprize2010-2.pdf
+
+[4] University of Illinois Urbana-Champaign, Theoretical and
+Computational Biophysics Group. Empirical Nanotube Model for Biological
+Applications. https://calgary.ks.uiuc.edu/Research/nanotube/
+
+[5] Ouyang, M., Huang, J. L., Cheung, C. L., \& Lieber, C. M.
+(2001). Energy gaps in metallic single-walled carbon nanotubes. Science,
+292, 702--705. https://pubmed.ncbi.nlm.nih.gov/11326093/
+
+[6] The Royal Swedish Academy of Sciences. (1996). The Nobel Prize
+in Chemistry 1996 Press release.
+https://www.nobelprize.org/nobel\_prizes/chemistry/laureates/1996/press.html
+
+[7] Mak, K. F., Lee, C., Hone, J., Shan, J., \& Heinz, T. F. (2010).
+Atomically Thin MoS2 A New Direct-Gap Semiconductor. Physical Review
+Letters, 105, 136805. https://doi.org/10.1103/PhysRevLett.105.136805 ;
+ฉบับผู้เขียน https://arxiv.org/abs/1004.0546
+
+[8] Drexel University, Layered Solids Group. MXene.
+https://research.coe.drexel.edu/mse/layeredsolids/research-areas/mxene/
+
+\subsection{เอกสารรายวิชาและภาพ}\label{uxe40uxe2duxe01uxe2auxe32uxe23uxe23uxe32uxe22uxe27uxe0auxe32uxe41uxe25uxe30uxe20uxe32uxe1e}
+
+ใช้ร่างเอกสารคำสอนรายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ ของชีวะ ทัศนา บทที่ 4
+กำหนดขอบเขตและผลลัพธ์การเรียนรู้ ภาพ 4.1--4.6 สร้างใหม่ด้วย Python และ
+Matplotlib ไม่คัดลอกภาพจากงานวิจัย แผนภาพแสดงเรขาคณิตอุดมคติ
+ไม่ใช่ภาพถ่ายอะตอมหรือผลทดลอง

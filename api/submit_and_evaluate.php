@@ -60,13 +60,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             ");
             $rawStats = $statsStmt->fetch() ?: [];
             $stats = [
-                'avg_score' => round((float)($rawStats['avg_score'] ?? 0), 2),
-                'avg_decomp' => round((float)($rawStats['avg_decomp'] ?? 0), 2),
-                'avg_pattern' => round((float)($rawStats['avg_pattern'] ?? 0), 2),
-                'avg_abstr' => round((float)($rawStats['avg_abstr'] ?? 0), 2),
-                'avg_algo' => round((float)($rawStats['avg_algo'] ?? 0), 2),
-                'max_score' => round((float)($rawStats['max_score'] ?? 0), 2),
-                'min_score' => round((float)($rawStats['min_score'] ?? 0), 2)
+                'avg_score' => round((float)(isset($rawStats['avg_score']) ? $rawStats['avg_score'] : 0), 2),
+                'avg_decomp' => round((float)(isset($rawStats['avg_decomp']) ? $rawStats['avg_decomp'] : 0), 2),
+                'avg_pattern' => round((float)(isset($rawStats['avg_pattern']) ? $rawStats['avg_pattern'] : 0), 2),
+                'avg_abstr' => round((float)(isset($rawStats['avg_abstr']) ? $rawStats['avg_abstr'] : 0), 2),
+                'avg_algo' => round((float)(isset($rawStats['avg_algo']) ? $rawStats['avg_algo'] : 0), 2),
+                'max_score' => round((float)(isset($rawStats['max_score']) ? $rawStats['max_score'] : 0), 2),
+                'min_score' => round((float)(isset($rawStats['min_score']) ? $rawStats['min_score'] : 0), 2)
             ];
 
             // Cognitive distribution
@@ -204,10 +204,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                     'proficiency_level' => $profLevel,
                     'badge_color' => $badgeColor,
                     'cognitive_level' => $r['cognitive_level'],
-                    'strengths' => json_decode($r['strengths_json'] ?? '[]', true) ?: [],
-                    'growth_areas' => json_decode($r['growth_areas_json'] ?? '[]', true) ?: [],
+                    'strengths' => json_decode(isset($r['strengths_json']) ? $r['strengths_json'] : '[]', true) ?: [],
+                    'growth_areas' => json_decode(isset($r['growth_areas_json']) ? $r['growth_areas_json'] : '[]', true) ?: [],
                     'personalized_feedback' => $r['personalized_feedback'],
-                    'pedagogical_recommendations' => json_decode($r['pedagogical_recommendations_json'] ?? '[]', true) ?: [],
+                    'pedagogical_recommendations' => json_decode(isset($r['pedagogical_recommendations_json']) ? $r['pedagogical_recommendations_json'] : '[]', true) ?: [],
                     'instructor' => $r['instructor_name']
                 ]
             ];
@@ -222,9 +222,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $all = json_decode($raw, true) ?: [];
 
         if ($studentId !== '') {
-            $all = array_values(array_filter($all, fn($item) => $item['student_id'] === $studentId));
+            $all = array_values(array_filter($all, function($item) use ($studentId) { return $item['student_id'] === $studentId; }));
         } elseif ($week > 0) {
-            $all = array_values(array_filter($all, fn($item) => intval($item['week']) === $week));
+            $all = array_values(array_filter($all, function($item) use ($week) { return intval($item['week']) === $week; }));
         }
 
         echo json_encode(['status' => 'success', 'data' => $all, 'source' => 'json_fallback'], JSON_UNESCAPED_UNICODE);
@@ -247,17 +247,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $studentId = trim($input['student_id'] ?? '');
-    $studentName = trim($input['student_name'] ?? '');
-    $week = intval($input['week'] ?? 1);
-    $assignmentTitle = trim($input['assignment_title'] ?? 'ปฏิบัติการ Problem-Based Learning CT Workshop');
+    $studentId = trim(isset($input['student_id']) ? $input['student_id'] : '');
+    $studentName = trim(isset($input['student_name']) ? $input['student_name'] : '');
+    $week = intval(isset($input['week']) ? $input['week'] : 1);
+    $assignmentTitle = trim(isset($input['assignment_title']) ? $input['assignment_title'] : 'ปฏิบัติการ Problem-Based Learning CT Workshop');
 
-    $decomp = trim($input['decomp'] ?? '');
-    $pattern = trim($input['pattern'] ?? '');
-    $abstr = trim($input['abstr'] ?? '');
-    $algo = trim($input['algo'] ?? '');
-    $reflection = trim($input['reflection'] ?? '');
-    $workLink = trim($input['work_link'] ?? '');
+    $decomp = trim(isset($input['decomp']) ? $input['decomp'] : '');
+    $pattern = trim(isset($input['pattern']) ? $input['pattern'] : '');
+    $abstr = trim(isset($input['abstr']) ? $input['abstr'] : '');
+    $algo = trim(isset($input['algo']) ? $input['algo'] : '');
+    $reflection = trim(isset($input['reflection']) ? $input['reflection'] : '');
+    $workLink = trim(isset($input['work_link']) ? $input['work_link'] : '');
     if (!nano_rate_limit('ct_submit', nano_client_ip(), 20, 600)) nano_deny_rate();
     $__u = isset($_SESSION['user']) ? $_SESSION['user'] : null;
     if ($__u && !nano_is_instructor() && !empty($__u['student_id'])) { $studentId = $__u['student_id']; if (!empty($__u['student_name'])) $studentName = $__u['student_name']; }
@@ -297,13 +297,81 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ];
 
     // Persist to Relational Database (SQLite / MySQL)
+    $stored = 'database';
     try {
         $db = Database::getConnection();
+
+        // Ensure core tables exist on fresh deployments
+        $db->exec("CREATE TABLE IF NOT EXISTS students (
+            student_id VARCHAR(20) PRIMARY KEY,
+            student_name VARCHAR(100) NOT NULL,
+            email VARCHAR(100),
+            department VARCHAR(100) DEFAULT 'สาขาวิชาฟิสิกส์ (วท.บ.)',
+            faculty VARCHAR(100) DEFAULT 'คณะวิทยาศาสตร์และเทคโนโลยี',
+            university VARCHAR(100) DEFAULT 'มหาวิทยาลัยราชภัฏรำไพพรรณี',
+            avatar_color VARCHAR(20) DEFAULT '#0284c7',
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )");
+        $db->exec("CREATE TABLE IF NOT EXISTS assignments (
+            week INTEGER PRIMARY KEY,
+            title VARCHAR(255) NOT NULL,
+            module_name VARCHAR(255) NOT NULL,
+            description TEXT,
+            rubric_max_score DECIMAL(5,2) DEFAULT 20.00,
+            due_date DATE,
+            is_active INTEGER DEFAULT 1
+        )");
+        $db->exec("CREATE TABLE IF NOT EXISTS submissions (
+            submission_id VARCHAR(50) PRIMARY KEY,
+            student_id VARCHAR(20) NOT NULL,
+            student_name VARCHAR(100) NOT NULL,
+            week INTEGER NOT NULL,
+            assignment_title VARCHAR(255) NOT NULL,
+            work_link TEXT,
+            decomp_text TEXT,
+            pattern_text TEXT,
+            abstr_text TEXT,
+            algo_text TEXT,
+            reflection_text TEXT,
+            status VARCHAR(20) DEFAULT 'graded',
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )");
+        $db->exec("CREATE TABLE IF NOT EXISTS evaluations (
+            evaluation_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            submission_id VARCHAR(50) NOT NULL UNIQUE,
+            score_decomp DECIMAL(4,2) NOT NULL,
+            score_pattern DECIMAL(4,2) NOT NULL,
+            score_abstr DECIMAL(4,2) NOT NULL,
+            score_algo DECIMAL(4,2) NOT NULL,
+            total_score DECIMAL(5,2) NOT NULL,
+            max_score DECIMAL(5,2) DEFAULT 20.00,
+            grade VARCHAR(10) NOT NULL,
+            cognitive_level VARCHAR(50) NOT NULL,
+            strengths_json TEXT,
+            growth_areas_json TEXT,
+            personalized_feedback TEXT,
+            pedagogical_recommendations_json TEXT,
+            instructor_name VARCHAR(100) DEFAULT 'ผศ.ดร.ชีวะ ทัศนา (AI Copilot)',
+            evaluated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )");
+        $db->exec("CREATE TABLE IF NOT EXISTS learner_analytics (
+            student_id VARCHAR(20) PRIMARY KEY,
+            submissions_count INTEGER DEFAULT 0,
+            avg_total_score DECIMAL(5,2) DEFAULT 0.00,
+            avg_decomp DECIMAL(4,2) DEFAULT 0.00,
+            avg_pattern DECIMAL(4,2) DEFAULT 0.00,
+            avg_abstr DECIMAL(4,2) DEFAULT 0.00,
+            avg_algo DECIMAL(4,2) DEFAULT 0.00,
+            primary_cognitive_level VARCHAR(50) DEFAULT 'Remembering',
+            last_active_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )");
 
         // 1. Ensure student profile exists
         $stmtStudent = $db->prepare("
             INSERT INTO students (student_id, student_name, email, department, faculty, avatar_color)
-            VALUES (?, ?, ?, 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)', 'คณะครุศาสตร์ / มรภ.รำไพพรรณี', '#0284c7')
+            VALUES (?, ?, ?, 'สาขาวิชาฟิสิกส์ (วท.บ.)', 'คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี', '#0284c7')
             ON CONFLICT(student_id) DO UPDATE SET student_name = excluded.student_name
         ");
         $stmtStudent->execute([$studentId, $studentName, $studentId . '@rbru.ac.th']);
@@ -382,7 +450,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ");
 
     } catch (Exception $dbErr) {
-        // Log database warning but continue to save JSON backup
+        // Log database warning and mark fallback
+        $stored = 'json_fallback';
         error_log("Database persistence note: " . $dbErr->getMessage());
     }
 
@@ -398,7 +467,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     echo json_encode([
         'status' => 'success',
-        'message' => 'บันทึกข้อมูลลงฐานข้อมูลและประเมินผลเรียบร้อยแล้ว',
+        'stored' => $stored,
+        'message' => $stored === 'database' ? 'บันทึกข้อมูลลงฐานข้อมูลและประเมินผลเรียบร้อยแล้ว' : 'บันทึกข้อมูลสำรอง (JSON) และประเมินผลเรียบร้อยแล้ว',
         'data' => $record,
         'google_sheets_sync' => $sheetsSyncResult
     ], JSON_UNESCAPED_UNICODE);
@@ -488,6 +558,13 @@ function evaluateSubmission($decomp, $pattern, $abstr, $algo, $reflection, $week
         "เน้นย้ำความปลอดภัยและจริยธรรมข้อมูล (AI Ethics) ควบคู่กับกระบวนการทางวิทยาศาสตร์เสมอ"
     ];
 
+    $badgeColor = '#f59e0b';
+    if ($total >= 17.5) {
+        $badgeColor = '#10b981';
+    } elseif ($total >= 15.0) {
+        $badgeColor = '#3b82f6';
+    }
+
     return [
         'scores' => [
             'decomp' => $c1,
@@ -500,6 +577,8 @@ function evaluateSubmission($decomp, $pattern, $abstr, $algo, $reflection, $week
             'grade' => $grade,
             'level' => $level
         ],
+        'proficiency_level' => $level,
+        'badge_color' => $badgeColor,
         'cognitive_level' => $cogLevel,
         'strengths' => $strengths,
         'growth_areas' => $growthAreas,

@@ -25,7 +25,7 @@ const RAG_STORE = {
         instructor: 'ผศ.ดร.ชีวะ ทัศนา (Asst. Prof. Dr. Chewa Thassana)',
         email: 'chewa.t@rbru.ac.th',
         phone: '093-742-2654',
-        curriculum: 'หลักสูตรวิทยาศาสตรบัณฑิต (วท.บ. ฟิสิกส์) และ ครุศาสตรบัณฑิต (ค.บ. วิทยาศาสตร์ทั่วไป)'
+        curriculum: 'สาขาวิชาฟิสิกส์'
     },
     weeks: [],
     labs: [],
@@ -578,7 +578,7 @@ function processRAGQuery(rawQuery, lang) {
                             ตามสถาปัตยกรรม UI/UX ที่กำหนด ทางเข้าสู่ระบบอาจารย์ผู้สอนจะ <strong>อยู่ที่ส่วนล่างสุดของเว็บไซต์ (Footer คอลัมน์ที่ 4)</strong> เพื่อความปลอดภัยและเป็นระเบียบของหน้าหลัก:
                         </p>
                         <div class="bg-slate-900/90 p-3 rounded-xl border border-purple-500/30 space-y-1.5 font-sans text-[11px]">
-                            <div><strong>• ข้อมูลนักศึกษาจำลอง:</strong> บันทึกข้อมูลนักศึกษา 30 คน (วิทยาศาสตร์ทั่วไป 25 คน + ฟิสิกส์ 5 คน)</div>
+                            <div><strong>• ข้อมูลนักศึกษาจำลอง:</strong> บันทึกข้อมูลนักศึกษา 30 คน (สาขาวิชาฟิสิกส์ 25 คน + ฟิสิกส์ 5 คน)</div>
                             <div><strong>• รหัสผ่านเข้าระบบอาจารย์:</strong> บัญชี <code class="text-amber-300">chewa</code> / รหัสผ่าน <code class="text-amber-300">PhysiK66</code></div>
                             <div><strong>• เครื่องมือจัดการ:</strong> รูบริกส์ประเมิน 4 เสาหลัก CT, สรุปผลสอบ Pre/Post-test, และส่งออกเกรดเป็น CSV</div>
                         </div>
@@ -627,7 +627,7 @@ function processRAGQuery(rawQuery, lang) {
                             <div><strong>สังกัด:</strong> ${course.institution}</div>
                             <div><strong>โทรศัพท์:</strong> <a href="tel:${course.phone}" class="text-emerald-400 font-bold hover:underline">${course.phone}</a></div>
                             <div><strong>อีเมล:</strong> <a href="mailto:${course.email}" class="text-cyan-400 font-bold hover:underline">${course.email}</a></div>
-                            <div><strong>ห้องพักอาจารย์:</strong> สาขาวิชาฟิสิกส์และวิทยาศาสตร์ทั่วไป อาคาร 35 คณะวิทย์ฯ</div>
+                            <div><strong>ห้องพักอาจารย์:</strong> สาขาวิชาฟิสิกส์และสาขาวิชาฟิสิกส์ อาคาร 35 คณะวิทย์ฯ</div>
                         </div>
                     </div>`,
             speechText: `ติดต่อ ผศ.ดร.ชีวะ ทัศนา ได้ที่โทร 093-742-2654 หรืออีเมล chewa.t@rbru.ac.th ได้ตลอดเวลาเลยเนี่ยฮิ!`,

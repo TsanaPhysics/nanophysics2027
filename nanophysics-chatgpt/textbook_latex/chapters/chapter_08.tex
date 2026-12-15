@@ -1,0 +1,611 @@
+% =======================================================================
+% บทที่ 8: การสังเคราะห์แบบล่างขึ้นบนและเคมีเชิงฟิสิกส์ (Bottom-Up Chemical Synthesis and Self-Assembly)
+% =======================================================================
+\chapter{การสังเคราะห์แบบล่างขึ้นบนและเคมีเชิงฟิสิกส์}
+\label{ch:chapter_08}
+
+\begin{flushleft}
+\displayfont\large\color{nanoTeal!90!black}\textbf{Bottom-Up Chemical Synthesis and Self-Assembly}\\
+\displayfont\small\color{nanoSlate!80}ทฤษฎีนิวเคลียส การเจริญของผลึก กระบวนการโซล--เจล ไฮโดรเทอร์มอล และการประกอบตัวเองระดับโมเลกุล
+\end{flushleft}
+\vspace{6pt}
+
+\subsection{แนวคิดหลัก}\label{uxe41uxe19uxe27uxe04uxe14uxe2buxe25uxe01}
+
+การสังเคราะห์แบบล่างขึ้นบนสร้างวัสดุจากอะตอม ไอออน โมเลกุล หรือคลัสเตอร์
+การได้อนุภาคขนาดเล็กไม่ได้ขึ้นกับสารตั้งต้นเพียงอย่างเดียว
+แต่ขึ้นกับการแข่งขันระหว่างการเกิดนิวเคลียส การเติบโต และการรวมตัว
+บทนี้เชื่อมอุณหพลศาสตร์กับการขนส่งมวล
+แล้วใช้หลักฐานการวัดตรวจว่าผลิตภัณฑ์ตรงกับเป้าหมายหรือไม่
+
+\section{แผนการเรียนรู้}\label{uxe41uxe1cuxe19uxe01uxe32uxe23uxe40uxe23uxe22uxe19uxe23}
+
+สัปดาห์ที่ 8 สอดคล้องกับ CLO 1 CLO 2 และ CLO 4 ตามโครงร่างรายวิชา
+แผนเสนอใช้บรรยาย 2 ชั่วโมงและกิจกรรมข้อมูล 2 ชั่วโมง
+โดยจัดเวลาสอบกลางภาคแยกจากกิจกรรมนี้
+
+1. อธิบายแรงขับเชิงปริมาตรและต้นทุนพลังงานผิวในการเกิดนิวเคลียส
+
+2. หาและตีความรัศมีวิกฤตกับกำแพงพลังงานภายใต้สมมติฐานที่กำหนด
+
+3. แยกการเกิดนิวเคลียส การเติบโต การรวมตัว และ Ostwald ripening
+
+4. เปรียบเทียบการตกสะกอน โซล--เจล และ CVD จากกลไกและข้อจำกัด
+
+5. ออกแบบชุดควบคุมสำหรับกรณีศึกษาสารสกัดพืชและประเมินหลักฐาน
+
+6. วิเคราะห์การกระจายขนาดและรายงานข้อจำกัดของ TEM DLS และ XRD
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1179}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4421}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3979}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{เวลา}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{เนื้อหา}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{หลักฐานการเรียนรู้}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+35 นาที & พลังงานและรัศมีวิกฤต & กราฟและคำตอบเชิงหน่วย \\
+25 นาที & การเติบโตและการกระจายขนาด & อธิบายแบบจำลอง \\
+30 นาที & เปรียบเทียบวิธีสังเคราะห์ & ตารางเลือกวิธี \\
+30 นาที & ชุดควบคุมและการวัด & แผนตรวจสอบผลิตภัณฑ์ \\
+120 นาที & กิจกรรมข้อมูลจำลอง & รายงานและอภิปราย \\
+\end{longtable}
+}
+
+\subsection{พื้นฐานและสัญลักษณ์}\label{uxe1euxe19uxe10uxe32uxe19uxe41uxe25uxe30uxe2auxe0duxe25uxe01uxe29uxe13}
+
+ใช้ความรู้เรื่องพลังงานผิวจากบทที่ 1 และโครงสร้างผลึกกับสมบัติทางแสงจากบทที่ 4--5 $\gamma$
+คือพลังงานรอยต่อเฟสต่อพื้นที่ หน่วย J/$\text{m}^2$ และ $\Delta$g$_v$ คือความต่างพลังงานอิสระต่อปริมาตร หน่วย
+J/$\text{m}^3$ ส่วน r คือรัศมีนิวเคลียส T ใช้เคลวิน และ kB คือค่าคงที่โบลต์ซมันน์
+
+ตัวเลขและกราฟที่ระบุว่าเป็นแบบจำลองใช้ฝึกวิเคราะห์
+ไม่ใช่เงื่อนไขรับรองสำหรับการสังเคราะห์วัสดุจริง
+
+\section{พลังงานการเกิดนิวเคลียส}\label{uxe1euxe25uxe07uxe07uxe32uxe19uxe01uxe32uxe23uxe40uxe01uxe14uxe19uxe27uxe40uxe04uxe25uxe22uxe2a}
+
+เมื่อเฟสใหม่มีพลังงานอิสระเชิงปริมาตรต่ำกว่าเฟสเดิม การสร้างปริมาตรเฟสใหม่ช่วยลดพลังงาน
+แต่ต้องจ่ายพลังงานสร้างรอยต่อระหว่างเฟส สำหรับนิวเคลียสทรงกลมซึ่งมี $\gamma$
+คงที่และเป็นไอโซทรอปิก ได้ผลรวมดังนี้ [1]
+
+$\Delta$G(r) = 4$\pi$r$^2\gamma$ + (4$\pi$r$^3$/3)$\Delta$g$_v$ (8.1)
+
+กำหนด $\Delta$g$_v$ \textless{} 0 เมื่อเฟสใหม่ได้เปรียบทางอุณหพลศาสตร์
+พจน์แรกเป็นบวกและแปรตาม r$^2$ ส่วนพจน์ที่สองเป็นลบและแปรตาม r$^3$
+จึงมีจุดสูงสุดระหว่างคลัสเตอร์เล็กกับอนุภาคที่เติบโตต่อได้
+
+d$\Delta$G/dr = 8$\pi$r$\gamma$ + 4$\pi$r$^2\Delta$g$_v$ = 0
+
+r* = -2$\gamma$/$\Delta$g$_v$ $\Delta$G* = 16$\pi\gamma^3$/[3($\Delta$g$_v$)$^2$] (8.2)
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 8.1 กราฟพลังงานเมื่อ $\gamma$ = 0.10 J/$\text{m}^2$ และ $\Delta$g$_v$ = -1.0$\times10^8$ J/$\text{m}^3$ เส้นประแสดงรัศมีวิกฤต 2 nm}]{images/chapter_08/media/image1.png}
+\caption{กราฟพลังงานเมื่อ $\gamma$ = 0.10 J/$\text{m}^2$ และ $\Delta$g$_v$ = -1.0$\times10^8$ J/$\text{m}^3$
+เส้นประแสดงรัศมีวิกฤต 2 nm}
+\end{figure}
+
+\begin{worked}[ตัวอย่าง 8.1
+รัศมีวิกฤตและกำแพงพลังงาน]
+แทนค่าตามรูปได้ r* = 2.0$\times10^{-9}$ m = 2.0 nm และ $\Delta$G* = 1.68$\times10^{-18}$ J $\approx$ 10.46 eV
+ที่ 300 K มี kBT $\approx$ 0.02585 eV จึงได้ $\Delta$G*/kBT $\approx$ 405
+ตัวเลขนี้ชี้ว่ากำแพงสูงในแบบจำลองที่สมมติ ไม่ใช่คำยืนยันว่าวัสดุชนิดใดจะไม่เกิดอนุภาค
+เพราะเส้นทางจริงอาจมีผิวช่วยหรือกลไกอื่น
+
+จุด r* เป็นจุดสูงสุดของพลังงาน ไม่ใช่ขนาดสุดท้ายของผลิตภัณฑ์ และไม่ใช่รัศมีที่ $\Delta$G = 0
+ซึ่งในแบบจำลองนี้อยู่ที่ 3$\gamma$/\textbar $\Delta$g$_v$\textbar{} = 1.5r*
+การเกิดจริงเป็นกระบวนการเชิงสถิติ ไม่ใช่เกณฑ์ตัดแบบเด็ดขาดของอนุภาคทุกเม็ด
+\end{worked}
+\section{แรงขับและข้อจำกัดของแบบจำลอง}\label{uxe41uxe23uxe07uxe02uxe1auxe41uxe25uxe30uxe02uxe2duxe08uxe33uxe01uxe14uxe02uxe2duxe07uxe41uxe1auxe1auxe08uxe33uxe25uxe2duxe07}
+
+\begin{worked}[ตัวอย่าง 8.2
+ความไวต่อพลังงานผิวและแรงขับ]
+ถ้าเพิ่ม \textbar $\Delta$g$_v$\textbar{} เป็นสองเท่าโดยคง $\gamma$ จะได้ r* เหลือครึ่งหนึ่ง และ $\Delta$G*
+เหลือหนึ่งในสี่ คือ 1.0 nm และประมาณ 2.61 eV ถ้าเพิ่ม $\gamma$ เป็นสองเท่าโดยคง $\Delta$g$_v$ จะได้
+r* เพิ่มสองเท่าและ $\Delta$G* เพิ่มแปดเท่า ความคลาดเคลื่อนของ $\gamma$ จึงมีผลต่อกำแพงพลังงานมาก
+\end{worked}
+\subsection{เชื่อมกับสภาวะอิ่มตัวยิ่งยวด}\label{uxe40uxe0auxe2duxe21uxe01uxe1auxe2auxe20uxe32uxe27uxe30uxe2duxe21uxe15uxe27uxe22uxe07uxe22uxe27uxe14}
+
+ในแบบจำลองสารละลายอุดมคติของหน่วยเติบโตชนิดเดียว กำหนด S = c/c\_eq
+\textgreater{} 1 และ v เป็นปริมาตรต่อหน่วยในเฟสใหม่
+สามารถเขียนแรงขับต่อปริมาตรประมาณ -kBT ln(S)/v ได้
+สำหรับสารละลายจริงควรใช้กิจกรรมทางเคมีและปฏิกิริยาที่สมดุล
+ไม่แทนความเข้มข้นรวมโดยอัตโนมัติ
+
+$\Delta$g$_v$ $\approx$ -kBT ln(S)/v r* $\approx$ 2$\gamma$v/[kBT ln(S)] (8.3)
+
+\begin{worked}[ตัวอย่าง 8.3 เปรียบเทียบ S โดยไม่ต้องทราบ
+v]
+เมื่อ $\gamma$ v และ T คงที่ การเปลี่ยน S จาก 2 เป็น 4 ทำให้ ln(S) เพิ่มเป็นสองเท่า
+รัศมีวิกฤตจึงเหลือครึ่งหนึ่ง และกำแพงพลังงานเหลือหนึ่งในสี่
+นี่ไม่ใช่ข้อสรุปว่าการเพิ่มความเข้มข้นสองเท่าจะให้ผลเช่นนี้เสมอ เพราะ $c_{\text{eq}}$
+และองค์ประกอบที่ทำปฏิกิริยาอาจเปลี่ยนด้วย
+\end{worked}
+\subsection{การเกิดนิวเคลียสบนผิว}\label{uxe01uxe32uxe23uxe40uxe01uxe14uxe19uxe27uxe40uxe04uxe25uxe22uxe2auxe1auxe19uxe1cuxe27}
+
+ผนังภาชนะ สิ่งเจือปน หรือเมล็ดผลึกอาจช่วยลดต้นทุนการสร้างรอยต่อ เรียกว่า heterogeneous
+nucleation ในแบบจำลองหมวกทรงกลมบนผิวราบ กำแพงลดด้วยตัวประกอบ f($\theta$) โดย $\theta$
+เป็นมุมสัมผัสที่วัดผ่านเฟสเกิดใหม่ แต่รัศมีความโค้งวิกฤตคงเดิมเมื่อใช้ $\gamma$ และแรงขับเดียวกัน
+[1]
+
+f($\theta$) = (2 + cos$\theta$)(1 - cos$\theta$)$^2$/4
+
+$\Delta$G*het = f($\theta$) $\Delta$G*hom (8.4)
+
+ที่ $\theta$ = 90$^\circ$ ได้ f = 0.5 ความสัมพันธ์นี้ไม่ครอบคลุมผิวโค้งซับซ้อน ความเค้น
+หรือโครงสร้างระดับโมเลกุลทั้งหมด
+
+\subsection{เมื่อใดควรระวังการใช้ทฤษฎีคลาสสิก}\label{uxe40uxe21uxe2duxe43uxe14uxe04uxe27uxe23uxe23uxe30uxe27uxe07uxe01uxe32uxe23uxe43uxe0auxe17uxe24uxe29uxe0euxe04uxe25uxe32uxe2auxe2auxe01}
+
+นิวเคลียสเล็กมากอาจไม่มีผิวต่อเนื่องหรือ $\gamma$ แบบวัสดุก้อน
+อนุภาคอาจเกิดผ่านคลัสเตอร์สารตั้งต้นหรือหลายขั้น
+กลไกที่สอดคล้องกับกราฟหนึ่งรูปจึงยังไม่ถือว่าพิสูจน์แล้ว
+ต้องวัดตามเวลาและตรวจเส้นทางทางเคมีประกอบ
+
+\section{การเกิดและการเติบโตตามเวลา}\label{uxe01uxe32uxe23uxe40uxe01uxe14uxe41uxe25uxe30uxe01uxe32uxe23uxe40uxe15uxe1auxe42uxe15uxe15uxe32uxe21uxe40uxe27uxe25uxe32}
+
+ภาพแบบ LaMer ใช้อธิบายแนวคิดว่าหน่วยเติบโตสะสมจนเข้าสู่ช่วงเกิดนิวเคลียสอย่างรวดเร็ว
+แล้วความเข้มข้นลดลงจนการเกิดใหม่ลดลง ขณะที่อนุภาคเดิมยังเติบโตได้
+งานต้นฉบับศึกษาระบบไฮโดรซอล [2]
+ภาพแนวคิดนี้ไม่ใช่กลไกสากลของอนุภาคโลหะหรือออกไซด์ทุกระบบ
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 8.2 ภาพแนวคิดความเข้มข้นหน่วยเติบโตกับเวลา แถบสีแทนช่วงเกิดนิวเคลียสโดยประมาณ เส้นเป็นข้อมูลสังเคราะห์ ไม่ใช่ผลฟิตสมการจลนพลศาสตร์}]{images/chapter_08/media/image2.png}
+\caption{ภาพแนวคิดความเข้มข้นหน่วยเติบโตกับเวลา
+แถบสีแทนช่วงเกิดนิวเคลียสโดยประมาณ เส้นเป็นข้อมูลสังเคราะห์
+ไม่ใช่ผลฟิตสมการจลนพลศาสตร์}
+\end{figure}
+
+การเกิดนิวเคลียสในช่วงเวลาสั้นทำให้อายุอนุภาคใกล้กัน แต่การได้ขนาดแคบยังขึ้นกับอัตราเติบโต
+การผสม การป้อนหน่วยเติบโต และการรวมตัว
+จึงไม่ควรสรุปว่ามีการกระจายขนาดแคบแล้วต้องเกิดแบบ burst nucleation เสมอ
+
+\subsection{แบบจำลองการเติบโตที่จำกัดด้วยการแพร่}\label{uxe41uxe1auxe1auxe08uxe33uxe25uxe2duxe07uxe01uxe32uxe23uxe40uxe15uxe1auxe42uxe15uxe17uxe08uxe33uxe01uxe14uxe14uxe27uxe22uxe01uxe32uxe23uxe41uxe1euxe23}
+
+พิจารณาทรงกลมโดดเดี่ยวในตัวกลางนิ่งที่มีการแพร่แบบกึ่งคงตัว ให้ D เป็นสัมประสิทธิ์การแพร่ c$\infty$
+และ cs เป็นจำนวนหน่วยเติบโตต่อปริมาตรไกลจากและที่ผิวอนุภาค และ v
+เป็นปริมาตรต่อหน่วยที่รวมเข้าอนุภาค อัตราหน่วยที่เข้าถึงผิวคือ 4$\pi$rD(c$\infty$-cs)
+
+dr/dt = Dv(c$\infty$ - cs)/r = K/r
+
+r$^2$(t) = r$_0^2$ + 2Kt (8.5)
+
+สมการอินทิเกรตนี้ใช้เมื่อ K คงที่ หน่วย K เป็น $\text{m}^2$/s หากหน่วยเติบโตลดลงตามเวลา
+ปฏิกิริยาที่ผิวช้า หรืออนุภาคอยู่หนาแน่นจนสนามการแพร่ทับซ้อน ต้องปรับแบบจำลอง
+
+\begin{worked}[ตัวอย่าง 8.4
+รัศมีโตโดยไม่เป็นเส้นตรง]
+ให้ r$_0$ = 2 nm และ K = 1 $\text{nm}^2$/s ที่ t = 10 s ได้ r = $\sqrt{}$(4+20) = 4.90 nm
+เส้นผ่านศูนย์กลางเท่ากับ 9.80 nm ไม่ใช่ 4.90 nm ค่า dr/dt ที่เวลาเริ่มต้นเท่ากับ 0.50
+nm/s และที่ 10 s ประมาณ 0.204 nm/s
+\end{worked}
+\section{การเปลี่ยนขนาดและการรวมตัว}\label{uxe01uxe32uxe23uxe40uxe1buxe25uxe22uxe19uxe02uxe19uxe32uxe14uxe41uxe25uxe30uxe01uxe32uxe23uxe23uxe27uxe21uxe15uxe27}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 8.3 ผลจากสมการ (8.5) รัศมีเพิ่มแบบรากที่สอง แต่ r² เพิ่มเชิงเส้น การทดสอบกราฟนี้ต้องตรวจสมมติฐาน K คงที่ด้วย}]{images/chapter_08/media/image3.png}
+\caption{ผลจากสมการ (8.5) รัศมีเพิ่มแบบรากที่สอง แต่ r$^2$ เพิ่มเชิงเส้น
+การทดสอบกราฟนี้ต้องตรวจสมมติฐาน K คงที่ด้วย}
+\end{figure}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2210}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3537}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3831}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{กระบวนการ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{สิ่งที่เปลี่ยน}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{หลักฐานที่ควรหา}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+การเติบโตจากหน่วยเล็ก & มวลของอนุภาคเดิมเพิ่ม & ความเข้มข้นและขนาดตามเวลา \\
+การรวมกลุ่ม & อนุภาคหลายเม็ดอยู่เป็นกลุ่ม & ภาพและขนาดในสารแขวนลอย \\
+การเชื่อมรวม & รอยต่อระหว่างเม็ดหายไปบางส่วน & ภาพความละเอียดสูงและโครงสร้าง \\
+Ostwald ripening & เม็ดเล็กละลาย เม็ดใหญ่เติบโต &
+การเปลี่ยนประชากรและเฟสของเหลว \\
+\end{longtable}
+}
+
+ผิวโค้งของอนุภาคเล็กอาจเพิ่มศักย์เคมี ทำให้ความสามารถละลายสมดุลสูงกว่าอนุภาคใหญ่
+การถ่ายเทวัสดุผ่านสารละลายจึงเป็นกลไกหนึ่งของ Ostwald ripening
+ซึ่งต่างจากอนุภาคชนแล้วติดกัน
+
+\subsection{สารเคลือบผิวและเสถียรภาพ}\label{uxe2auxe32uxe23uxe40uxe04uxe25uxe2duxe1auxe1cuxe27uxe41uxe25uxe30uxe40uxe2auxe16uxe22uxe23uxe20uxe32uxe1e}
+
+ลิแกนด์หรือพอลิเมอร์ที่ผิวอาจเปลี่ยนพลังงานผิว ชะลอการเติมหน่วยเติบโตบางหน้า
+และสร้างแรงกีดกันเชิงสเตอริก ประจุผิวอาจช่วยให้อนุภาคผลักกัน แต่เกลือ pH
+และตัวทำละลายเปลี่ยนแรงเหล่านี้ได้
+การเติมสารเคลือบมากจึงไม่ได้รับรองว่าจะได้อนุภาคเล็กหรือเสถียรกว่าเสมอ
+
+\subsection{คำถามเชื่อมกับการวัด}\label{uxe04uxe33uxe16uxe32uxe21uxe40uxe0auxe2duxe21uxe01uxe1auxe01uxe32uxe23uxe27uxe14}
+
+ถ้า TEM พบเม็ดขนาดใกล้เดิม แต่ DLS ให้ขนาดเพิ่มขึ้นมากหลังเก็บไว้
+ควรตั้งสมมติฐานเรื่องการรวมกลุ่มหรือการเปลี่ยนชั้นผิว แล้วตรวจด้วยข้อมูลเพิ่มเติม
+ไม่ควรสรุปทันทีว่าทุกเม็ดเติบโตโดยการเติมอะตอม
+
+\section{เปรียบเทียบวิธีสังเคราะห์}\label{uxe40uxe1buxe23uxe22uxe1auxe40uxe17uxe22uxe1auxe27uxe18uxe2auxe07uxe40uxe04uxe23uxe32uxe30uxe2b}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2063}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3684}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3831}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{วิธี}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{กลไกหลัก}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ตัวแปรที่ต้องควบคุม}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+การตกสะกอน & เกิดเฟสของแข็งเมื่อสภาวะเอื้อ & กิจกรรมไอออน pH การผสม เวลา \\
+การรีดักชันในสารละลาย & เปลี่ยนสถานะออกซิเดชันและเกิดอนุภาค & ตัวรีดิวซ์ สารเคลือบ
+อุณหภูมิ \\
+โซล--เจล & สร้างโครงข่ายจากสารตั้งต้นในของเหลว & น้ำ ตัวเร่งปฏิกิริยา การบ่ม
+การทำแห้ง \\
+CVD & สารตั้งต้นเฟสไอทำปฏิกิริยาและสะสม & อุณหภูมิ การไหล ความดัน เคมีผิว \\
+\end{longtable}
+}
+
+\subsection{การตกสะกอนและกรณี
+ZnO}\label{uxe01uxe32uxe23uxe15uxe01uxe2auxe30uxe01uxe2duxe19uxe41uxe25uxe30uxe01uxe23uxe13-zno}
+
+การเกินเงื่อนไขสมดุลการละลายอาจเอื้อต่อการตกสะกอน แต่ pH มีผลทั้งต่อสปีชีส์ของไอออน
+สารเชิงซ้อน และอัตราปฏิกิริยา การเพิ่ม pH จึงไม่ให้ผลทิศทางเดียวในทุกระบบ
+สารประกอบสังกะสีที่ตกออกมาอาจเป็นไฮดรอกไซด์หรือสารตั้งต้นอื่น
+ต้องตรวจเฟสหลังการแปรสภาพ ไม่เรียกตะกอนทุกชนิดว่า ZnO
+
+\subsection{โซล--เจล}\label{uxe42uxe0buxe25uxe40uxe08uxe25}
+
+IUPAC อธิบาย sol--gel process
+ว่าเป็นการสร้างโครงข่ายจากสารละลายผ่านการเปลี่ยนจากสารตั้งต้นของเหลวเป็นโซล เจล
+และในหลายกรณีเป็นโครงข่ายแห้ง [3]
+ตัวอย่างสารตั้งต้นแอลคอกไซด์เกิดไฮโดรลิซิสและควบแน่นได้ดังสมการเชิงแบบแผน
+
+M--OR + H$_2$O $\rightarrow$ M--OH + ROH
+
+M--OH + HO--M $\rightarrow$ M--O--M + H$_2$O
+
+M แทนศูนย์กลางธาตุในโครงสร้างและ R แทนหมู่อินทรีย์ สมการนี้แสดงพันธะเฉพาะส่วน
+ไม่ใช่สมการรวมของสารตั้งต้นทุกชนิด ขั้นทำแห้งและให้ความร้อนอาจทำให้หดตัว เกิดรูพรุน
+เปลี่ยนเฟส หรือโตของเกรน จึงต้องแยกขนาดโครงข่าย รูพรุน อนุภาค และโดเมนผลึก
+
+\subsection{การเลือกวิธีตามเป้าหมาย}\label{uxe01uxe32uxe23uxe40uxe25uxe2duxe01uxe27uxe18uxe15uxe32uxe21uxe40uxe1buxe32uxe2buxe21uxe32uxe22}
+
+ถ้าต้องการสารแขวนลอยเพื่อศึกษาสมบัติทางแสง
+วิธีในสารละลายอาจเหมาะต่อการเก็บตัวอย่างตามเวลา
+หากต้องการโครงข่ายหรือสารเคลือบออกไซด์ โซล--เจลเป็นทางเลือก
+ส่วนฟิล์มที่สร้างจากปฏิกิริยาเฟสไออาจใช้ CVD การตัดสินใจต้องรวมความเข้ากันได้ของฐานรอง
+ความบริสุทธิ์ รูปร่าง และอุปกรณ์ ไม่เลือกจากขนาดเฉลี่ยอย่างเดียว
+
+\section{CVD
+กับการขนส่งและปฏิกิริยา}\label{cvd-uxe01uxe1auxe01uxe32uxe23uxe02uxe19uxe2auxe07uxe41uxe25uxe30uxe1buxe0fuxe01uxe23uxe22uxe32}
+
+CVD เชื่อมการขนส่งสารตั้งต้นในแก๊ส การดูดซับ ปฏิกิริยาที่ผิว และการกำจัดผลพลอยได้ [4]
+ต่างจากภาพ PVD ในบทที่ 7 ที่เน้นสร้างไอด้วยกลไกกายภาพ
+อย่างไรก็ตามระบบจริงอาจมีหลายกลไกร่วมกัน
+
+แบบจำลองหนึ่งมิติอย่างง่ายให้ km เป็นสัมประสิทธิ์ขนส่งมวล และ ks
+เป็นสัมประสิทธิ์ปฏิกิริยาผิวอันดับหนึ่ง ทั้งคู่มีหน่วย m/s หาก cg และ cs
+เป็นความเข้มข้นจำนวนต่อปริมาตร จะมีฟลักซ์สถานะคงตัวดังนี้
+
+J = km(cg - cs) = ks cs
+
+J = keff cg keff = km ks/(km + ks) (8.6)
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 8.4 แบบจำลอง ks = $10^3$ exp[-0.50/(kBT)] m/s โดย kB ใช้ eV/K และ km = 0.5 m/s ค่าทั้งหมดเป็นสมมติฐานเพื่อแสดงการเปลี่ยนกลไกจำกัดอัตรา}]{images/chapter_08/media/image4.png}
+\caption{แบบจำลอง ks = $10^3$ exp[-0.50/(kBT)] m/s โดย kB ใช้
+eV/K และ km = 0.5 m/s ค่าทั้งหมดเป็นสมมติฐานเพื่อแสดงการเปลี่ยนกลไกจำกัดอัตรา}
+\end{figure}
+
+เมื่อ ks น้อยกว่า km มาก อัตราถูกจำกัดด้วยปฏิกิริยาและ keff ใกล้ ks เมื่อ ks มากกว่า km
+มาก การขนส่งจำกัดอัตราและ keff ใกล้ km กราฟจริงอาจไม่คงราบเพราะ km
+องค์ประกอบแก๊ส และปฏิกิริยาอื่นเปลี่ยนตามอุณหภูมิ
+
+\begin{worked}[ตัวอย่าง 8.5
+ความต้านทานสองขั้น]
+ให้ km = 0.020 m/s และ ks = 0.0050 m/s จะได้ keff = 0.0040 m/s ถ้า cg =
+1.0$\times$10$^{20}$ หน่วย/$\text{m}^3$ จะได้ J = 4.0$\times$10$^{17}$ หน่วย/($\text{m}^2$ s)
+การแปลงเป็นอัตราความหนาต้องรู้ปริมาตรที่สะสมต่อหน่วยและสโตอิชิโอเมทรีเพิ่มเติม
+
+สมการนี้สมมติสภาวะคงตัว ปฏิกิริยาอันดับหนึ่ง และไม่มีปฏิกิริยาในแก๊สอย่างมีนัยสำคัญ
+จึงไม่ใช่แบบจำลองเครื่องปฏิกรณ์ครบถ้วน
+\end{worked}
+\section{สารสกัดพืชและหลักฐานของผลิตภัณฑ์}\label{uxe2auxe32uxe23uxe2auxe01uxe14uxe1euxe0auxe41uxe25uxe30uxe2buxe25uxe01uxe10uxe32uxe19uxe02uxe2duxe07uxe1cuxe25uxe15uxe20uxe13uxe11}
+
+องค์ประกอบในสารสกัดอาจเป็นตัวรีดิวซ์ สารประสาน หรือสารเคลือบผิว
+แต่บทบาทต้องพิสูจน์ในระบบที่ศึกษา ไม่ถือว่าพืชทุกชนิดทำหน้าที่เหมือนกัน สำหรับ Ag การเปลี่ยน
+Ag$^{+}$ เป็น Ag$^0$ ต้องมีการรับอิเล็กตรอน ส่วนการสร้าง ZnO ไม่จำเป็นต้องเป็นการรีดิวซ์ $\text{Zn}^{2+}$
+เป็นโลหะสังกะสี
+
+\subsection{กรณีศึกษาจากงานวิจัย}\label{uxe01uxe23uxe13uxe28uxe01uxe29uxe32uxe08uxe32uxe01uxe07uxe32uxe19uxe27uxe08uxe22}
+
+งานวิจัย AgNPs จากสารสกัด Agrimonia eupatoria รายงานการใช้ TEM และ HRTEM
+ตรวจรูปร่างและระนาบผลึก ร่วมกับ EDS ตรวจธาตุ
+ผู้วิจัยยังอภิปรายสัญญาณคลอรีนและความเป็นไปได้ของ AgCl ร่วมด้วย [5]
+กรณีนี้แสดงว่าแม้พบเงินและอนุภาค ก็ยังต้องพิจารณาเฟสร่วมและองค์ประกอบของตัวอย่าง
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2063}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4126}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3389}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ชุด}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{คำถามที่ตรวจ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{สิ่งที่ต้องเทียบให้ตรง}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ตัวทำละลาย & สัญญาณพื้นหลังเป็นเท่าใด & ภาชนะและทางเดินแสง \\
+สารสกัดอย่างเดียว & สารสกัดให้สีหรือกระเจิงเท่าใด & ความเข้มข้นหลังเจือจาง \\
+สารตั้งต้นอย่างเดียว & เกิดการเปลี่ยนแปลงโดยไม่มีสารสกัดหรือไม่ & เวลา แสง อุณหภูมิ \\
+ระบบผสม & สัญญาณใหม่สัมพันธ์กับผลิตภัณฑ์ใด & ปริมาตรรวมและประวัติการเตรียม \\
+\end{longtable}
+}
+
+สีหรือแถบ UV--Vis เป็นหลักฐานประกอบที่ไวต่อขนาด รูปร่าง ตัวกลาง และการรวมกลุ่ม
+จึงไม่ยืนยันเฟสหรือความบริสุทธิ์เพียงลำพัง FTIR ช่วยเปรียบเทียบหมู่ฟังก์ชัน
+แต่ไม่ระบุโมเลกุลตัวรีดิวซ์หนึ่งชนิดได้เด็ดขาดโดยไม่มีการแยกวิเคราะห์
+
+\subsection{ความทำซ้ำได้และคำว่า
+green}\label{uxe04uxe27uxe32uxe21uxe17uxe33uxe0buxe33uxe44uxe14uxe41uxe25uxe30uxe04uxe33uxe27uxe32-green}
+
+ควรบันทึกชนิดและส่วนของพืช แหล่งเก็บ อายุการเก็บ วิธีเตรียม ค่า pH
+และตัวชี้วัดองค์ประกอบที่เหมาะสม เปรียบเทียบอย่างน้อยหลายชุดเตรียมอิสระ
+แยกความแปรผันของการสกัดออกจากการอ่านเครื่องซ้ำ
+การกล่าวว่าเป็นมิตรต่อสิ่งแวดล้อมควรพิจารณาตัวทำละลาย พลังงาน ของเสีย
+และการจัดการผลิตภัณฑ์ตลอดกระบวนการ ไม่ตัดสินจากคำว่า ``ธรรมชาติ''
+
+\section{ขนาดที่วัดขึ้นกับวิธีวัด}\label{uxe02uxe19uxe32uxe14uxe17uxe27uxe14uxe02uxe19uxe01uxe1auxe27uxe18uxe27uxe14}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1474}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3979}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4126}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{วิธี}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ปริมาณที่ให้ข้อมูล}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ข้อจำกัดหลัก}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TEM & ขนาดและรูปร่างจากภาพฉาย & การสุ่มภาพและการเตรียมตัวอย่าง \\
+DLS & ขนาดไฮโดรไดนามิกจากการแพร่ & การถ่วงน้ำหนักและกลุ่มอนุภาคใหญ่ \\
+XRD & เฟสและขนาดโดเมนผลึกจากความกว้างพีก & ความเครียดและการขยายพีกของเครื่อง \\
+UV--Vis & สเปกตรัมการสูญเสียแสง & สี รูปร่าง ตัวกลาง และการกระเจิง \\
+\end{longtable}
+}
+
+DLS ใช้การเปลี่ยนแปลงความเข้มแสงตามเวลาเชื่อมกับการเคลื่อนที่บราวเนียน
+ขนาดที่ได้รวมผลชั้นผิวและตัวกลาง ไม่ใช่ขนาดแกนจาก TEM โดยตรง [6,7]
+ในแบบจำลองทรงกลมเจือจาง ความสัมพันธ์ Stokes--Einstein เขียนได้เป็น
+
+D = kBT/(3$\pi\eta$dH) (8.7)
+
+\begin{worked}[ตัวอย่าง 8.6
+เส้นผ่านศูนย์กลางไฮโดรไดนามิก]
+ให้ T = 298 K ความหนืด $\eta$ = 0.89$\times10^{-3}$ Pa s และ D = 2.45$\times10^{-11}$ $\text{m}^2$/s จะได้ dH
+$\approx$ 2.00$\times10^{-8}$ m = 20.0 nm ต้องใช้ความหนืดของตัวกลางจริงและระบุอุณหภูมิ
+
+\begin{center}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 8.5 ซ้ายชุดข้อมูลขนาดสมมติห้าอนุภาค ขวาเปรียบเทียบความเข้มต่ออนุภาคในขีดจำกัด Rayleigh เมื่อองค์ประกอบและเงื่อนไขแสงเหมือนกัน}]{images/chapter_08/media/image5.png}
+\captionof{figure}{ซ้ายชุดข้อมูลขนาดสมมติห้าอนุภาค
+ขวาเปรียบเทียบความเข้มต่ออนุภาคในขีดจำกัด Rayleigh
+เมื่อองค์ประกอบและเงื่อนไขแสงเหมือนกัน}
+\end{center}
+\end{worked}
+\begin{worked}[ตัวอย่าง 8.7
+การกระจายขนาดและน้ำหนักของสัญญาณ]
+ข้อมูล 18 19 20 21 22 nm มีค่าเฉลี่ย 20 nm ส่วนเบี่ยงเบนมาตรฐานตัวอย่าง 1.58 nm และ
+CV = 100s/ค่าเฉลี่ย = 7.91\% ห้าอนุภาคใช้สาธิตสูตรเท่านั้น ไม่เพียงพอแทนประชากรจริง
+ในขีดจำกัด Rayleigh อนุภาค 40 nm ให้ความเข้มต่อเม็ดประมาณ (40/20)$^6$ = 64 เท่าของ
+20 nm จึงต้องระวังการตีความกราฟความเข้มเป็นจำนวนอนุภาค
+
+CV จากข้อมูลภาพไม่ใช่ PDI ของ DLS และขนาดโดเมนผลึกจาก XRD
+ไม่จำเป็นต้องเท่ากับเส้นผ่านศูนย์กลางอนุภาคหนึ่งเม็ด
+\end{worked}
+\section{กิจกรรมข้อมูลและการตรวจคำนวณ}\label{uxe01uxe08uxe01uxe23uxe23uxe21uxe02uxe2duxe21uxe25uxe41uxe25uxe30uxe01uxe32uxe23uxe15uxe23uxe27uxe08uxe04uxe33uxe19uxe27uxe13}
+
+ใช้สถานการณ์จำลอง ZnO หรือ AgNPs ตามโครงร่างรายวิชา
+ให้แต่ละกลุ่มกำหนดผลิตภัณฑ์เป้าหมายหนึ่งชนิดและออกแบบหลักฐานยืนยัน
+หากมีสื่อจำลองของรายวิชาให้ใช้ร่วมได้ กิจกรรมนี้ไม่ต้องเดินเครื่องหรือเตรียมสารจริง
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1326}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4716}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3537}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{เวลา}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{งาน}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ผลส่ง}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0--20 นาที & กำหนดคำถามและชุดควบคุม & ตารางตัวแปร \\
+20--45 นาที & เปลี่ยน $\gamma$ และ $\Delta$g$_v$ ในสมการ & กราฟและการอธิบาย \\
+45--70 นาที & ทดสอบ r$^2$ กับเวลา & คำนวณและข้อจำกัด \\
+70--95 นาที & เปรียบเทียบ TEM DLS XRD & แผนเลือกเครื่องมือ \\
+95--120 นาที & อภิปรายความทำซ้ำได้ & รายงาน 2--3 หน้า \\
+\end{longtable}
+}
+
+\subsection{โจทย์ตัดสินใจ}\label{uxe42uxe08uxe17uxe22uxe15uxe14uxe2auxe19uxe43uxe08}
+
+สมมติระบบผสมมีสีใหม่ TEM พบเม็ดประมาณ 20 nm แต่ DLS ให้ 80 nm
+ให้เสนออย่างน้อยสองสมมติฐานและการวัดเพื่อแยกสมมติฐาน
+ห้ามใช้ตัวเลขต่างกันเป็นข้อสรุปว่าเครื่องใดผิดโดยไม่มีหลักฐาน
+
+\subsection{โค้ดตรวจตัวอย่างด้วย
+Python}\label{uxe42uxe04uxe14uxe15uxe23uxe27uxe08uxe15uxe27uxe2duxe22uxe32uxe07uxe14uxe27uxe22-python}
+
+from math import pi, sqrt\\
+from statistics import mean, stdev\\
+kb = 1.380649e-23\\
+e = 1.602176634e-19\\
+gamma, gv = 0.10, -1e8\\
+rcrit = -2*gamma/gv\\
+barrier = 16*pi*gamma**3/(3*gv**2)\\
+print("r* (nm), barrier (eV):", rcrit*1e9, barrier/e)\\
+print("barrier/kBT:", barrier/(kb*300))\\
+print("radius at 10 s (nm):", sqrt(2**2 + 2*1*10))\\
+print("keff (m/s):", .020*.005/(.020+.005))\\
+dh = kb*298/(3*pi*.89e-3*2.45e-11)\\
+print("hydrodynamic diameter (nm):", dh*1e9)\\
+a = [18, 19, 20, 21, 22]\\
+print("mean, sample SD, CV:", mean(a), stdev(a),\\
+100*stdev(a)/mean(a))
+
+ประเมิน 10 คะแนน แบ่งเป็นสมมติฐานและหน่วย 3 คะแนน การคำนวณ 3 คะแนน
+การเลือกหลักฐาน 3 คะแนน และการสื่อสาร 1 คะแนน
+การทดลองจริงต้องใช้วิธีที่ผู้สอนรับรองและระบบจัดการสารกับของเสียของห้องปฏิบัติการ
+
+\section{แบบฝึกหัดท้ายบท}\label{uxe41uxe1auxe1auxe1duxe01uxe2buxe14uxe17uxe32uxe22uxe1auxe17}
+
+1.
+อธิบายเหตุใดพลังงานผิวกับพลังงานเชิงปริมาตรมีเครื่องหมายต่างกันเมื่อเฟสใหม่มีเสถียรภาพกว่า
+
+2. หา r* และ $\Delta$G* เมื่อ $\gamma$ = 0.20 J/$\text{m}^2$ และ $\Delta$g$_v$ = -2.0$\times10^8$ J/$\text{m}^3$
+
+3. เมื่อ $\gamma$ คงเดิม แต่ \textbar $\Delta$g$_v$\textbar{} เพิ่มสามเท่า r* และ $\Delta$G*
+เปลี่ยนอย่างไร
+
+4. แยกความหมายของ r* กับรัศมีที่ $\Delta$G = 0
+
+5. ที่มุมสัมผัส 90$^\circ$ กำแพง heterogeneous nucleation เป็นกี่เท่าของ homogeneous
+ในแบบจำลองที่กำหนด
+
+6. ให้ r$_0$ = 3 nm และ K = 2 $\text{nm}^2$/s จงหารัศมีและเส้นผ่านศูนย์กลางที่ 10 s
+
+7. เหตุใดการกระจายขนาดแคบจึงไม่พิสูจน์กลไก LaMer โดยลำพัง
+
+8. ให้ km = ks = 0.010 m/s จงหา keff และอธิบายเหตุใดไม่เท่ากับผลบวก
+
+9. ค่า D ลดลงครึ่งหนึ่งโดย T และ $\eta$ คงที่ dH เปลี่ยนอย่างไร
+
+10. ข้อมูลขนาด 10 12 14 nm ให้ค่าเฉลี่ย SD ตัวอย่าง และ CV เท่าใด
+
+11. สีเปลี่ยนเมื่อผสมสารสกัดกับสารตั้งต้น ควรตรวจอะไรเพิ่มเพื่อยืนยัน AgNPs หรือ ZnO
+
+12. ออกแบบการแยกความแปรผันระหว่างชุดสกัดกับความแปรผันจากการอ่านเครื่องซ้ำ
+
+\subsection{คำถามสำหรับนักศึกษาครู}\label{uxe04uxe33uxe16uxe32uxe21uxe2auxe33uxe2buxe23uxe1auxe19uxe01uxe28uxe01uxe29uxe32uxe04uxe23}
+
+ออกแบบกิจกรรมใช้ลูกปัดแทนอนุภาคและกลุ่มอนุภาคเพื่ออธิบายเหตุใด ``ขนาด''
+จากภาพกับจากการเคลื่อนที่ในของเหลวจึงต่างกัน พร้อมระบุข้อจำกัดของอุปมาอย่างน้อยสองข้อ
+
+\section{แนวคำตอบและสรุป}\label{uxe41uxe19uxe27uxe04uxe33uxe15uxe2duxe1auxe41uxe25uxe30uxe2auxe23uxe1b}
+
+1. การสร้างรอยต่อมีต้นทุนบวก แต่การสร้างปริมาตรเฟสที่ได้เปรียบลดพลังงานอิสระ
+
+2. r* = 2.0 nm และ $\Delta$G* = 3.35$\times10^{-18}$ J $\approx$ 20.9 eV
+
+3. รัศมีเหลือ 1/3 และกำแพงเหลือ 1/9 เมื่อใช้สมมติฐานเดิม
+
+4. r* เป็นจุดสูงสุด ส่วนจุดพลังงานศูนย์ที่ไม่ใช่ r = 0 อยู่ที่ 1.5r*
+
+5. เท่ากับ 0.5 ภายใต้แบบจำลองหมวกทรงกลมบนผิวราบ
+
+6. r = $\sqrt{}$49 = 7 nm และเส้นผ่านศูนย์กลาง 14 nm
+
+7. กลไกหลายแบบอาจให้ผลปลายทางคล้ายกัน ต้องมีข้อมูลตามเวลาและเคมีของระบบ
+
+8. keff = 0.0050 m/s เพราะการขนส่งและปฏิกิริยาเป็นข้อจำกัดต่อเนื่องกัน
+
+9. dH เพิ่มสองเท่า ภายใต้แบบจำลอง Stokes--Einstein เดิม
+
+10. ค่าเฉลี่ย 12 nm SD ตัวอย่าง 2 nm และ CV $\approx$ 16.7\%
+
+11. ตรวจชุดควบคุมร่วมกับรูปร่างและขนาดจากภาพ เฟสจากการเลี้ยวเบน
+และองค์ประกอบจากวิธีเหมาะสม ไม่ให้สีหรือ EDS เพียงอย่างเดียวยืนยันเฟส
+
+12. เตรียมหลายชุดสกัดอิสระ สังเคราะห์ซ้ำในแต่ละชุด และอ่านตัวอย่างเดิมซ้ำ
+บันทึกโครงสร้างการทำซ้ำเพื่อไม่ถือการอ่านเครื่องซ้ำเป็นการเตรียมอิสระ
+
+\subsection{สรุปท้ายบท}\label{uxe2auxe23uxe1buxe17uxe32uxe22uxe1auxe17}
+
+การสร้างวัสดุจากหน่วยเล็กต้องเชื่อมแรงขับทางอุณหพลศาสตร์กับอัตราการขนส่งและปฏิกิริยา
+รัศมีวิกฤตอธิบายการแข่งขันของพลังงาน ไม่ใช่ขนาดผลิตภัณฑ์สุดท้าย
+การเลือกวิธีสังเคราะห์ต้องมาพร้อมการออกแบบชุดควบคุมและการวัดที่ตอบคำถามตรงกัน
+โดยเฉพาะการแยกขนาดแกน ขนาดไฮโดรไดนามิก และโดเมนผลึก
+
+\section{เอกสารอ้างอิงและที่มาภาพ}\label{uxe40uxe2duxe01uxe2auxe32uxe23uxe2duxe32uxe07uxe2duxe07uxe41uxe25uxe30uxe17uxe21uxe32uxe20uxe32uxe1e}
+
+[1] MATTER. Nucleation. สื่อการเรียนวัสดุศาสตร์เรื่อง homogeneous และ
+heterogeneous nucleation.
+https://www.matter.org.uk/matscicdrom/manual/nu.html
+
+[2] LaMer, V. K., \& Dinegar, R. H. (1950). Theory, Production and
+Mechanism of Formation of Monodispersed Hydrosols. Journal of the
+American Chemical Society, 72(11), 4847--4854.
+https://doi.org/10.1021/ja01167a001
+
+[3] IUPAC. Sol-gel process. Compendium of Chemical Terminology.
+https://doi.org/10.1351/goldbook.ST07151
+
+[4] Modeling of chemical vapor deposition: I. General considerations
+(1982). Journal of Crystal Growth.
+https://doi.org/10.1016/0022-0248(82)90101-4
+
+[5] Biosynthesis and characterization of silver nanoparticles
+synthesized using extracts of Agrimonia eupatoria L. and in vitro and in
+vivo studies of potential medicinal applications (2024). RSC Advances.
+https://doi.org/10.1039/D3RA07819A
+
+[6] Hackley, V. A., \& Clogston, J. D. (2015). Measuring the Size of
+Nanoparticles in Aqueous Media Using Batch-Mode Dynamic Light
+Scattering. NIST SP 1200-6. https://doi.org/10.6028/NIST.SP.1200-6
+
+[7] Dynamic light scattering distributions by any means (2021).
+Journal of Nanoparticle Research.
+https://doi.org/10.1007/s11051-021-05220-6
+
+\subsection{ที่มาของโครงบทและภาพประกอบ}\label{uxe17uxe21uxe32uxe02uxe2duxe07uxe42uxe04uxe23uxe07uxe1auxe17uxe41uxe25uxe30uxe20uxe32uxe1euxe1buxe23uxe30uxe01uxe2duxe1a}
+
+โครงหัวข้อและ CLO อ้างร่างเอกสารคำสอนรายวิชา 4014971 บทที่ 8
+การสังเคราะห์แบบล่างขึ้นบน ภาพเปิดบทและรูปที่ 8.1--8.5
+สร้างใหม่จากสมการหรือข้อมูลสังเคราะห์ที่ระบุในคำอธิบายภาพ
+ไม่ใช่ภาพถ่ายอนุภาคหรือข้อมูลทดลองของงานวิจัยที่อ้างอิง
+
+ตัวอย่างคำนวณ แบบฝึกหัด และกิจกรรมเรียบเรียงสำหรับการเรียนฟิสิกส์ระดับปริญญาตรี
+แหล่งออนไลน์ตรวจเพิ่มเติมในการจัดทำบทนี้

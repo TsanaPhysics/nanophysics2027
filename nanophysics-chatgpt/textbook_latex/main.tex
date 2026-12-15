@@ -1,0 +1,70 @@
+% =======================================================================
+% ตำราวิชาการ: นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology)
+% รหัสวิชา 4014971 3(2-2-5) สาขาวิชาฟิสิกส์
+% คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+% ผู้เขียน: ผู้ช่วยศาสตราจารย์ ดร.ชีวะ ทัศนา (Asst. Prof. Dr. Chewa Thassana)
+% ระบบเรียงพิมพ์: XeLaTeX มาตรฐาน Academic B5 (176 x 250 มม.)
+% =======================================================================
+\documentclass[11pt,twoside,openright]{book}
+
+\usepackage{style_nanophys}
+
+\begin{document}
+
+% -----------------------------------------------------------------------
+% ส่วนหน้า (Frontmatter: ปก, ลิขสิทธิ์/CIP, คำนำ, กรอบ OBE มคอ.3, สารบัญ)
+% -----------------------------------------------------------------------
+\frontmatter
+
+\input{frontmatter/cover}
+\input{frontmatter/copyright}
+\input{frontmatter/preface}
+\input{frontmatter/tqf3_summary}
+
+% หน้าสารบัญ สารบัญภาพ สารบัญตาราง
+\cleardoublepage
+\tableofcontents
+
+\cleardoublepage
+\listoffigures
+
+\cleardoublepage
+\listoftables
+
+% -----------------------------------------------------------------------
+% ส่วนเนื้อหาหลัก 13 บทเรียน (Mainmatter)
+% -----------------------------------------------------------------------
+\mainmatter
+
+\input{chapters/chapter_01}
+\input{chapters/chapter_02}
+\input{chapters/chapter_03}
+\input{chapters/chapter_04}
+\input{chapters/chapter_05}
+\input{chapters/chapter_06}
+\input{chapters/chapter_07}
+\input{chapters/chapter_08}
+\input{chapters/chapter_09}
+\input{chapters/chapter_10}
+\input{chapters/chapter_11}
+\input{chapters/chapter_12}
+\input{chapters/chapter_13}
+
+% -----------------------------------------------------------------------
+% ส่วนท้าย (Backmatter: ภาคผนวก ก-ข-ค, อภิธานศัพท์, บรรณานุกรม, ดัชนีคำค้น)
+% -----------------------------------------------------------------------
+\backmatter
+
+\appendix
+\input{backmatter/appendix_a}
+\input{backmatter/appendix_b}
+\input{backmatter/appendix_c}
+
+\input{backmatter/glossary}
+\input{backmatter/references_apa7}
+
+\cleardoublepage
+\printindex
+
+\end{document}
+

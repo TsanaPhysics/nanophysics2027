@@ -59,7 +59,7 @@ if os.path.exists(ai_agent_path):
     ai_txt = ai_txt.replace("code: '4124941'", "code: '4014971'")
     ai_txt = ai_txt.replace("title_th: 'วิทยาการคำนวณสำหรับการสอนวิทยาศาสตร์'", "title_th: 'นาโนเทคโนโลยีเชิงฟิสิกส์'")
     ai_txt = ai_txt.replace("title_en: 'Computational Science for Teaching Science'", "title_en: 'Physical Nanotechnology'")
-    ai_txt = ai_txt.replace("หลักสูตรครุศาสตรบัณฑิต (ค.บ. 4 ปี) ปรับปรุง พ.ศ. 2567", "หลักสูตรวิทยาศาสตรบัณฑิต (วท.บ. ฟิสิกส์) และ ครุศาสตรบัณฑิต (ค.บ. วิทยาศาสตร์ทั่วไป)")
+    ai_txt = ai_txt.replace("หลักสูตรครุศาสตรบัณฑิต (ค.บ. 4 ปี) ปรับปรุง พ.ศ. 2567", "สาขาวิชาฟิสิกส์")
     ai_txt = ai_txt.replace("วิทยาการคำนวณ 4124941", "นาโนเทคโนโลยีเชิงฟิสิกส์ 4014971")
     ai_txt = ai_txt.replace("Computational Science 4124941", "Physical Nanotechnology 4014971")
     ai_txt = ai_txt.replace("4124941 วิทยาการคำนวณสำหรับการสอนวิทยาศาสตร์", "4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology)")

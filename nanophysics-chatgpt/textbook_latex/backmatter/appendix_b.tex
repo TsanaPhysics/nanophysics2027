@@ -1,0 +1,65 @@
+% =======================================================================
+% ภาคผนวก ข: ตารางค่าคงที่ฟิสิกส์สากล หน่วยอนุพันธ์ และแบบจำลองคณิตศาสตร์
+% =======================================================================
+\chapter{ตารางค่าคงที่ฟิสิกส์สากลและสูตรคณิตศาสตร์พื้นฐาน}
+\label{app:constants}
+
+\section{ค่าคงที่ทางฟิสิกส์พื้นฐาน (Fundamental Physical Constants)}
+ค่าคงที่ทางฟิสิกส์สากลที่ใช้ในการคำนวณตลอดทั้งเล่ม อ้างอิงตามค่าแนะนำมาตรฐาน CODATA (2022/2026)
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{ค่าคงที่ทางฟิสิกส์สากลสำหรับนาโนฟิสิกส์}
+\label{tab:constants}
+\begin{tabularx}{\textwidth}{l c l X}
+\toprule
+\textbf{ปริมาณทางฟิสิกส์} & \textbf{สัญลักษณ์} & \textbf{ค่าเชิงตัวเลข} & \textbf{หน่วยสากล (SI)} \\
+\midrule
+ความเร็วแสงในสุญญากาศ & $c$ & $2.99792458 \times 10^8$ & $\text{m}\cdot\text{s}^{-1}$ \\
+ประจุของอิเล็กตรอน & $e$ & $1.602176634 \times 10^{-19}$ & $\text{C}$ \\
+ค่าคงที่พลังค์ & $h$ & $6.62607015 \times 10^{-34}$ & $\text{J}\cdot\text{s}$ \\
+ค่าคงที่พลังค์ลดรูป & $\hbar = h/2\pi$ & $1.054571817 \times 10^{-34}$ & $\text{J}\cdot\text{s}$ \\
+มวลนิ่งของอิเล็กตรอน & $m_e$ & $9.1093837015 \times 10^{-31}$ & $\text{kg}$ \\
+มวลนิ่งของโปรตอน & $m_p$ & $1.67262192369 \times 10^{-27}$ & $\text{kg}$ \\
+ค่าคงที่โบลต์ซมันน์ & $k_B$ & $1.380649 \times 10^{-23}$ & $\text{J}\cdot\text{K}^{-1}$ \\
+ค่าคงที่อาโวกาโดร & $N_A$ & $6.02214076 \times 10^{23}$ & $\text{mol}^{-1}$ \\
+สภาพยอมของสุญญากาศ & $\varepsilon_0$ & $8.8541878128 \times 10^{-12}$ & $\text{F}\cdot\text{m}^{-1}$ \\
+สภาพให้ซึมได้ของสุญญากาศ & $\mu_0$ & $1.25663706212 \times 10^{-6}$ & $\text{N}\cdot\text{A}^{-2}$ \\
+โบร์แมกเนตอน & $\mu_B$ & $9.2740100783 \times 10^{-24}$ & $\text{J}\cdot\text{T}^{-1}$ \\
+รัศมีโบร์ & $a_0$ & $5.29177210903 \times 10^{-11}$ & $\text{m}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{ปัจจัยการแปลงหน่วยที่ใช้บ่อยในระดับนาโน (Unit Conversions)}
+\begin{itemize}[leftmargin=1.5cm]
+    \item $1\text{ nm} = 10^{-9}\text{ m} = 10\text{ \AA} = 10^{-3}\text{ }\mu\text{m}$
+    \item $1\text{ eV} = 1.602176634 \times 10^{-19}\text{ J}$
+    \item พลังงานความร้อนที่อุณหภูมิห้อง ($T = 300\text{ K}$) $k_B T \approx 0.02585\text{ eV} \approx 25.9\text{ meV}$
+    \item ความยาวคลื่นโฟตอนกับพลังงาน $\lambda (\text{nm}) \approx \dfrac{1239.84}{E (\text{eV})}$
+    \item $1\text{ bar} = 10^5\text{ Pa} \approx 750.06\text{ Torr}$
+    \item ความดันสุญญากาศสูงสำหรับการสปัตเตอริง $1\text{ mTorr} = 0.1333\text{ Pa}$
+\end{itemize}
+
+\section{สมการแกนกลางทางนาโนฟิสิกส์ (Core Nanophysics Formulations)}
+\begin{table}[htbp]
+\centering
+\small
+\caption{สรุปสมการหลักจำแนกตามปรากฏการณ์ทางฟิสิกส์}
+\label{tab:core_eqs}
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+\textbf{ปรากฏการณ์} & \textbf{สมการแบบจำลอง} & \textbf{ความหมายของตัวแปร} \\
+\midrule
+อัตราส่วนพื้นที่ผิวต่อปริมาตร & $\dfrac{S}{V} = \dfrac{6}{d}$ & ทรงกลมหรือลูกบาศก์ขนาด $d$ \\
+พลังงานกักขังเชิงควอนตัม 1D & $E_n = \dfrac{n^2 h^2}{8 m^* L^2}$ & บ่อศักย์ลึกอนันต์กว้าง $L$ \\
+ช่องว่างแถบพลังงานจุดควอนตัม (Brus) & $E_g(R) = E_{g,\text{bulk}} + \dfrac{\hbar^2 \pi^2}{2\mu R^2} - \dfrac{1.8 e^2}{4\pi\varepsilon_0 \varepsilon_r R}$ & รัศมีจุดควอนตัม $R$, มวลลดทอน $\mu$ \\
+เงื่อนไขการสั่นพ้องพลาสมอน (Fröhlich) & $\text{Re}[\varepsilon_m(\omega)] = -2\varepsilon_d$ & ค่าสภาพยอมของโลหะ $\varepsilon_m$ และไดอิเล็กทริก $\varepsilon_d$ \\
+กฎของแบรกก์ (XRD) & $2d_{hkl} \sin\theta = n\lambda$ & ระยะห่างระนาบ $d_{hkl}$, มุมตกกระทบ $\theta$ \\
+สมการเชอร์เรอร์ (ขนาดผลึก) & $D = \dfrac{K\lambda}{\beta \cos\theta}$ & ขนาดผลึก $D$, ค่า FWHM $\beta$ (rad) \\
+มุมสัมผัสแคสซี--แบกซ์เตอร์ (ใบบัว) & $\cos\theta^* = f_1 \cos\theta - f_2$ & สัดส่วนพื้นที่สัมผัสของเหลว-ของแข็ง $f_1$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+

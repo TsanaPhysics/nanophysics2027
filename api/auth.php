@@ -179,7 +179,7 @@ if ($action === 'login') {
         'student_id' => $foundUser['student_id'],
         'student_name' => $foundUser['student_name'],
         'email' => $foundUser['email'],
-        'department' => isset($foundUser['department']) ? $foundUser['department'] : 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)',
+        'department' => isset($foundUser['department']) ? $foundUser['department'] : 'สาขาวิชาฟิสิกส์ (วท.บ.)',
         'role' => isset($foundUser['role']) ? $foundUser['role'] : 'student',
         'avatar_color' => isset($foundUser['avatar_color']) ? $foundUser['avatar_color'] : '#0284c7',
         'must_change_password' => nano_weak_password($password)
@@ -202,7 +202,7 @@ if ($action === 'login') {
 if ($action === 'register') {
     $studentId   = isset($input['student_id']) ? trim($input['student_id']) : '';
     $studentName = isset($input['student_name']) ? trim($input['student_name']) : '';
-    $department  = isset($input['department']) ? trim($input['department']) : 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)';
+    $department  = isset($input['department']) ? trim($input['department']) : 'สาขาวิชาฟิสิกส์ (วท.บ.)';
     $email       = isset($input['email']) ? trim($input['email']) : '';
     $password    = isset($input['password']) ? trim($input['password']) : '';
 

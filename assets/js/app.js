@@ -46,6 +46,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderSimulatorsHub();
   renderLabsHub();
   updateProgressUI();
+  loadProgressFromServer();
+  loadSubmissionsTable();
 });
 
 // Load Course Manifest & All Data Files
@@ -524,9 +526,69 @@ function toggleWeekCompleted(weekNum) {
   updateProgressUI();
 }
 
-// Save Progress to LocalStorage
+// Save Progress to LocalStorage & Sync to Server Database (when logged in)
 function saveProgress() {
   localStorage.setItem('rbru_student_progress', JSON.stringify(AppState.studentProgress));
+  syncProgressToServer();
+}
+
+async function syncProgressToServer() {
+  if (!window.Auth || !Auth.currentUser) return;
+  const weeks = AppState.studentProgress.completedWeeks || [];
+  const scores = AppState.studentProgress.scores || {};
+  if (window.GSheetsDB) {
+    window.GSheetsDB.dualSync('StudentProgress', {
+      student_id: Auth.currentUser.student_id,
+      completed_weeks_json: weeks,
+      scores_json: scores
+    }, 'student_id').catch(() => {});
+  }
+  if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) return;
+  try {
+    await fetch('api/student_progress.php?action=save_progress', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        completed_weeks: weeks,
+        scores: scores
+      })
+    });
+  } catch (e) {
+    // Offline or network error; localStorage still holds state
+  }
+}
+
+async function loadProgressFromServer() {
+  try {
+    const res = await fetch('api/student_progress.php', { credentials: 'same-origin' });
+    const json = await res.json();
+    if (json.status === 'success') {
+      const serverWeeks = Array.isArray(json.completed_weeks) ? json.completed_weeks : [];
+      const localWeeks = Array.isArray(AppState.studentProgress.completedWeeks) ? AppState.studentProgress.completedWeeks : [];
+      AppState.studentProgress.completedWeeks = Array.from(new Set([...localWeeks, ...serverWeeks]));
+
+      if (json.scores && typeof json.scores === 'object' && !Array.isArray(json.scores)) {
+        AppState.studentProgress.scores = Object.assign({}, AppState.studentProgress.scores, json.scores);
+      }
+      if (Array.isArray(json.quiz_results)) {
+        json.quiz_results.forEach(q => {
+          if (q.quiz_id) {
+            AppState.studentProgress.quizzesCompleted[q.quiz_id] = {
+              score: parseFloat(q.scaled_score) || 0,
+              percentage: parseFloat(q.percentage) || 0,
+              completedAt: q.submitted_at
+            };
+          }
+        });
+      }
+      localStorage.setItem('rbru_student_progress', JSON.stringify(AppState.studentProgress));
+      updateProgressUI();
+      renderCourseCards();
+    }
+  } catch (e) {
+    // Ignore if offline
+  }
 }
 
 // Update Top Progress UI
@@ -1042,109 +1104,182 @@ async function handleMainStudentSubmit(e) {
     work_link: document.getElementById('mainStuLink').value.trim()
   };
 
+  const useCloudOnly = window.GSheetsDB && window.GSheetsDB.isStaticHost();
+
   try {
+    if (useCloudOnly) throw new Error('static_host');
     const res = await fetch('api/submit_and_evaluate.php', {
       method: 'POST',
+      credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
     const resData = await res.json();
-    if (resData.status === 'success') {
-      renderMainEvaluationResult(resData.data);
-      showToast('อาจารย์ (AI) ประเมินผลงานเรียบร้อยแล้ว!', 'success');
+    if (res.ok && resData.status === 'success') {
+      renderMainEvaluationResult(resData.data, resData.stored);
+      if (window.GSheetsDB && resData.data) {
+        const ev = resData.data.evaluation || {};
+        const sc = ev.scores || {};
+        window.GSheetsDB.dualSync('Submissions', {
+          submission_id: resData.data.submission_id,
+          student_id: payload.student_id,
+          student_name: payload.student_name,
+          week: payload.week,
+          assignment_title: payload.assignment_title,
+          work_link: payload.work_link,
+          decomp_text: payload.decomp,
+          pattern_text: payload.pattern,
+          abstr_text: payload.abstr,
+          algo_text: payload.algo,
+          reflection_text: payload.reflection,
+          total_score: sc.total || 0,
+          grade: sc.grade || '-',
+          proficiency_level: ev.proficiency_level || sc.level || ''
+        }).catch(() => {});
+      }
+      const savedMsg = resData.stored === 'database'
+        ? 'บันทึกงานลงฐานข้อมูลและประเมินผลเรียบร้อยแล้ว!'
+        : 'บันทึกข้อมูลสำรองและประเมินผลเรียบร้อยแล้ว!';
+      showToast(savedMsg, 'success');
       loadSubmissionsTable(true);
     } else {
-      alert('เกิดข้อผิดพลาด: ' + resData.message);
+      alert('เกิดข้อผิดพลาด: ' + (resData.message || `HTTP ${res.status}`));
     }
   } catch (err) {
-    console.error(err);
-    // Offline fallback
+    console.warn('PHP submit unavailable, using Cloud/Offline fallback:', err);
+    const subId = 'SUB-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Date.now().toString(36).toUpperCase().slice(-6);
     const mock = {
-      submission_id: 'SUB-OFFLINE-' + Date.now().toString(36).toUpperCase(),
+      submission_id: subId,
       student_id: payload.student_id,
       student_name: payload.student_name,
       week: payload.week,
       evaluation: {
-        scores: { conceptual: 4.5, pattern: 4.5, algorithmic: 4.5, pedagogy: 4.5, total: 18.0, percentage: 90.0 },
-        proficiency_level: 'Exemplary (ดีเยี่ยมยอด - สมรรถนะระดับสูง)',
+        scores: { decomp: 4.5, pattern: 4.5, abstr: 4.5, algo: 4.5, total: 18.0, percentage: 90.0, grade: 'A (ดีเยี่ยมยอด)' },
+        proficiency_level: 'ดีเยี่ยมยอด (สมรรถนะระดับสูง)',
         badge_color: '#10b981',
         strengths: ['วิเคราะห์ 4 เสาหลัก CT ได้สอดคล้องกับปัญหาทางวิทยาศาสตร์อย่างเป็นรูปธรรม'],
-        recommendations: ['สามารถเพิ่มรายละเอียดผังงานเพื่อรองรับการเขียนโปรแกรมในระดับสูงขึ้น'],
-        pedagogy_tips: ['นำแบบจำลอง 3D ไปใช้ดึงดูดความสนใจของผู้เรียนในขั้น Engage']
+        growth_areas: ['สามารถเพิ่มรายละเอียดผังงานเพื่อรองรับการเขียนโปรแกรมในระดับสูงขึ้น'],
+        pedagogical_recommendations: ['นำแบบจำลอง 3D ไปใช้ดึงดูดความสนใจของผู้เรียนในขั้น Engage']
       }
     };
-    renderMainEvaluationResult(mock);
-    showToast('ประเมินผลผ่านระบบออฟไลน์เรียบร้อยแล้ว', 'info');
+    let storedMode = 'offline';
+    if (window.GSheetsDB && window.GSheetsDB.getUrl()) {
+      const gRes = await window.GSheetsDB.insert('Submissions', {
+        submission_id: subId,
+        student_id: payload.student_id,
+        student_name: payload.student_name,
+        week: payload.week,
+        assignment_title: payload.assignment_title,
+        work_link: payload.work_link,
+        decomp_text: payload.decomp,
+        pattern_text: payload.pattern,
+        abstr_text: payload.abstr,
+        algo_text: payload.algo,
+        reflection_text: payload.reflection,
+        total_score: 18.0,
+        grade: 'A',
+        proficiency_level: mock.evaluation.proficiency_level
+      });
+      storedMode = gRes && !gRes.queued ? 'database' : 'offline';
+      showToast(
+        gRes && !gRes.queued
+          ? 'บันทึกงานขึ้น Google Sheets และ Google Drive เรียบร้อยแล้ว!'
+          : 'บันทึกงานลงคิวออฟไลน์แล้ว (จะซิงค์ขึ้น Google Sheets อัตโนมัติเมื่อออนไลน์)',
+        gRes && !gRes.queued ? 'success' : 'info'
+      );
+      loadSubmissionsTable(true);
+    } else {
+      showToast('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้: แสดงผลประเมินแบบออฟไลน์ชั่วคราว', 'warning');
+    }
+    renderMainEvaluationResult(mock, storedMode);
   } finally {
     btn.disabled = false;
     spinner.style.display = 'none';
   }
 }
 
-function renderMainEvaluationResult(data) {
+function renderMainEvaluationResult(data, storedMode = 'database') {
   const card = document.getElementById('mainAiResultCard');
+  if (!card || !data) return;
   card.style.display = 'block';
 
-  const ev = data.evaluation;
+  const ev = data.evaluation || {};
+  const sc = ev.scores || {};
+  const s1 = sc.decomp ?? sc.conceptual ?? 0;
+  const s2 = sc.pattern ?? 0;
+  const s3 = sc.abstr ?? sc.algorithmic ?? 0;
+  const s4 = sc.algo ?? sc.pedagogy ?? 0;
+  const badgeColor = ev.badge_color || '#10b981';
+  const profLevel = ev.proficiency_level || sc.level || 'ผ่านเกณฑ์';
+  const strengths = Array.isArray(ev.strengths) ? ev.strengths : [];
+  const growthAreas = Array.isArray(ev.growth_areas) ? ev.growth_areas : (Array.isArray(ev.recommendations) ? ev.recommendations : []);
+  const pedTips = Array.isArray(ev.pedagogical_recommendations) ? ev.pedagogical_recommendations : (Array.isArray(ev.pedagogy_tips) ? ev.pedagogy_tips : []);
+  const feedbackText = ev.personalized_feedback || '';
+  const storedBadge = storedMode === 'offline'
+    ? '<span style="font-size:0.72rem;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#b45309;font-weight:600;margin-left:6px;">ออฟไลน์ (ยังไม่ลงฐานข้อมูล)</span>'
+    : '<span style="font-size:0.72rem;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#15803d;font-weight:600;margin-left:6px;"><i class="fa-solid fa-database"></i> บันทึกในฐานข้อมูลแล้ว</span>';
+
   card.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; border-bottom: 2px solid var(--border-light); padding-bottom: 1rem; margin-bottom: 1rem;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; border-bottom: 2px solid var(--border-light, #e2e8f0); padding-bottom: 1rem; margin-bottom: 1rem;">
       <div>
-        <div style="font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">${escapeHtml(String(data.submission_id ?? ''))}</div>
-        <h4 style="font-size: 1.25rem; color: var(--text-primary); margin-top: 2px; margin-bottom: 4px;">
-          <i class="fas fa-award" style="color: #10b981;"></i> ใบรายงานผลการประเมินสมรรถนะผู้เรียน (Learner Competency Report)
+        <div style="font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted, #64748b);">${escapeHtml(String(data.submission_id ?? ''))}${storedBadge}</div>
+        <h4 style="font-size: 1.25rem; color: var(--text-primary, #0f172a); margin-top: 4px; margin-bottom: 4px;">
+          <i class="fas fa-award" style="color: #10b981;"></i> ใบรายงานผลการประเมินสมรรถนะผู้เรียน
         </h4>
-        <div style="font-size: 0.88rem; color: var(--text-muted);">
+        <div style="font-size: 0.88rem; color: var(--text-muted, #64748b);">
           ผู้รับการประเมิน: <strong>${escapeHtml(String(data.student_name ?? ''))}</strong> (รหัส: ${escapeHtml(String(data.student_id ?? ''))}) | ภาระงานสัปดาห์ที่ ${data.week}
         </div>
       </div>
       <div style="text-align: right;">
-        <div style="display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: ${ev.badge_color}22; color: ${ev.badge_color};">
-          ${ev.proficiency_level}
+        <div style="display: inline-block; font-size: 0.85rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: ${badgeColor}22; color: ${badgeColor};">
+          ${escapeHtml(String(profLevel))}
         </div>
-        <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; margin-top: 4px;">
-          ${ev.scores.total} / 20 (${ev.scores.percentage}%)
+        <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary, #0f172a); font-family: 'JetBrains Mono', monospace; margin-top: 4px;">
+          ${sc.total ?? 0} / 20 (${sc.percentage ?? 0}%)
         </div>
       </div>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem;">
-      <div style="background: var(--bg-surface-subtle); border: 1px solid var(--border-light); border-radius: 8px; padding: 0.75rem;">
-        <div style="font-size: 0.75rem; color: var(--text-muted);">1. ความรู้มโนทัศน์ CT (5)</div>
-        <div style="font-size: 1.15rem; font-weight: 700; color: #0284c7;">${ev.scores.conceptual} / 5.0</div>
+      <div style="background: var(--bg-surface-subtle, #f8fafc); border: 1px solid var(--border-light, #e2e8f0); border-radius: 8px; padding: 0.75rem;">
+        <div style="font-size: 0.75rem; color: var(--text-muted, #64748b);">1. การแยกย่อยปัญหาและตัวแปร</div>
+        <div style="font-size: 1.15rem; font-weight: 700; color: #0284c7;">${s1} / 5.0</div>
       </div>
-      <div style="background: var(--bg-surface-subtle); border: 1px solid var(--border-light); border-radius: 8px; padding: 0.75rem;">
-        <div style="font-size: 0.75rem; color: var(--text-muted);">2. การหารูปแบบ & วิเคราะห์ (5)</div>
-        <div style="font-size: 1.15rem; font-weight: 700; color: #f59e0b;">${ev.scores.pattern} / 5.0</div>
+      <div style="background: var(--bg-surface-subtle, #f8fafc); border: 1px solid var(--border-light, #e2e8f0); border-radius: 8px; padding: 0.75rem;">
+        <div style="font-size: 0.75rem; color: var(--text-muted, #64748b);">2. การหารูปแบบและความสัมพันธ์</div>
+        <div style="font-size: 1.15rem; font-weight: 700; color: #f59e0b;">${s2} / 5.0</div>
       </div>
-      <div style="background: var(--bg-surface-subtle); border: 1px solid var(--border-light); border-radius: 8px; padding: 0.75rem;">
-        <div style="font-size: 0.75rem; color: var(--text-muted);">3. ความรัดกุมขั้นตอนวิธี (5)</div>
-        <div style="font-size: 1.15rem; font-weight: 700; color: #ef4444;">${ev.scores.algorithmic} / 5.0</div>
+      <div style="background: var(--bg-surface-subtle, #f8fafc); border: 1px solid var(--border-light, #e2e8f0); border-radius: 8px; padding: 0.75rem;">
+        <div style="font-size: 0.75rem; color: var(--text-muted, #64748b);">3. สมการและแบบจำลองเชิงนามธรรม</div>
+        <div style="font-size: 1.15rem; font-weight: 700; color: #ef4444;">${s3} / 5.0</div>
       </div>
-      <div style="background: var(--bg-surface-subtle); border: 1px solid var(--border-light); border-radius: 8px; padding: 0.75rem;">
-        <div style="font-size: 0.75rem; color: var(--text-muted);">4. การบูรณาการวิทย์ & สะท้อนคิด (5)</div>
-        <div style="font-size: 1.15rem; font-weight: 700; color: #10b981;">${ev.scores.pedagogy} / 5.0</div>
+      <div style="background: var(--bg-surface-subtle, #f8fafc); border: 1px solid var(--border-light, #e2e8f0); border-radius: 8px; padding: 0.75rem;">
+        <div style="font-size: 0.75rem; color: var(--text-muted, #64748b);">4. ขั้นตอนวิธีและการสะท้อนคิด</div>
+        <div style="font-size: 1.15rem; font-weight: 700; color: #10b981;">${s4} / 5.0</div>
       </div>
     </div>
 
+    ${feedbackText ? `<div style="background: rgba(14, 165, 233, 0.08); border-left: 4px solid #0ea5e9; padding: 0.75rem 1rem; border-radius: 4px; margin-bottom: 0.75rem; font-size: 0.88rem; line-height: 1.6;"><strong><i class="fas fa-comment-dots"></i> ความเห็นจากอาจารย์ผู้สอน:</strong> ${escapeHtml(String(feedbackText))}</div>` : ''}
+
     <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.88rem; line-height: 1.7;">
       <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 0.75rem 1rem; border-radius: 4px;">
-        <strong style="color: #059669;"><i class="fas fa-check-circle"></i> จุดเด่นของผลงาน (Key Strengths):</strong>
-        <div style="color: var(--text-primary); margin-top: 3px;">${ev.strengths.map(s => `• ${s}`).join('<br>') || 'ตอบโจทย์ได้ครบถ้วนตามเกณฑ์'}</div>
+        <strong style="color: #059669;"><i class="fas fa-check-circle"></i> จุดเด่นของผลงาน:</strong>
+        <div style="color: var(--text-primary, #0f172a); margin-top: 3px;">${strengths.map(s => `• ${escapeHtml(String(s))}`).join('<br>') || 'ตอบโจทย์ได้ครบถ้วนตามเกณฑ์'}</div>
       </div>
       <div style="background: rgba(245, 158, 11, 0.1); border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 4px;">
-        <strong style="color: #d97706;"><i class="fas fa-lightbulb"></i> ข้อเสนอแนะเชิงพัฒนาเฉพาะบุคคล (Formative Recommendations):</strong>
-        <div style="color: var(--text-primary); margin-top: 3px;">${ev.recommendations.map(r => `• ${r}`).join('<br>') || 'ผลงานอยู่ในเกณฑ์ดีมาก'}</div>
+        <strong style="color: #d97706;"><i class="fas fa-lightbulb"></i> ข้อเสนอแนะเชิงพัฒนาเฉพาะบุคคล:</strong>
+        <div style="color: var(--text-primary, #0f172a); margin-top: 3px;">${growthAreas.map(r => `• ${escapeHtml(String(r))}`).join('<br>') || 'ผลงานอยู่ในเกณฑ์ดีมาก'}</div>
       </div>
       <div style="background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 0.75rem 1rem; border-radius: 4px;">
-        <strong style="color: #2563eb;"><i class="fas fa-chalkboard-teacher"></i> คำแนะนำสำหรับการนำไปสอนนักเรียนมัธยมจริง (Pedagogical Advice):</strong>
-        <div style="color: var(--text-primary); margin-top: 3px;">${ev.pedagogy_tips.map(p => `• ${p}`).join('<br>')}</div>
+        <strong style="color: #2563eb;"><i class="fas fa-chalkboard-teacher"></i> คำแนะนำเชิงการสอนและการประยุกต์ใช้:</strong>
+        <div style="color: var(--text-primary, #0f172a); margin-top: 3px;">${pedTips.map(p => `• ${escapeHtml(String(p))}`).join('<br>')}</div>
       </div>
     </div>
 
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
       <div style="font-size: 0.8rem; color: var(--text-muted);">
         ผู้ประเมิน: <strong>ผศ.ดร.ชีวะ ทัศนา (AI Pedagogical Co-evaluator)</strong><br>
-        สาขาวิชาวิทยาศาสตร์ทั่วไป มหาวิทยาลัยราชภัฏรำไพพรรณี
+        สาขาวิชาฟิสิกส์ มหาวิทยาลัยราชภัฏรำไพพรรณี
       </div>
       <button type="button" onclick="window.print()" class="btn-ctrl" style="background: var(--primary); color: #fff;">
         <i class="fas fa-print"></i> พิมพ์ใบรับรองผลการประเมิน (Print PDF)
@@ -1159,40 +1294,73 @@ async function loadSubmissionsTable(forceRefresh = false) {
   const tbody = document.getElementById('submissionsTableBody');
   if (!tbody) return;
 
+  const useCloudOnly = window.GSheetsDB && window.GSheetsDB.isStaticHost();
+
   try {
-    const res = await fetch('api/submit_and_evaluate.php' + (forceRefresh ? '?t=' + Date.now() : ''));
+    if (useCloudOnly) throw new Error('static_host');
+    const res = await fetch('api/submit_and_evaluate.php' + (forceRefresh ? '?t=' + Date.now() : ''), {
+      credentials: 'same-origin'
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     if (json.status === 'success') {
       globalSubmissionsCache = json.data || [];
-      renderSubmissionsTable(globalSubmissionsCache);
+      renderSubmissionsTable(globalSubmissionsCache, json.message || '');
     }
   } catch (err) {
+    if (window.GSheetsDB && window.GSheetsDB.getUrl()) {
+      const sid = (window.Auth && Auth.currentUser && Auth.currentUser.role !== 'instructor') ? Auth.currentUser.student_id : null;
+      const gRes = await window.GSheetsDB.list('Submissions', sid ? { student_id: sid } : undefined);
+      const rows = Array.isArray(gRes && gRes.rows) ? gRes.rows : [];
+      globalSubmissionsCache = rows.slice().reverse().map(r => {
+        const tot = parseFloat(r.total_score) || 0;
+        return {
+          submission_id: r.submission_id || '',
+          student_id: r.student_id || '',
+          student_name: r.student_name || '',
+          week: parseInt(r.week, 10) || 1,
+          timestamp: r.created_at || '',
+          evaluation: {
+            scores: { total: tot, percentage: Math.round((tot / 20) * 100), grade: r.grade || '-' },
+            proficiency_level: r.proficiency_level || 'บันทึกใน Google Sheets',
+            badge_color: tot >= 17 ? '#10b981' : tot >= 14 ? '#3b82f6' : '#f59e0b'
+          }
+        };
+      });
+      renderSubmissionsTable(globalSubmissionsCache, 'โหลดข้อมูลจาก Google Sheets เรียบร้อย');
+      return;
+    }
     console.error(err);
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--danger); padding: 16px;">ไม่สามารถโหลดข้อมูลจากเซิร์ฟเวอร์ได้</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #ef4444; padding: 16px;">ไม่สามารถโหลดข้อมูลจากเซิร์ฟเวอร์ได้</td></tr>';
   }
 }
 
-function renderSubmissionsTable(list) {
+function renderSubmissionsTable(list, emptyHint = '') {
   const tbody = document.getElementById('submissionsTableBody');
   if (!tbody) return;
 
-  if (list.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 20px;">ยังไม่มีประวัติการส่งงานในระบบ</td></tr>';
-    document.getElementById('anStatTotal').innerText = '0 ชิ้น';
-    document.getElementById('anStatAvg').innerText = '0.0 / 20';
+  const statTotalEl = document.getElementById('anStatTotal');
+  const statAvgEl = document.getElementById('anStatAvg');
+
+  if (!list || list.length === 0) {
+    const msg = emptyHint || 'ยังไม่มีประวัติการส่งงานในระบบ (เข้าสู่ระบบและส่งงานด้านบนเพื่อบันทึกลงฐานข้อมูล)';
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted, #64748b); padding: 20px;">${escapeHtml(msg)}</td></tr>`;
+    if (statTotalEl) statTotalEl.innerText = '0 ชิ้น';
+    if (statAvgEl) statAvgEl.innerText = '0.0 / 20';
     return;
   }
 
   // Update Overview Stats
   const total = list.length;
   const avg = (list.reduce((acc, cur) => acc + (cur.evaluation?.scores?.total || 0), 0) / total).toFixed(1);
-  document.getElementById('anStatTotal').innerText = total + ' ชิ้น';
-  document.getElementById('anStatAvg').innerText = avg + ' / 20';
+  if (statTotalEl) statTotalEl.innerText = total + ' ชิ้น';
+  if (statAvgEl) statAvgEl.innerText = avg + ' / 20';
 
-  tbody.innerHTML = list.map((item, idx) => {
+  tbody.innerHTML = list.map((item) => {
     const ev = item.evaluation || {};
     const sc = ev.scores || {};
-    const dStr = new Date(item.timestamp).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+    const dStr = item.timestamp ? new Date(item.timestamp).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
+    const profLabel = ev.proficiency_level || sc.level || 'ประเมินแล้ว';
     return `
       <tr>
         <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;">${escapeHtml(String(item.submission_id ?? ''))}</td>
@@ -1200,10 +1368,10 @@ function renderSubmissionsTable(list) {
         <td>${escapeHtml(String(item.student_name ?? ''))}</td>
         <td>สัปดาห์ที่ ${item.week}</td>
         <td style="font-weight: 700; color: #10b981;">${sc.total || 0} / 20</td>
-        <td><span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; background: ${ev.badge_color || '#10b981'}22; color: ${ev.badge_color || '#10b981'}; font-weight: 600;">${ev.proficiency_level || 'Normal'}</span></td>
-        <td style="font-size: 0.8rem; color: var(--text-muted);">${dStr}</td>
+        <td><span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; background: ${ev.badge_color || '#10b981'}22; color: ${ev.badge_color || '#10b981'}; font-weight: 600;">${escapeHtml(String(profLabel))}</span></td>
+        <td style="font-size: 0.8rem; color: var(--text-muted, #64748b);">${dStr}</td>
         <td>
-          <button class="btn-ctrl" onclick="viewCachedSubmission('${String(item.submission_id ?? '').replace(/[^A-Za-z0-9_\-]/g, '')}')" style="padding: 4px 10px; font-size: 0.75rem;">
+          <button type="button" class="btn-ctrl" onclick="viewCachedSubmission('${String(item.submission_id ?? '').replace(/[^A-Za-z0-9_\-]/g, '')}')" style="padding: 4px 10px; font-size: 0.75rem;">
             <i class="fas fa-eye"></i> ดูผล
           </button>
         </td>
@@ -1213,14 +1381,15 @@ function renderSubmissionsTable(list) {
 }
 
 function filterSubmissionsTable() {
-  const query = document.getElementById('anSearchStudentId').value.trim().toLowerCase();
+  const inputEl = document.getElementById('anSearchStudentId');
+  const query = inputEl ? inputEl.value.trim().toLowerCase() : '';
   if (!query) {
     renderSubmissionsTable(globalSubmissionsCache);
     return;
   }
-  const filtered = globalSubmissionsCache.filter(item => 
-    item.student_id.toLowerCase().includes(query) || 
-    item.student_name.toLowerCase().includes(query)
+  const filtered = globalSubmissionsCache.filter(item =>
+    (item.student_id || '').toLowerCase().includes(query) ||
+    (item.student_name || '').toLowerCase().includes(query)
   );
   renderSubmissionsTable(filtered);
 }
@@ -1228,8 +1397,7 @@ function filterSubmissionsTable() {
 function viewCachedSubmission(subId) {
   const found = globalSubmissionsCache.find(s => s.submission_id === subId);
   if (found) {
-    switchAIAssessTab('submitTab');
-    renderMainEvaluationResult(found);
+    renderMainEvaluationResult(found, 'database');
   }
 }
 

@@ -6,7 +6,7 @@
  *  - CNT: d = a√(n²+nm+m²)/π, a = 0.246 nm; โลหะเมื่อ (n−m) mod 3 = 0; E_ii จาก zone folding (γ₀ = 2.9 eV, a_cc = 0.142 nm)
  *  - QD: สมการของบรูส (CdSe: Eg 1.74 eV, me* 0.13, mh* 0.45, εr 10.6)
  * โหมดฝัง (?embed=1) ซ่อนแผงข้าง และส่งข้อมูลสโคปให้หน้าพอร์ทัลผ่าน postMessage (ตรวจ origin ทั้งสองฝั่ง)
- * ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี */
+ * ผู้จัดทำ: ผศ.ดร.ชีวะ ทัศนา สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { plot, wavelengthToRGB } from './labkit.js';

@@ -1,0 +1,561 @@
+% =======================================================================
+% บทที่ 5: สมบัติทางแสงและพลาสมอนิกส์ระดับนาโน (Optical Properties and Plasmonics)
+% =======================================================================
+\chapter{สมบัติทางแสงและพลาสมอนิกส์ระดับนาโน}
+\label{ch:chapter_05}
+
+\begin{flushleft}
+\displayfont\large\color{nanoTeal!90!black}\textbf{Optical Properties and Plasmonics}\\
+\displayfont\small\color{nanoSlate!80}การดูดกลืนและการเปล่งแสง จุดควอนตัม การสั่นพ้องพลาสมอนพื้นผิวเฉพาะที่ (LSPR) และเซนเซอร์แสง
+\end{flushleft}
+\vspace{6pt}
+
+\subsection{แนวคิดหลัก}\label{uxe41uxe19uxe27uxe04uxe14uxe2buxe25uxe01}
+
+แสงเป็นเครื่องมือศึกษาสถานะพลังงานและการตอบสนองของอิเล็กตรอนในวัสดุนาโน
+สีที่เห็นอาจเกิดจากการดูดกลืน การกระเจิง หรือการเปล่งแสง
+บทนี้เชื่อมการกักขังเชิงควอนตัม\index{การกักขังเชิงควอนตัม (Quantum Confinement)}\index{Quantum Confinement}กับสเปกตรัมของสารกึ่งตัวนำ
+และใช้การสั่นร่วมของอิเล็กตรอนอธิบายโลหะนาโน ก่อนฝึกวิเคราะห์ UV--Vis
+และเลือกแบบจำลองอย่างมีเหตุผล
+
+จัดทำวันที่ 3 พฤศจิกายน พ.ศ. 2569
+
+\section{แผนการเรียนรู้}\label{uxe41uxe1cuxe19uxe01uxe32uxe23uxe40uxe23uxe22uxe19uxe23}
+
+สัปดาห์ที่ 5 สอดคล้องกับ CLO 1 และ CLO 2 ใช้บรรยาย 2 ชั่วโมงและปฏิบัติการ 2 ชั่วโมง
+โดยอาศัยพื้นฐานระดับพลังงาน การกักขัง และโครงสร้างวัสดุจากบทที่ 2--4
+
+\subsection{ผลลัพธ์ที่คาดหวัง}\label{uxe1cuxe25uxe25uxe1euxe18uxe17uxe04uxe32uxe14uxe2buxe27uxe07}
+
+1. คำนวณพลังงานโฟตอนและแยก absorbance ออกจากสัดส่วนแสงที่ถูกดูดกลืนได้
+
+2. อธิบายความแตกต่างระหว่างการเปลี่ยนผ่านในควอนตัมดอทกับ LSPR ของโลหะนาโน
+
+3. ใช้แบบจำลองทรงกลมขนาดเล็กอธิบายบทบาทของตัวกลางและข้อจำกัดได้
+
+4. แปลงข้อมูล UV--Vis เป็นสัมประสิทธิ์การดูดกลืนภายใต้สมมติฐานที่ระบุ
+
+5. สร้าง Tauc plot รายงานช่วงฟิต และประเมินว่าค่าจุดตัดตีความได้เพียงใด
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1179}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4863}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3537}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ช่วงเวลา}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{หัวข้อหรือกิจกรรม}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{หลักฐาน}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+25 นาที & โฟตอนและการวัดแสง & โจทย์พลังงานและ T \\
+25 นาที & ควอนตัมดอทและการเปล่งแสง & แผนภาพพลังงาน \\
+30 นาที & LSPR และเซนเซอร์ & สมการและกราฟสอบเทียบ \\
+40 นาที & UV--Vis และ Tauc plot & วิจารณ์สมมติฐาน \\
+120 นาที & วิเคราะห์สเปกตรัมและช่วงฟิต & รายงานพร้อมกราฟ \\
+\end{longtable}
+}
+
+\subsection{สัญลักษณ์และหน่วย}\label{uxe2auxe0duxe25uxe01uxe29uxe13uxe41uxe25uxe30uxe2buxe19uxe27uxe22}
+
+E คือพลังงานโฟตอน $\lambda$ คือความยาวคลื่นในสุญญากาศ T คือสัดส่วนการส่งผ่าน A คือ
+absorbance ซึ่งไม่มีหน่วย $\alpha$ คือสัมประสิทธิ์การดูดกลืนหน่วยความยาวผกผัน d
+คือความหนาตัวอย่าง Eg คือค่าช่องว่างพลังงานตามแบบจำลอง และ $\varepsilon$
+คือสภาพยอมสัมพัทธ์เชิงซ้อนเมื่อใช้ในหัวข้อพลาสมอน
+
+ในบทนี้ใช้ $\alpha$ สำหรับการดูดกลืน และใช้ $\beta$ สำหรับ polarizability เพื่อไม่ให้สับสน ส่วน
+$n_m$ คือดัชนีหักเหของตัวกลาง ไม่ใช่เลขชี้กำลังของ Tauc plot
+
+\section{พลังงานโฟตอนและสีที่สังเกต}\label{uxe1euxe25uxe07uxe07uxe32uxe19uxe42uxe1fuxe15uxe2duxe19uxe41uxe25uxe30uxe2auxe17uxe2auxe07uxe40uxe01uxe15}
+
+โฟตอนหนึ่งตัวมีพลังงานสัมพันธ์กับความถี่ตาม E = h$\nu$ เมื่อใช้ความยาวคลื่นในสุญญากาศจะได้ E =
+hc/$\lambda$ การเปลี่ยนจากความยาวคลื่นไปเป็นพลังงานเป็นการแปลงแบบผกผัน
+จุดข้อมูลที่ห่างเท่ากันบนแกน $\lambda$ จึงไม่ห่างเท่ากันบนแกน E
+
+E = h$\nu$ = hc/$\lambda$ E(eV) $\approx$ 1240 / $\lambda$(nm) (5.1)
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 5.1 ซ้าย ความสัมพันธ์ E กับ λ ขวา ความสัมพันธ์ระหว่าง absorbance กับเปอร์เซ็นต์การส่งผ่าน ซึ่งไม่เป็นเส้นตรง}]{images/chapter_05/media/image2.png}
+\caption{ซ้าย ความสัมพันธ์ E กับ $\lambda$ ขวา ความสัมพันธ์ระหว่าง absorbance
+กับเปอร์เซ็นต์การส่งผ่าน ซึ่งไม่เป็นเส้นตรง}
+\end{figure}
+
+\begin{worked}[ตัวอย่าง 5.1
+พลังงานของแสงสามช่วง]
+ที่ $\lambda$ = 400, 532 และ 620 nm ได้ E $\approx$ 3.10, 2.33 และ 2.00 eV ตามลำดับ
+แสงความยาวคลื่นสั้นมีพลังงานต่อโฟตอนสูงกว่า แต่ยังสรุปกำลังแสงรวมไม่ได้
+เพราะกำลังขึ้นกับจำนวนโฟตอนที่ผ่านต่อเวลา
+\end{worked}
+\subsection{สีไม่ได้บอกกลไกเพียงอย่างเดียว}\label{uxe2auxe44uxe21uxe44uxe14uxe1auxe2duxe01uxe01uxe25uxe44uxe01uxe40uxe1euxe22uxe07uxe2duxe22uxe32uxe07uxe40uxe14uxe22uxe27}
+
+สีของสารละลายเมื่อมองผ่านสัมพันธ์กับแสงที่เหลือหลังการลดทอน
+ส่วนสีของวัสดุเรืองแสงสัมพันธ์กับโฟตอนที่ปล่อยออกมาหลังการกระตุ้น
+ทั้งสองกรณียังขึ้นกับสเปกตรัมแหล่งกำเนิด การรับรู้ของตา และการตอบสนองของเครื่องตรวจวัด
+จึงไม่ควรแปลงภาพสีเป็นขนาดอนุภาคโดยไม่มีการสอบเทียบ
+
+การดูดกลืนคือพลังงานแสงเข้าสู่องศาอิสระของวัสดุ การกระเจิงคือการกระจายแสงไปทิศอื่น
+ส่วนการเปล่งแสงคือการปล่อยโฟตอนจากระบบที่ถูกกระตุ้น คำว่า extinction
+ในการวัดลำแสงตรงรวมผลการดูดกลืนและกระเจิงออกจากลำแสง
+
+\section{การดูดกลืนและการเปล่งแสงของควอนตัมดอท}\label{uxe01uxe32uxe23uxe14uxe14uxe01uxe25uxe19uxe41uxe25uxe30uxe01uxe32uxe23uxe40uxe1buxe25uxe07uxe41uxe2auxe07uxe02uxe2duxe07uxe04uxe27uxe2duxe19uxe15uxe21uxe14uxe2duxe17}
+
+ควอนตัมดอทสารกึ่งตัวนำกักขังพาหะในสามทิศทาง
+เมื่อเปรียบเทียบวัสดุองค์ประกอบและโครงสร้างใกล้เคียงกัน
+ขนาดที่เล็กลงมักเพิ่มพลังงานการเปลี่ยนผ่านใกล้ขอบ ทำให้สเปกตรัมเลื่อนไปทางความยาวคลื่นสั้น
+หลักการควบคุมสมบัติด้วยขนาดเป็นสาระสำคัญของรางวัลโนเบลเคมี ค.ศ. 2023 [1]
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 5.2 แผนภาพแนวคิดของการดูดกลืน การคลายพลังงาน และการเปล่งแสง ลูกศรเทาแทนการคลายพลังงานก่อนเปล่งแสง ไม่ใช่แถบพลังงานจริงหรือสเกลเชิงปริมาณ}]{images/chapter_05/media/image3.png}
+\caption{แผนภาพแนวคิดของการดูดกลืน การคลายพลังงาน และการเปล่งแสง
+ลูกศรเทาแทนการคลายพลังงานก่อนเปล่งแสง ไม่ใช่แถบพลังงานจริงหรือสเกลเชิงปริมาณ}
+\end{figure}
+
+ในแบบจำลองมวลยังผลอย่างง่าย พจน์พลังงานกักขังมีแนวโน้มแปรตาม 1/R$^2$
+ขณะที่แรงดึงดูดอิเล็กตรอน--โฮลให้พจน์แก้ไขอีกแบบหนึ่ง จึงไม่ควรใช้ความสัมพันธ์ 1/R$^2$
+เพียงพจน์เดียวทำนายทุกขนาดหรือทุกวัสดุ โดยเฉพาะเมื่อมีแกน--เปลือก ตำหนิผิว
+และการกระจายขนาด
+
+\subsection{Stokes shift
+และประสิทธิภาพการเปล่งแสง}\label{stokes-shift-uxe41uxe25uxe30uxe1buxe23uxe30uxe2auxe17uxe18uxe20uxe32uxe1euxe01uxe32uxe23uxe40uxe1buxe25uxe07uxe41uxe2auxe07}
+
+นิยาม Stokes shift
+ในโจทย์นี้เป็นผลต่างพลังงานระหว่างตำแหน่งพีกดูดกลืนที่เลือกกับพีกเปล่งแสง
+ต้องระบุว่ากำลังใช้พีกใด ไม่ใช้ขอบดูดกลืนแทนพีกโดยไม่แจ้ง
+การคลายพลังงานและสถานะกับดักทำให้ตำแหน่งเปล่งแสงไม่จำเป็นต้องเท่ากับขอบดูดกลืน
+
+$\Delta$E = Eabs - Eem $\Phi$PL = N(emitted) / N(absorbed) (5.2)
+
+\begin{worked}[ตัวอย่าง 5.2
+พีกดูดกลืนและพีกเปล่งแสง]
+พีกดูดกลืน 500 nm และพีกเปล่งแสง 540 nm ให้ $\Delta$E = 1240/500 - 1240/540 $\approx$ 0.184
+eV หากดูดกลืน 1.0$\times10^6$ โฟตอนและปล่อย 6.0$\times10^5$ โฟตอน $\Phi$PL = 0.60 หรือ 60\%
+ไม่ใช้จำนวนโฟตอนตกกระทบทั้งหมดเป็นตัวหาร
+\end{worked}
+\section{พลาสมอนพื้นผิวเฉพาะที่}\label{uxe1euxe25uxe32uxe2auxe21uxe2duxe19uxe1euxe19uxe1cuxe27uxe40uxe09uxe1euxe32uxe30uxe17}
+
+LSPR หรือ localized surface plasmon resonance
+เป็นการตอบสนองแบบเรโซแนนซ์ของอิเล็กตรอนนำที่สั่นร่วมกันในอนุภาคโลหะ
+สนามแสงผลักกลุ่มอิเล็กตรอนให้เลื่อนเทียบกับพื้นหลังไอออน เกิดแรงดึงกลับและไดโพลเหนี่ยวนำ
+ภาพนี้อธิบายเชิงกลไก ไม่ได้หมายความว่าอิเล็กตรอนทุกตัวเคลื่อนแบบแข็งเกร็งจริง
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 5.3 แบบจำลองการเลื่อนของกลุ่มอิเล็กตรอน เส้นประแทนกลุ่มอิเล็กตรอนและวงกลมทองแทนพื้นหลังไอออน ภาพสองเฟสต่างกันครึ่งคาบ ระยะเลื่อนขยายเพื่อสื่อความหมาย}]{images/chapter_05/media/image4.png}
+\caption{แบบจำลองการเลื่อนของกลุ่มอิเล็กตรอน
+เส้นประแทนกลุ่มอิเล็กตรอนและวงกลมทองแทนพื้นหลังไอออน ภาพสองเฟสต่างกันครึ่งคาบ
+ระยะเลื่อนขยายเพื่อสื่อความหมาย}
+\end{figure}
+
+\subsection{แบบจำลองทรงกลมในขีดจำกัดกึ่งสถิต}\label{uxe41uxe1auxe1auxe08uxe33uxe25uxe2duxe07uxe17uxe23uxe07uxe01uxe25uxe21uxe43uxe19uxe02uxe14uxe08uxe33uxe01uxe14uxe01uxe07uxe2auxe16uxe15}
+
+ให้อนุภาครัศมี R อยู่ในตัวกลางเนื้อเดียวที่ไม่ดูดกลืน และมี R
+เล็กกว่าความยาวคลื่นในตัวกลางมาก ใช้สภาพยอมสัมพัทธ์ $\varepsilon$p ของอนุภาคและ $\varepsilon$m ของตัวกลาง
+ความสัมพันธ์ไดโพล p กับสนามภายนอก E0 เขียนได้ดังนี้ [3]
+
+p = $\beta$ E0 (5.3)
+
+$\beta$ = 4$\pi$ $\varepsilon$0 $\varepsilon$m R$^3$ ($\varepsilon$p - $\varepsilon$m)/($\varepsilon$p + 2$\varepsilon$m) (5.4)
+
+เมื่อการสูญเสียไม่มากและเปลี่ยนช้าตามความถี่ เงื่อนไขประมาณของเรโซแนนซ์คือ Re($\varepsilon$p) $\approx$
+-2$\varepsilon$m ส่วน Im($\varepsilon$p) เกี่ยวข้องกับการสูญเสีย ทำให้แถบมีความกว้าง
+เงื่อนไขนี้ไม่ใช่สูตรสากลสำหรับอนุภาคแท่ง การเกาะกลุ่ม หรืออนุภาคใหญ่
+
+\begin{worked}[ตัวอย่าง 5.3
+ผลของตัวกลาง]
+ถ้า $n_m$ = 1.33 และ $\varepsilon$m $\approx$ n\_$\text{m}^2$ ได้ $\varepsilon$m $\approx$ 1.77 จึงต้องมี Re($\varepsilon$p) $\approx$ -3.54
+ตามเงื่อนไขข้างต้น หากเพิ่ม $n_m$ เป็น 1.50 ค่าที่ต้องการเป็น -4.50 แต่ยังบอก $\lambda$
+เรโซแนนซ์ไม่ได้จนกว่าจะทราบ $\varepsilon$p($\lambda$) ของโลหะ
+\end{worked}
+\section{รูปร่าง การเกาะกลุ่ม
+และการตรวจวัด}\label{uxe23uxe1buxe23uxe32uxe07-uxe01uxe32uxe23uxe40uxe01uxe32uxe30uxe01uxe25uxe21-uxe41uxe25uxe30uxe01uxe32uxe23uxe15uxe23uxe27uxe08uxe27uxe14}
+
+การเปลี่ยนรูปร่างเปลี่ยนแรงดึงกลับและโหมดที่สนามแสงกระตุ้นได้
+อนุภาคแท่งอาจมีโหมดตามแกนยาวและแกนขวาง อนุภาคใกล้กันสามารถมีการคู่ควบของสนาม
+ทำให้พีกเลื่อนหรือกว้างขึ้น ทิศและขนาดการเปลี่ยนขึ้นกับเรขาคณิต โพลาไรเซชัน และระยะห่าง
+ไม่ใช่ทุกการเกาะกลุ่มจะให้ผลเท่ากัน
+
+งานจำลองของ Miller และ Lazarides
+แสดงความสัมพันธ์ระหว่างดัชนีหักเหของตัวกลางกับตำแหน่งพีกของอนุภาคหลายรูปทรง [4]
+จึงใช้การเปลี่ยนพีกเป็นสัญญาณเซนเซอร์ได้ แต่ต้องควบคุมอุณหภูมิ การเกาะกลุ่ม
+และการเปลี่ยนสภาพผิวที่อาจให้สัญญาณร่วมด้วย
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 5.4 ข้อมูลจำลองสำหรับฝึกอ่านพีกและสอบเทียบ กำหนดความไว 200 nm/RIU และ FWHM 50 nm ไม่ใช่สเปกตรัมอ้างอิงของทองคำจริง}]{images/chapter_05/media/image5.png}
+\caption{ข้อมูลจำลองสำหรับฝึกอ่านพีกและสอบเทียบ กำหนดความไว 200 nm/RIU
+และ FWHM 50 nm ไม่ใช่สเปกตรัมอ้างอิงของทองคำจริง}
+\end{figure}
+
+S = $\Delta\lambda$res / $\Delta$n FOM = S / FWHM (5.5)
+
+\begin{worked}[ตัวอย่าง 5.4
+ความไวและความกว้างแถบ]
+เมื่อ n เพิ่มจาก 1.33 เป็น 1.39 พีกเพิ่มจาก 530 เป็น 542 nm ได้ S = 12/0.06 = 200
+nm/RIU ถ้า FWHM = 50 nm ได้ FOM = 4 RIU$^{-1}$ ค่า S
+สูงไม่ได้รับรองขีดจำกัดการตรวจพบที่ต่ำ หากตำแหน่งพีกมีสัญญาณรบกวนหรือ drift มาก
+\end{worked}
+\subsection{สิ่งที่รายงานเพื่อเปรียบเทียบเซนเซอร์}\label{uxe2auxe07uxe17uxe23uxe32uxe22uxe07uxe32uxe19uxe40uxe1euxe2duxe40uxe1buxe23uxe22uxe1auxe40uxe17uxe22uxe1auxe40uxe0buxe19uxe40uxe0buxe2duxe23}
+
+รายงานช่วงดัชนีหักเห วิธีประมาณพีก ความกว้างแถบ จำนวนการวัดซ้ำ และความไม่แน่นอน
+พร้อมระบุว่าเป็นการเปลี่ยนดัชนีทั้งตัวกลางหรือเฉพาะชั้นบางใกล้ผิว
+ทั้งสองกรณีไม่จำเป็นต้องให้ความไวเท่ากัน [4]
+
+\section{จากการส่งผ่านสู่สัมประสิทธิ์การดูดกลืน}\label{uxe08uxe32uxe01uxe01uxe32uxe23uxe2auxe07uxe1cuxe32uxe19uxe2auxe2auxe21uxe1buxe23uxe30uxe2auxe17uxe18uxe01uxe32uxe23uxe14uxe14uxe01uxe25uxe19}
+
+การวัด UV--Vis ต้องมีตัวอย่างอ้างอิงหรือ blank ที่เหมาะสม กำหนด I0
+เป็นสัญญาณอ้างอิงและ I เป็นสัญญาณผ่านตัวอย่างหลังแก้ค่ามืด นิยาม T = I/I0 และ A =
+-log10(T) โดย A ไม่มีหน่วย กฎ Beer--Lambert ใช้กับตัวกลางและเงื่อนไขแสงที่เหมาะสม
+[2]
+
+T = I/I0 A = -log10(T) (5.6)
+
+I = I0 exp(-$\alpha$d) $\alpha$ = ln(10) A/d $\approx$ 2.303 A/d (5.7)
+
+สมการ (5.7) ใช้ได้เมื่อการสูญเสียที่นำมาคิดเป็นการดูดกลืนจริง และละเลยหรือแก้ผลสะท้อน
+กระเจิง และการแทรกสอดได้แล้ว หาก d ใช้ cm จะได้ $\alpha$ เป็น c$\text{m}^{-1}$
+สำหรับฟิล์มบางควรหาความหนาอย่างอิสระและพิจารณา substrate reference
+
+\begin{worked}[ตัวอย่าง 5.5 Absorbance
+ไม่ใช่เปอร์เซ็นต์ดูดกลืน]
+เมื่อ A = 0.300 ได้ T = 10$^{-0}$·$^3$ $\approx$ 0.501 หรือ 50.1\% ถ้าไม่มีการสะท้อนหรือกระเจิง
+สัดส่วนดูดกลืนจึงประมาณ 49.9\% แต่ถ้าทราบเพียง A จากลำแสงตรง
+ยังสรุปสัดส่วนดูดกลืนจริงไม่ได้
+\end{worked}
+\begin{worked}[ตัวอย่าง 5.6
+การแปลงความหนา]
+ให้ A = 0.500 และ d = 500 nm = 5.00$\times$10$^{-5}$ cm ภายใต้สมมติฐานของสมการ (5.7) ได้
+$\alpha$ = 2.302585$\times$0.500/(5.00$\times$10$^{-5}$) $\approx$ 2.30$\times10^4$ c$\text{m}^{-1}$ การใช้ 500
+ในส่วนหารโดยไม่แปลงหน่วยทำให้ผลผิดหลายลำดับขนาด
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1621}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4126}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3831}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ชนิดข้อมูล}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{สิ่งที่ต้องตรวจ}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ผลที่ควรรายงาน}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ฟิล์มส่งผ่าน & ความหนา การสะท้อน การแทรกสอด & $\alpha$ เมื่อแบบจำลองเหมาะสม \\
+คอลลอยด์ & ความเข้มข้น ทางเดินแสง การกระเจิง & extinction หากแยกกลไกไม่ได้ \\
+ผงสะท้อนกระจาย & มาตรฐานอ้างอิง ความหนาเชิงแสง & ใช้แบบจำลองสะท้อนที่เหมาะสม \\
+\end{longtable}
+}
+
+ข้อมูลสะท้อนกระจายไม่ใช่ absorbance แบบส่งผ่าน จึงไม่ใช้ $\alpha$ = 2.303A/d โดยตรง
+หากใช้การแปลง Kubelka--Munk ต้องตรวจสมมติฐานการกระเจิงและความหนาเชิงแสงต่างหาก
+\end{worked}
+\section{การสร้าง Tauc plot
+และเลือกแบบจำลอง}\label{uxe01uxe32uxe23uxe2auxe23uxe32uxe07-tauc-plot-uxe41uxe25uxe30uxe40uxe25uxe2duxe01uxe41uxe1auxe1auxe08uxe33uxe25uxe2duxe07}
+
+Tauc plot ดั้งเดิมพัฒนาสำหรับช่องว่างทางแสงของสารกึ่งตัวนำอสัณฐาน
+ต่อมามีการใช้กราฟกำลังกับการเปลี่ยนผ่านแบบ direct และ indirect ในผลึก
+การใช้กราฟเหล่านี้ต้องตรวจโครงสร้างแถบพลังงานและกลไกขอบดูดกลืนก่อน [5,6]
+
+y = ($\alpha$E)\^{}r = C(E - Eg) (5.8)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3537}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3095}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2947}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{แบบจำลองที่เลือก}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{เลขชี้กำลัง r ในสมการ (5.8)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{กราฟ}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Direct allowed & 2 & ($\alpha$E)$^2$ กับ E \\
+Indirect allowed แบบประมาณ & 1/2 & ($\alpha$E)\^{}(1/2) กับ E \\
+\end{longtable}
+}
+
+สำหรับ indirect transition มีโฟนอนเข้าร่วม
+สมการแบบง่ายละรายละเอียดพลังงานโฟนอนและอุณหภูมิ จึงต้องระวังการตีความจุดตัด
+เอกสารบางเล่มนิยามเลขชี้กำลังเป็นส่วนกลับ ให้ตรวจสมการที่ใช้แทนการจำตัวเลขแยกจากนิยาม
+
+\begin{figure}
+\centering
+\includegraphics[width=0.88\textwidth,alt={รูปที่ 5.5 ข้อมูลสังเคราะห์จากขอบดูดกลืน direct allowed ที่กำหนด Eg = 3.20 eV และ d = 500 nm เส้นประแสดงการลากส่วนเชิงเส้นไปตัดแกน กราฟนี้ไม่มี noise หรือ exciton}]{images/chapter_05/media/image6.png}
+\caption{ข้อมูลสังเคราะห์จากขอบดูดกลืน direct allowed ที่กำหนด Eg = 3.20
+eV และ d = 500 nm เส้นประแสดงการลากส่วนเชิงเส้นไปตัดแกน กราฟนี้ไม่มี noise หรือ
+exciton}
+\end{figure}
+
+\begin{worked}[ตัวอย่าง 5.7
+จุดตัดและหน่วยของแกน]
+ถ้าฟิต y = mE + b ได้ m = 4.0 และ b = -12.8 ในหน่วยแกนที่สอดคล้องกัน จะได้ Eg =
+-b/m = 3.20 eV การคูณ y ด้วยค่าคงที่บวกเปลี่ยน m และ b พร้อมกัน
+จึงไม่เปลี่ยนจุดตัดในแบบจำลองอุดมคติ แต่ไม่ได้แก้ปัญหาพื้นหลังหรือรูปร่างขอบที่ผิดแบบจำลอง
+\end{worked}
+\section{ตรวจความน่าเชื่อถือของค่าช่องว่างทางแสง}\label{uxe15uxe23uxe27uxe08uxe04uxe27uxe32uxe21uxe19uxe32uxe40uxe0auxe2duxe16uxe2duxe02uxe2duxe07uxe04uxe32uxe0auxe2duxe07uxe27uxe32uxe07uxe17uxe32uxe07uxe41uxe2auxe07}
+
+ค่า R$^2$ สูงยืนยันเพียงความใกล้เส้นตรงในช่วงที่เลือก
+ไม่ได้ยืนยันชนิดการเปลี่ยนผ่านหรือความถูกต้องของค่าช่องว่าง การมี exciton สถานะตำหนิ
+ขอบแบบ Urbach หรือหลายเฟสอาจทำให้เส้นดูตรงโดยไม่ได้แทน band-to-band transition
+ที่ต้องการ [5,6]
+
+\subsection{ขั้นตอนก่อนรายงานผล}\label{uxe02uxe19uxe15uxe2duxe19uxe01uxe2duxe19uxe23uxe32uxe22uxe07uxe32uxe19uxe1cuxe25}
+
+1. ระบุองค์ประกอบ เฟส และชนิดตัวอย่าง รวมถึงหลักฐานสนับสนุน direct หรือ indirect
+
+2. ตรวจ blank ช่วง dynamic range และค่าติดลบหรืออิ่มตัว
+โดยไม่ลบจุดทิ้งเพียงเพื่อให้เส้นตรง
+
+3. แปลง $\lambda$ เป็น E และเรียง E จากน้อยไปมาก ตรวจหน่วย d และ $\alpha$
+
+4. เลือกช่วงฟิตจากกลไกและรูปร่างขอบ พร้อมเปรียบเทียบอย่างน้อยสองช่วงใกล้เคียง
+
+5. รายงานสมการฟิต ช่วงพลังงาน จำนวนจุด ค่าจุดตัด และเหตุผลที่ใช้แบบจำลอง
+
+6. แยกความแปรปรวนจากการวัดซ้ำออกจากความไวต่อช่วงฟิตและข้อจำกัดเชิงระบบ
+
+\begin{worked}[ตัวอย่าง 5.8
+เปรียบเทียบสองช่วงฟิต]
+สมมติช่วง 3.30--3.60 eV ให้ Eg = 3.18 eV และช่วง 3.40--3.70 eV ให้ Eg = 3.24
+eV ผลต่าง 0.06 eV เป็นข้อมูลความไวต่อช่วงฟิต ยังไม่ใช่ส่วนเบี่ยงเบนมาตรฐานจากการวัดซ้ำ
+ควรแสดงทั้งสองค่าและเหตุผลเลือกช่วง ไม่รายงาน 3.2100 eV โดยละข้อจำกัด
+\end{worked}
+\subsection{ควอนตัมดอทและโลหะนาโนต้องแยกพิจารณา}\label{uxe04uxe27uxe2duxe19uxe15uxe21uxe14uxe2duxe17uxe41uxe25uxe30uxe42uxe25uxe2buxe30uxe19uxe32uxe42uxe19uxe15uxe2duxe07uxe41uxe22uxe01uxe1euxe08uxe32uxe23uxe13uxe32}
+
+ควอนตัมดอทอาจมีสถานะไม่ต่อเนื่องและ exciton เด่น
+จึงไม่ควรยกสมมติฐานแถบพาราโบลาของวัสดุมวลรวมมาใช้โดยอัตโนมัติ ส่วนแถบ LSPR
+ของโลหะนาโนเป็นเรโซแนนซ์ของพาหะ ไม่ใช่ขอบดูดกลืนของสารกึ่งตัวนำ การฟิต Tauc
+บนแถบดังกล่าวแล้วเรียกจุดตัดว่า Eg จึงไม่มีเหตุผลรองรับจากแบบจำลองนี้
+
+เมื่อข้อมูลไม่เพียงพอ อาจรายงานตำแหน่งพีกหรือขอบดูดกลืนเชิงปรากฏตามเกณฑ์ที่นิยามชัดเจน
+พร้อมระบุว่าไม่ใช่การวัดช่องว่างพื้นฐานโดยตรง การอ่าน UV--Vis ร่วมกับ PL
+และข้อมูลโครงสร้างช่วยจำกัดคำอธิบาย แต่ไม่ทำให้สมมติฐานหมดความจำเป็น
+
+\section{ปฏิบัติการวิเคราะห์
+UV--Vis}\label{uxe1buxe0fuxe1auxe15uxe01uxe32uxe23uxe27uxe40uxe04uxe23uxe32uxe30uxe2b-uvvis}
+
+เป้าหมายคือสร้างกราฟที่ตรวจสอบย้อนกลับได้และอธิบายข้อจำกัด ใช้เวลา 120 นาที ทำงานกลุ่ม
+2--3 คน ใช้ข้อมูลที่อาจารย์เตรียมหรือข้อมูลสังเคราะห์ตามโค้ดในหัวข้อถัดไป
+ไม่จำเป็นต้องสังเคราะห์อนุภาคเพื่อทำกิจกรรมนี้
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1474}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4716}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3389}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{เวลา}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{งาน}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ผลส่ง}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0--20 นาที & อ่านข้อมูลและตรวจ blank หน่วย ความหนา & ตาราง metadata \\
+20--45 นาที & สร้างกราฟ A--$\lambda$ และ $\alpha$--E & กราฟพร้อมแกนและหน่วย \\
+45--75 นาที & เลือกแบบจำลองและฟิตสองช่วง & เส้นฟิตและจุดตัด \\
+75--100 นาที & ทดสอบผลพื้นหลังและความหนา & ตารางเปรียบเทียบ \\
+100--120 นาที & อภิปรายและสรุป & รายงาน 2--3 หน้า \\
+\end{longtable}
+}
+
+\subsection{การทดลองทางความคิดที่ต้องทำ}\label{uxe01uxe32uxe23uxe17uxe14uxe25uxe2duxe07uxe17uxe32uxe07uxe04uxe27uxe32uxe21uxe04uxe14uxe17uxe15uxe2duxe07uxe17uxe33}
+
+ก. ใช้ d = 400, 500 และ 600 nm กับข้อมูล A ชุดเดิม ตรวจว่าแกน y
+และจุดตัดเปลี่ยนหรือไม่ในแบบจำลองอุดมคติ
+
+ข. เพิ่มพื้นหลัง A อีก 0.05 ก่อนแปลงข้อมูล แล้วเปรียบเทียบจุดตัดจากช่วง 3.30--3.60 และ
+3.40--3.70 eV
+
+ค. อธิบายว่าเหตุใดการใช้พหุนามหรือเลือกช่วงที่ทำให้ R$^2$
+สูงที่สุดไม่ได้รับรองแบบจำลองทางฟิสิกส์
+
+ง. เปรียบเทียบกับกรณี LSPR และระบุว่าควรรายงานตำแหน่งพีกแทน Eg เมื่อใด
+
+\subsection{เกณฑ์ประเมิน 10
+คะแนน}\label{uxe40uxe01uxe13uxe11uxe1buxe23uxe30uxe40uxe21uxe19-10-uxe04uxe30uxe41uxe19uxe19}
+
+ความถูกต้องของหน่วยและการแปลงข้อมูล 3 คะแนน กราฟและการรายงานช่วงฟิต 3 คะแนน
+เหตุผลทางฟิสิกส์และข้อจำกัด 3 คะแนน และความชัดเจนของรายงาน 1 คะแนน
+เกณฑ์นี้ใช้ประเมินกิจกรรม ไม่แทนสัดส่วนคะแนนรวมรายวิชา
+
+ข้อมูลจริงต้องบันทึกชนิดเครื่องมือ bandwidth ขั้นความยาวคลื่น blank วิธีหาความหนา
+และจำนวนซ้ำ ถ้าข้อมูลสังเคราะห์ ต้องระบุว่าเป็นการฝึกกระบวนการ
+ไม่อ้างผลเป็นสมบัติของวัสดุจริง
+
+\section{โค้ด Python
+สำหรับฝึกฟิตข้อมูล}\label{uxe42uxe04uxe14-python-uxe2auxe33uxe2buxe23uxe1auxe1duxe01uxe1fuxe15uxe02uxe2duxe21uxe25}
+
+โค้ดใช้ NumPy สร้างข้อมูล direct allowed อุดมคติที่ Eg = 3.20 eV
+แล้วเพิ่มพื้นหลังเพื่อดูความไวต่อช่วงฟิต ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ หน่วย E เป็น eV และ
+d เป็น cm
+
+import numpy as np\\
+E = np.linspace(2.5, 4.0, 301)\\
+$E_{g,\text{true}}$, d = 3.20, 5.00e-5\\
+alpha = np.sqrt(2e10*np.maximum(E-Eg\_true, 0))/E\\
+A = alpha*d/np.log(10)\\
+lam = 1240/E\\
+order = np.argsort(1240/lam)\\
+E, A = (1240/lam)[order], A[order]\\
+\strut \\
+def fit\_gap(E, A, d, lo, hi, r=2):\\
+if d \textless= 0 or np.any(A \textless{} 0):\\
+raise ValueError("Check thickness and baseline")\\
+y = (np.log(10)*A/d*E)**r\\
+use = (E \textgreater= lo) \& (E \textless= hi)\\
+if use.sum() \textless{} 3:\\
+raise ValueError("Need at least 3 fit points")\\
+x, z = E[use], y[use]\\
+m, b = np.polyfit(x, z, 1)\\
+if m \textless= 0:\\
+raise ValueError("Nonpositive slope")\\
+residual = z-(m*x+b)\\
+ss = np.sum((z-z.mean())**2)\\
+r2 = 1-np.sum(residual**2)/ss if ss \textgreater{} 0 else np.nan\\
+return -b/m, r2, int(use.sum())\\
+\strut \\
+for background in (0.0, 0.05):\\
+for lo, hi in ((3.30, 3.60), (3.40, 3.70)):\\
+result = fit\_gap(E, A+background, d, lo, hi)\\
+print(background, lo, hi, result)
+
+ผลไม่มีพื้นหลังควรได้จุดตัด 3.20 eV ทั้งสองช่วงภายในความคลาดเคลื่อนเชิงตัวเลข
+เมื่อเพิ่มพื้นหลังจุดตัดจะเปลี่ยนและอาจขึ้นกับช่วงฟิต ค่า R$^2$
+ที่ยังสูงไม่ทำให้ผลนั้นถูกต้องทางกายภาพโดยอัตโนมัติ
+
+\section{แบบฝึกหัดท้ายบท}\label{uxe41uxe1auxe1auxe1duxe01uxe2buxe14uxe17uxe32uxe22uxe1auxe17}
+
+1. คำนวณพลังงานโฟตอนที่ 450 และ 650 nm แล้วเปรียบเทียบพลังงานต่อโฟตอน
+
+2. พีกดูดกลืน 480 nm และเปล่งแสง 520 nm ให้ Stokes shift กี่ eV ตามนิยามในบทนี้
+
+3. ถ้าดูดกลืน 2.0$\times10^6$ โฟตอนและปล่อย 1.4$\times10^6$ โฟตอน จงหา $\Phi$PL
+
+4. เมื่อ A = 1.00 จงหา T และอธิบายเหตุใดจึงยังสรุปสัดส่วนดูดกลืนจริงไม่ได้เสมอ
+
+5. ให้ A = 0.40 และ d = 200 nm จงหา $\alpha$ ภายใต้เงื่อนไข Beer--Lambert
+
+6. เมื่อ $n_m$ = 1.40 จงหา Re($\varepsilon$p) ตามเงื่อนไขเรโซแนนซ์ของทรงกลมเล็ก
+
+7. พีกเลื่อน 8 nm เมื่อดัชนีเปลี่ยน 0.04 RIU และ FWHM = 40 nm จงหา S และ FOM
+
+8. เส้นฟิต y = 5.0E - 16.0 ให้ Eg เท่าใด ต้องรายงานข้อมูลอะไรเพิ่มเติม
+
+9. อธิบายว่าการใช้ d ผิดด้วยตัวคูณคงที่มีผลต่อความชันและจุดตัดอย่างไรใน Tauc แบบอุดมคติ
+
+10. เหตุใดห้ามเลือก direct หรือ indirect จากค่า R$^2$ สูงที่สุดอย่างเดียว
+
+11. เหตุใดไม่ควรใช้ Tauc plot เพื่อหาช่องว่างพลังงานจากพีก LSPR ของทองคำ
+
+12. รันโค้ดสองช่วงฟิตก่อนและหลังเพิ่มพื้นหลัง
+สรุปผลโดยแยกความผิดพลาดของแบบจำลองจากความคลาดเคลื่อนเชิงตัวเลข
+
+\subsection{คำถามอภิปรายสำหรับนักศึกษาครู}\label{uxe04uxe33uxe16uxe32uxe21uxe2duxe20uxe1buxe23uxe32uxe22uxe2auxe33uxe2buxe23uxe1auxe19uxe01uxe28uxe01uxe29uxe32uxe04uxe23}
+
+นักเรียนกล่าวว่า ``อนุภาคเล็กกว่าจะเป็นสีน้ำเงินเสมอ''
+จงออกแบบคำอธิบายโดยเปรียบเทียบควอนตัมดอทกับโลหะนาโน
+พร้อมระบุข้อมูลที่ต้องรู้ก่อนใช้สีทำนายขนาด
+
+\section{แนวคำตอบและสรุป}\label{uxe41uxe19uxe27uxe04uxe33uxe15uxe2duxe1auxe41uxe25uxe30uxe2auxe23uxe1b}
+
+1. 2.76 และ 1.91 eV ตามลำดับ โฟตอน 450 nm มีพลังงานมากกว่า
+
+2. 1240/480 - 1240/520 $\approx$ 0.199 eV
+
+3. $\Phi$PL = 0.70 หรือ 70\%
+
+4. T = 0.10 หรือ 10\% ต้องแยกการกระเจิงและการสะท้อนก่อนสรุปการดูดกลืน
+
+5. d = 2.00$\times$10$^{-5}$ cm จึงได้ $\alpha$ $\approx$ 4.61$\times10^4$ c$\text{m}^{-1}$
+
+6. $\varepsilon$m = 1.96 จึงต้องมี Re($\varepsilon$p) $\approx$ -3.92 ยังไม่ระบุความยาวคลื่นเรโซแนนซ์
+
+7. S = 200 nm/RIU และ FOM = 5 RIU$^{-1}$
+
+8. Eg = 3.20 eV รายงานแบบจำลอง ช่วงฟิต วิธีหา $\alpha$ และข้อจำกัดของข้อมูล
+
+9. ถ้า d เพิ่ม k เท่า $\alpha$ ลด k เท่า y ลด k\^{}r เท่า m และ b ลดเท่ากัน
+จุดตัดไม่เปลี่ยนในอุดมคติ
+
+10. ความตรงเฉพาะช่วงไม่ยืนยันโครงสร้างแถบหรือกลไก ต้องใช้ข้อมูลวัสดุและสมมติฐานประกอบ
+
+11. LSPR เป็นเรโซแนนซ์ของพาหะนำ ไม่ใช่ขอบ band-to-band ตามสมมติฐานของกราฟ
+Tauc
+
+12. ไม่มีพื้นหลังได้ 3.20 eV ทั้งสองช่วง เมื่อเพิ่มพื้นหลังเกิดความโค้งและจุดตัดเปลี่ยน
+ผลต่างระหว่างช่วงไม่ใช่ SD จากการวัดซ้ำ
+
+\subsection{สรุปท้ายบท}\label{uxe2auxe23uxe1buxe17uxe32uxe22uxe1auxe17}
+
+การอ่านสเปกตรัมต้องเริ่มจากชนิดตัวอย่างและกลไกทางฟิสิกส์
+การกักขังเปลี่ยนการเปลี่ยนผ่านของควอนตัมดอท ส่วน LSPR
+ขึ้นกับการตอบสนองร่วมของอิเล็กตรอนและสิ่งแวดล้อม UV--Vis
+ให้ข้อมูลการลดทอนแสงที่ต้องแปลงอย่างระมัดระวัง และค่าจุดตัดจาก Tauc plot
+มีความหมายเฉพาะเมื่อสมมติฐานและช่วงฟิตเหมาะสม
+
+\section{เอกสารอ้างอิงและที่มาภาพ}\label{uxe40uxe2duxe01uxe2auxe32uxe23uxe2duxe32uxe07uxe2duxe07uxe41uxe25uxe30uxe17uxe21uxe32uxe20uxe32uxe1e}
+
+[1] The Royal Swedish Academy of Sciences. (2023). The Nobel Prize
+in Chemistry 2023. Press release.
+https://www.nobelprize.org/prizes/chemistry/2023/press-release/
+
+[2] IUPAC. (2025). Beer--Lambert law. Gold Book, version 5.0.0.
+https://doi.org/10.1351/goldbook.B00626 ; Lambert law.
+https://doi.org/10.1351/goldbook.L03445
+
+[3] Royal Society of Chemistry. Supplementary information for
+Nanoscale article C6NR08977A. Section S2 Modelling the Polarizability of
+Gold Nanoparticles.
+https://www.rsc.org/suppdata/c6/nr/c6nr08977a/c6nr08977a1.pdf
+
+[4] Miller, M. M., \& Lazarides, A. A. (2005). Sensitivity of metal
+nanoparticle surface plasmon resonance to the dielectric environment.
+Journal of Physical Chemistry B, 109, 21556--21565.
+https://doi.org/10.1021/jp054227y ;
+https://pubmed.ncbi.nlm.nih.gov/16853799/
+
+[5] Makuła, P., Pacia, M., \& Macyk, W. (2018). How To Correctly
+Determine the Band Gap Energy of Modified Semiconductor Photocatalysts
+Based on UV--Vis Spectra. Journal of Physical Chemistry Letters, 9,
+6814--6817. https://doi.org/10.1021/acs.jpclett.8b02892
+
+[6] Klein, J., Kampermann, L., Mockenhaupt, B., Behrens, M., Strunk,
+J., \& Bacher, G. (2023). Limitations of the Tauc Plot Method. Advanced
+Functional Materials, 33, 2304523.
+https://doi.org/10.1002/adfm.202304523
+
+\subsection{แหล่งข้อมูลรายวิชาและภาพประกอบ}\label{uxe41uxe2buxe25uxe07uxe02uxe2duxe21uxe25uxe23uxe32uxe22uxe27uxe0auxe32uxe41uxe25uxe30uxe20uxe32uxe1euxe1buxe23uxe30uxe01uxe2duxe1a}
+
+โครงหัวข้อและผลลัพธ์การเรียนรู้อ้างอิงร่างเอกสารคำสอนรายวิชา 4014971 บทที่ 5
+สมบัติทางแสงและพลาสมอนิกส์\index{พลาสมอนิกส์ (Plasmonics)}\index{Plasmonics} ตรวจสอบแหล่งออนไลน์เพิ่มเติมวันที่ 3 พฤศจิกายน พ.ศ. 2569
+
+ภาพเปิดบทและรูปที่ 5.1--5.5 สร้างขึ้นสำหรับการสอนด้วย Python และ Matplotlib
+จากสมการและแบบจำลองที่อธิบายในบท ไม่ใช่ภาพจากกล้องหรือข้อมูลทดลอง
+สเปกตรัมและกราฟสอบเทียบสังเคราะห์ใช้เพื่อฝึกการตีความ ไม่ใช้แทนค่ามาตรฐานของวัสดุ
+
+ตัวอย่าง 5.1--5.8 และแบบฝึกหัดเป็นโจทย์เรียบเรียงใหม่
+ค่าที่กำหนดเพื่อการฝึกต้องแยกจากผลวิจัยในเอกสารอ้างอิง การนำข้อมูลจริงมาแทนต้องตรวจกลไก
+การสอบเทียบ หน่วย และเงื่อนไขการวัดอีกครั้ง

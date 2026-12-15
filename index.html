@@ -10,10 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kanit:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS (CDN) -->
-    <!-- Tailwind CSS build ในเครื่อง (สร้างจาก tailwind.config เดิม) แทน cdn.tailwindcss.com -->
+    <!-- Master Design System & Standalone Compiled Tailwind CSS -->
     <link rel="stylesheet" href="assets/css/tailwind.portal.css">
     <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/cards.css">
     
     <!-- Font Awesome 6.5.1 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -40,9 +41,6 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-    <!-- Component System Stylesheet -->
-    <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="assets/css/cards.css">
 
     <!-- Three.js (for AR/3D Simulation Canvas) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -146,7 +144,7 @@
                         <span>หน้าแรก</span>
                     </a>
 
-                    <!-- Menu 2: คลังบทเรียน 16 สัปดาห์ -->
+                    <!-- Menu 2: คลังบทเรียน 15 สัปดาห์ -->
                     <a href="#courseware" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
                         <i class="fa-solid fa-book-open text-blue-500"></i>
                         <span>บทเรียน 15 สัปดาห์</span>
@@ -160,15 +158,18 @@
                     </a>
 
                     <!-- Menu 4: แบบทดสอบวัดผล Pre/Post -->
-                    <a href="#research" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
-                        <i class="fa-solid fa-flask-vial"></i> <span>งานวิจัย</span>
-                    </a>
                     <a href="#assessments" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
                         <i class="fa-solid fa-clipboard-check text-emerald-500"></i>
                         <span>แบบทดสอบวัดผล</span>
                     </a>
 
-                    <!-- Menu 5: คลังสื่อ & 180 Labs -->
+                    <!-- Menu 4b: ส่งงาน & บันทึกผลลงฐานข้อมูล -->
+                    <a href="#student-submit" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-indigo-500"></i>
+                        <span>ส่งงาน</span>
+                    </a>
+
+                    <!-- Menu 5: คลังปฏิบัติการ & มคอ.3 -->
                     <a href="#labs-library" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
                         <i class="fa-solid fa-flask text-amber-500"></i>
                         <span>ปฏิบัติการ & มคอ.3</span>
@@ -206,7 +207,7 @@
             </div>
         </div>
 
-        <!-- Mobile Drawer Menu -->
+        <!-- Mobile Drawer Menu: 5 MAIN MENUS -->
         <div x-show="mobileMenu" x-transition.origin.top.duration.250ms x-cloak class="lg:hidden bg-white/95 dark:bg-darkCard/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 space-y-2 font-heading shadow-xl">
             <a href="#home" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
                 <i class="fa-solid fa-house mr-2 text-brand-500"></i> หน้าแรก
@@ -216,9 +217,6 @@
             </a>
             <a href="#ar-lab" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
                 <i class="fa-solid fa-vr-cardboard mr-2 text-cyan-500"></i> AR & 3D Lab
-            </a>
-            <a href="#research" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
-                <i class="fa-solid fa-flask-vial mr-2"></i> งานวิจัยของผู้สอนด้านนาโน
             </a>
             <a href="#assessments" @click="mobileMenu = false" class="block px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200">
                 <i class="fa-solid fa-clipboard-check mr-2 text-emerald-500"></i> แบบทดสอบวัดผล
@@ -258,7 +256,7 @@
                         </span>
                         <div class="overflow-hidden whitespace-nowrap">
                             <div class="anim-marquee text-slate-700 dark:text-slate-300 font-medium">
-                                🏛️ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี • หลักสูตรครุศาสตรบัณฑิต สาขาวิชาฟิสิกส์ ชั้นปีที่ 4 (Sec. 1) • รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ 3(2-2-5) • อาคาร 9 ห้อง 9202 วันอังคาร 13:30–17:30 น. • 3D XRD & Reactive RF Magnetron Sputtering Virtual Lab
+                                🏛️ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี • สาขาวิชาฟิสิกส์ ชั้นปีที่ 4 (Sec. 1) • รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ 3(2-2-5) • อาคาร 9 ห้อง 9202 วันอังคาร 13:30–17:30 น. • 3D XRD & Reactive RF Magnetron Sputtering Virtual Lab
                             </div>
                         </div>
                     </div>
@@ -641,29 +639,32 @@
                                     const en = document.getElementById('heroTitleEn');
                                     if (!container || !th || !en) return;
 
-                                    const targetWidth = container.clientWidth;
+                                    let targetWidth = container.clientWidth;
                                     if (targetWidth <= 0) return;
+                                    targetWidth = Math.min(targetWidth, 720);
 
-                                    // 1. Scale Thai title (#heroTitleTh) to fill 100% of container width
+                                    // 1. Scale Thai title (#heroTitleTh) to fill width with safe bounds
                                     th.style.letterSpacing = '0px';
                                     const baseTh = 40;
                                     th.style.fontSize = baseTh + 'px';
                                     const naturalThW = th.getBoundingClientRect().width;
                                     if (naturalThW > 0) {
-                                        const thSize = baseTh * (targetWidth / naturalThW);
+                                        let thSize = baseTh * (targetWidth / naturalThW);
+                                        thSize = Math.max(24, Math.min(thSize, 54));
                                         th.style.fontSize = thSize.toFixed(2) + 'px';
                                     }
 
                                     // Measure final rendered Thai width as exact reference
                                     const refWidth = th.getBoundingClientRect().width || targetWidth;
 
-                                    // 2. Scale English title (#heroTitleEn) with tight tracking so font size is maximized and width matches refWidth 100%
+                                    // 2. Scale English title (#heroTitleEn) with tight tracking so font size is maximized and width matches refWidth
                                     en.style.letterSpacing = '-0.035em';
                                     const baseEn = 40;
                                     en.style.fontSize = baseEn + 'px';
                                     const naturalEnW = en.getBoundingClientRect().width;
                                     if (naturalEnW > 0) {
-                                        const enSize = baseEn * (refWidth / naturalEnW);
+                                        let enSize = baseEn * (refWidth / naturalEnW);
+                                        enSize = Math.max(20, Math.min(enSize, 46));
                                         en.style.fontSize = enSize.toFixed(2) + 'px';
                                         // Sub-pixel adjustment so left & right boundaries align 100%
                                         const renderedEnW = en.getBoundingClientRect().width;
@@ -713,20 +714,24 @@
                         </div>
 
                         <!-- Main CTAs -->
-                        <div class="flex flex-wrap items-center gap-4 pt-4">
-                            <a href="#courseware" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-500 hover:to-blue-500 text-white font-heading font-semibold shadow-lg shadow-brand-500/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-3 pt-4">
+                            <a href="#courseware" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-blue-600 hover:from-brand-500 hover:to-blue-500 text-white font-heading font-semibold shadow-lg shadow-brand-500/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
                                 <i class="fa-solid fa-play"></i>
-                                <span>เข้าสู่บทเรียนสัปดาห์ที่ 1</span>
+                                <span>เข้าสู่บทเรียน 15 สัปดาห์</span>
                             </a>
-                            <a href="#ar-lab" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 font-heading font-semibold text-slate-800 dark:text-slate-100 shadow-sm transition flex items-center gap-2">
+                            <a href="#ar-lab" class="px-5 py-3 rounded-2xl bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 font-heading font-semibold text-slate-800 dark:text-slate-100 shadow-sm transition flex items-center gap-2">
                                 <i class="fa-solid fa-cube text-cyan-500"></i>
-                                <span>เปิดห้องทดลอง AR 3D Lab</span>
+                                <span>AR & 3D Virtual Lab</span>
                             </a>
-                            <a href="tqf3.html" class="px-5 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading font-bold shadow-md transition flex items-center gap-2" title="เปิดหน้าเว็บรายละเอียดของรายวิชา มคอ.3 รูปแบบ OBE">
+                            <a href="Physical_Nanotechnology_RBRU_Textbook.pdf" target="_blank" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-heading font-bold shadow-md shadow-emerald-600/25 transition flex items-center gap-2" title="ดาวน์โหลดตำราวิชาการฉบับสมบูรณ์ 292 หน้า (มรภ.รำไพพรรณี)">
+                                <i class="fa-solid fa-book-bookmark text-amber-300"></i>
+                                <span>ตำราเรียน 292 หน้า (PDF)</span>
+                            </a>
+                            <a href="tqf3.html" class="px-4 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading font-bold shadow-md transition flex items-center gap-2" title="เปิดหน้าเว็บรายละเอียดของรายวิชา มคอ.3 รูปแบบ OBE">
                                 <i class="fa-solid fa-file-lines"></i>
-                                <span>รายละเอียดวิชา (มคอ.3 OBE)</span>
+                                <span>มคอ.3 OBE</span>
                             </a>
-                            <a href="assets/docs/tqf3_4014971_nanophysics.docx" download class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-cyan-400 transition" title="ดาวน์โหลด มคอ.3 (.docx)">
+                            <a href="assets/docs/tqf3_4014971_nanophysics.docx" download class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-cyan-400 transition" title="ดาวน์โหลด มคอ.3 (.docx)">
                                 <i class="fa-solid fa-file-word text-lg text-blue-600"></i>
                             </a>
                         </div>
@@ -735,6 +740,420 @@
                 </div>
             </div>
         </header>
+
+
+        <!-- ======================================================================= -->
+        <!-- SECTION: งานวิจัยของผู้สอนด้านนาโนเทคโนโลยี (เชื่อมกับบทเรียนและแล็บจำลอง)   -->
+        <!-- ======================================================================= -->
+        <section id="research" class="rs-section py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rs-head">
+                    <div>
+                        <span class="rs-kicker"><i class="fa-solid fa-flask-vial"></i> Research-informed Teaching</span>
+                        <h2 class="rs-title">งานวิจัยของผู้สอนด้านนาโนเทคโนโลยี</h2>
+                        <p class="rs-lead">ผลงานของ ผศ.ดร.ชีวะ ทัศนา ที่เกี่ยวกับวัสดุนาโน ถูกนำมาสร้างเป็นบทเรียนและห้องปฏิบัติการจำลอง 3 มิติ ให้นักศึกษาวิเคราะห์ข้อมูลจากงานวิจัยจริงและฝึกกระบวนการวิจัยแบบเดียวกับผู้สอน</p>
+                    </div>
+                    <a class="rs-scholar" href="https://scholar.google.com/citations?user=jJz3B6AAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-graduation-cap"></i> ผลงานทั้งหมดใน Google Scholar <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <div class="rs-grid">
+                    <!-- 1. ZnO NPs กับพริกหวาน -->
+                    <article class="rs-card">
+                        <figure class="rs-media wk-slides" style="--d: -1.3s;">
+                            <img src="assets/images/cards/lab11.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
+                            <img src="assets/images/cards/lab11_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
+                            <img src="assets/images/cards/lab11_c.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
+                            <span class="rs-year">2018</span><span class="rs-type">บทความวารสาร</span>
+                        </figure>
+                        <div class="rs-body">
+                            <h3>ผลของอนุภาคนาโนซิงค์ออกไซด์ต่อการเจริญเติบโตของพริกหวาน</h3>
+                            <p class="rs-cite">Thassana, C., Phuengkum, N., Srikongrug, S., Petpaiboon, J., Noenrimnong, W. • ASEAN Journal of Scientific and Technological Reports 21(3), 51–57</p>
+                            <p class="rs-sum">รดน้ำผสมอนุภาค ZnO 0, 10, 20 และ 30 mg/L ตั้งแต่แช่เมล็ดจนหลังย้ายปลูก 6 สัปดาห์ ที่ 20 mg/L ต้นสูงเฉลี่ย 22.36 cm (ชุดควบคุม 19.48 cm) รากยาว 18.20 cm และความชื้นของพืช 84.02% ส่วน 30 mg/L เมล็ดงอกเพียง 6 ใน 10 เมล็ด ชี้ว่าต้องหาปริมาณที่เหมาะสมและคำนึงถึงความปลอดภัย</p>
+                            <div class="rs-tags"><span>สัปดาห์ 12–13</span><span>CLO 4</span><span>Nanosafety</span><span>เกษตร</span></div>
+                            <div class="rs-actions">
+                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab11_zno_plant_growth.html', 'LAB 11 อนุภาคนาโน ZnO กับการเจริญเติบโตของพริกหวาน')"><i class="fa-solid fa-play"></i> เปิด LAB 11</button>
+                                <a class="rs-btn" href="https://ph02.tci-thaijo.org/index.php/tsujournal/article/view/151746" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> อ่านบทความ</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. MnO LSDA+U -->
+                    <article class="rs-card">
+                        <figure class="rs-media wk-slides" style="--d: -5.1s;">
+                            <img src="assets/images/cards/lab12.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
+                            <img src="assets/images/cards/lab12_c.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
+                            <img src="assets/images/cards/week_06.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
+                            <span class="rs-year">2012</span><span class="rs-type">บทความวารสาร</span>
+                        </figure>
+                        <div class="rs-body">
+                            <h3>Coulomb and exchange interaction effect on magnetic properties of MnO</h3>
+                            <p class="rs-cite">Thassana, C., Techitdheera, W. • Applied Mechanics and Materials 110–116, 492–496</p>
+                            <p class="rs-sum">คำนวณโมเมนต์แม่เหล็กสปินของ MnO ด้วยวิธี LSDA+U บนฐาน FP-LMTO พบว่าโมเมนต์สปินเพิ่มขึ้นเมื่อพลังงานคูลอมบ์ U และพลังงานแลกเปลี่ยน J เพิ่มขึ้น และได้ความสัมพันธ์ระหว่าง U กับ J ที่ให้ค่าสอดคล้องกับการทดลอง</p>
+                            <div class="rs-tags"><span>สัปดาห์ 6</span><span>CLO 2</span><span>ฟิสิกส์เชิงคำนวณ</span><span>แม่เหล็ก</span></div>
+                            <div class="rs-actions">
+                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab12_tmo_magnetism.html', 'LAB 12 โมเมนต์แม่เหล็กของ MnO และ NiO ด้วย LSDA+U')"><i class="fa-solid fa-play"></i> เปิด LAB 12</button>
+                                <a class="rs-btn" href="https://doi.org/10.4028/www.scientific.net/AMM.110-116.492" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. NiO INEC 2010 -->
+                    <article class="rs-card">
+                        <figure class="rs-media wk-slides" style="--d: -8.7s;">
+                            <img src="assets/images/cards/lab12_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
+                            <img src="assets/images/cards/lab12.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
+                            <img src="assets/images/cards/lab12_c.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
+                            <span class="rs-year">2010</span><span class="rs-type">ประชุมวิชาการนานาชาติ</span>
+                        </figure>
+                        <div class="rs-body">
+                            <h3>The Coulomb interaction and volume compress effect on spin and orbital moment of NiO</h3>
+                            <p class="rs-cite">Thassana, C., Techitdheera, W. • 3rd IEEE International Nanoelectronics Conference (INEC 2010)</p>
+                            <p class="rs-sum">ศึกษาผลของพลังงานคูลอมบ์และการบีบอัดปริมาตรผลึกต่อโมเมนต์แม่เหล็กสปินและออร์บิทัลของ NiO ซึ่งเป็นออกไซด์ที่ใช้ทำอนุภาคนาโนแม่เหล็กและเซนเซอร์ การบีบอัดแลตทิซเชื่อมโยงกับความเครียดในผลึกระดับนาโนที่เรียนในบทที่ 6</p>
+                            <div class="rs-tags"><span>สัปดาห์ 6</span><span>CLO 2</span><span>Nanoelectronics</span></div>
+                            <div class="rs-actions">
+                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab12_tmo_magnetism.html', 'LAB 12 โมเมนต์แม่เหล็กของ MnO และ NiO ด้วย LSDA+U')"><i class="fa-solid fa-play"></i> LAB 12 (NiO)</button>
+                                <a class="rs-btn" href="https://doi.org/10.1109/INEC.2010.5425146" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. บริการวิชาการ หมู่บ้านฟิสิกส์นาโน -->
+                    <article class="rs-card">
+                        <figure class="rs-media wk-slides" style="--d: -3.4s;">
+                            <img src="assets/images/cards/lab11_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
+                            <img src="assets/images/cards/week_12.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
+                            <img src="assets/images/cards/week_12_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
+                            <span class="rs-year">บริการวิชาการ</span><span class="rs-type">ชุมชน</span>
+                        </figure>
+                        <div class="rs-body">
+                            <h3>หมู่บ้านฟิสิกส์นาโน: ใช้อนุภาค ZnO กับการปลูกสละ อ.ท่าใหม่ จ.จันทบุรี</h3>
+                            <p class="rs-cite">เทคโนโลยีชาวบ้าน (ข่าวสด) • ร่วมกับกลุ่มเกษตรกรอำเภอท่าใหม่</p>
+                            <p class="rs-sum">ผู้สอนร่วมจัดตั้งหมู่บ้านต้นแบบ อบรมเกษตรกรเรื่องวัสดุนาโนและการใช้อนุภาคนาโนซิงค์ออกไซด์ซึ่งยับยั้งราและแบคทีเรีย เพื่อแก้ปัญหาการปลูกสละในพื้นที่ เป็นตัวอย่างการถ่ายทอดฟิสิกส์นาโนสู่ชุมชนสำหรับโครงงานของนักศึกษา</p>
+                            <div class="rs-tags"><span>สัปดาห์ 12</span><span>CLO 4</span><span>ชุมชน</span><span>SDG 2</span></div>
+                            <div class="rs-actions">
+                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab11_zno_plant_growth.html', 'LAB 11 อนุภาคนาโน ZnO กับการเจริญเติบโตของพริกหวาน')"><i class="fa-solid fa-play"></i> LAB 11</button>
+                                <a class="rs-btn" href="https://www.khaosod.co.th/technologychaoban/techno/plants-vegetables-fruit/article_5395" target="_blank" rel="noopener"><i class="fa-solid fa-newspaper"></i> อ่านข่าว</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <p class="rs-note"><i class="fa-solid fa-circle-info"></i> แล็บ LAB 11 ใช้ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานจากตารางผลการทดลองของบทความ ส่วน LAB 12 เป็นแบบจำลองตัวแทนที่ปรับให้แนวโน้มสอดคล้องกับผลการคำนวณ LSDA+U ที่ตีพิมพ์ ไม่ใช่การคำนวณ DFT จริง</p>
+            </div>
+        </section>
+
+
+        <!-- ======================================================================= -->
+        <!-- 4. SECTION: COURSEWARE & 16-WEEK ROADMAP (WITH PRE/POST TESTS)         -->
+        <!-- ======================================================================= -->
+        <section id="courseware" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-cyan-400 text-xs font-heading font-semibold border border-brand-200 dark:border-brand-800">
+                        <i class="fa-solid fa-calendar-check"></i> Course Roadmap
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 dark:text-white mt-2">
+                        แผนการจัดการเรียนรู้ <span class="text-brand-600 dark:text-cyan-400">15 สัปดาห์ (ระบบทวิภาค)</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">
+                        พร้อมแบบทดสอบวัดสมรรถนะก่อนเรียน (Pre-test) และหลังเรียน (Post-test) ประจำทุกสัปดาห์
+                    </p>
+                </div>
+
+                <!-- Search Input Bar -->
+                <div class="w-full md:w-80 relative">
+                    <input type="text" id="lessonSearchInput" placeholder="ค้นหาบทเรียน หรือสาระสำคัญ..." 
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-darkCard text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 font-sans shadow-sm">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Phase Filter Chips -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 text-xs font-heading">
+                <button class="phase-chip active px-4 py-2 rounded-xl bg-brand-500 text-white font-semibold transition flex-shrink-0" data-phase="all">
+                    ทั้งหมด (15 สัปดาห์)
+                </button>
+                <button class="phase-chip px-4 py-2 rounded-xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition flex-shrink-0" data-phase="1">
+                    ระยะที่ 1: รากฐานฟิสิกส์นาโน &amp; ควอนตัม (สัปดาห์ 1-4)
+                </button>
+                <button class="phase-chip px-4 py-2 rounded-xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition flex-shrink-0" data-phase="2">
+                    ระยะที่ 2: สมบัติวัสดุนาโน &amp; การสังเคราะห์ (สัปดาห์ 5-8)
+                </button>
+                <button class="phase-chip px-4 py-2 rounded-xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition flex-shrink-0" data-phase="3">
+                    ระยะที่ 3: การวิเคราะห์ XRD/SEM/AFM &amp; ประยุกต์ใช้ (สัปดาห์ 9-12)
+                </button>
+                <button class="phase-chip px-4 py-2 rounded-xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition flex-shrink-0" data-phase="4">
+                    ระยะที่ 4: ความปลอดภัยนาโน &amp; สื่อนวัตกรรม (สัปดาห์ 13-15)
+                </button>
+            </div>
+
+            <!-- Dynamic Course Cards Grid -->
+            <div id="weeksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Loaded dynamically by assets/js/app.js -->
+            </div>
+        </section>
+
+        <!-- ======================================================================= -->
+        <!-- 5. SECTION: ASSESSMENTS & PRE/POST TESTS HUB                            -->
+        <!-- ======================================================================= -->
+        <section id="assessments" class="py-20 bg-slate-100 dark:bg-darkCard/50 border-t border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-xs font-heading font-semibold border border-emerald-300 dark:border-emerald-800">
+                        <i class="fa-solid fa-graduation-cap"></i> HOTS & 4 CT Pillars
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 dark:text-white mt-2">
+                        แบบทดสอบวัดผลสัมฤทธิ์ <span class="text-emerald-600 dark:text-emerald-400">Pre-test & Post-test</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 font-sans text-sm mt-2">
+                        คลังข้อสอบ 30 ชุด (สัปดาห์ละ 2 ชุด) ออกแบบตามกรอบพุทธิพิสัยของบลูม และประเมินเกณฑ์รูบริกส์ 4 เสาหลักการคิดเชิงคำนวณ
+                    </p>
+                </div>
+
+                <!-- 4 Course Learning Outcomes (CLOs 1-4) Visual Card Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <div class="p-6 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xl mb-4">
+                            <i class="fa-solid fa-atom"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">CLO 1 (40% • C4)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-sans leading-relaxed">
+                            วิเคราะห์ปรากฏการณ์เชิงขนาด อัตราส่วนพื้นที่ผิวต่อปริมาตร การกักขังเชิงควอนตัม และสมบัติทางฟิสิกส์ของวัสดุนาโนเทียบกับวัสดุมหภาค
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xl mb-4">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">CLO 2 (25% • C3/P4)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-sans leading-relaxed">
+                            ปฏิบัติการสังเคราะห์โครงสร้างนาโน จำลองการเคลือบฟิล์มบาง PVD และคำนวณวิเคราะห์ข้อมูล XRD, UV-Vis Tauc Plot และ SEM/AFM
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-xl mb-4">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">CLO 3 (25% • C6/P5)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-sans leading-relaxed">
+                            ออกแบบและสร้างสรรค์สื่อนวัตกรรมการเรียนรู้ ชุดทดลองเสมือนจริง หรือแผนจัดกิจกรรมการเรียนรู้ฟิสิกส์นาโนสำหรับมัธยมศึกษา
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-xl mb-4">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">CLO 4 (10% • A5)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-sans leading-relaxed">
+                            แสดงออกถึงความซื่อสัตย์ทางวิชาการ การปฏิบัติตามหลักความปลอดภัยทางนาโน (Nanosafety) และการทำงานร่วมกันเป็นทีมอย่างมืออาชีพ
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Callout Box: Rubrics & Certification -->
+                <div class="p-8 rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2">
+                        <h3 class="text-xl sm:text-2xl font-heading font-bold">ระบบประเมินผลรูบริกส์และการออกใบประกาศนียบัตร</h3>
+                        <p class="text-slate-200 text-sm max-w-2xl font-sans">
+                            นิสิต-นักศึกษาครูที่ผ่านการประเมินชิ้นงานและแบบทดสอบครบตามเกณฑ์มาตรฐานคุณวุฒิฯ พ.ศ. 2565 จะได้รับใบประกาศนียบัตรรับรองสมรรถนะดิจิทัลจากรายวิชา
+                        </p>
+                    </div>
+                    <button onclick="Auth.requireAuth(() => RubricEvaluator.showCertificate({ student_id: Auth.currentUser.student_id, student_name: Auth.currentUser.student_name }))" class="px-6 py-3 rounded-xl bg-white text-brand-700 hover:bg-slate-100 font-heading font-bold text-sm shadow-md transition whitespace-nowrap">
+                        <i class="fa-solid fa-award mr-1.5 text-amber-500"></i> ตรวจสอบเกียรติบัตร
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================================================================= -->
+        <!-- 5.5 SECTION: STUDENT ASSIGNMENT SUBMISSION & DATABASE PORTAL            -->
+        <!-- ======================================================================= -->
+        <section id="student-submit" class="py-20 bg-white dark:bg-darkBg border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-heading font-semibold border border-indigo-200 dark:border-indigo-800">
+                        <i class="fa-solid fa-database"></i> ระบบส่งงานและบันทึกผลลงฐานข้อมูลรายวิชา
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 dark:text-white mt-2">
+                        ส่งภาระงาน &amp; <span class="text-indigo-600 dark:text-indigo-400">บันทึกผลการเรียนรู้รายสัปดาห์</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 font-sans text-sm mt-2">
+                        นักศึกษาสามารถตอบคำถามวิเคราะห์บทเรียน แนบลิงก์ใบงานหรือรายงาน และบันทึกคะแนนลงในฐานข้อมูลรายวิชาได้โดยตรง
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left: Submission Form -->
+                    <div class="lg:col-span-7 bg-slate-50 dark:bg-darkCard border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+                        <form id="mainStudentSubmitForm" onsubmit="handleMainStudentSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="mainStuId" class="block text-xs font-heading font-semibold text-slate-700 dark:text-slate-300 mb-1">รหัสนักศึกษา <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="mainStuId" required placeholder="เช่น 6614901001"
+                                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <div>
+                                    <label for="mainStuName" class="block text-xs font-heading font-semibold text-slate-700 dark:text-slate-300 mb-1">ชื่อ-นามสกุล <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="mainStuName" required placeholder="เช่น นายสมชาย ใจดี"
+                                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="mainStuWeek" class="block text-xs font-heading font-semibold text-slate-700 dark:text-slate-300 mb-1">สัปดาห์ / หัวข้อภาระงาน</label>
+                                <select id="mainStuWeek" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="1">สัปดาห์ที่ 1: บทนำสู่นาโนเทคโนโลยีและปรากฏการณ์เชิงขนาด (S/V Ratio)</option>
+                                    <option value="2">สัปดาห์ที่ 2: ฟิสิกส์ควอนตัมในระบบนาโนและการกักขังเชิงควอนตัม</option>
+                                    <option value="3">สัปดาห์ที่ 3: โครงสร้างผลึกและพันธะเคมีในวัสดุนาโน</option>
+                                    <option value="4">สัปดาห์ที่ 4: การสังเคราะห์วัสดุนาโนแบบ Top-down &amp; Bottom-up</option>
+                                    <option value="5">สัปดาห์ที่ 5: วัสดุนาโนคาร์บอน (Fullerenes, CNT, Graphene)</option>
+                                    <option value="6">สัปดาห์ที่ 6: สมบัติเชิงแสงและ Localized Surface Plasmon Resonance (LSPR)</option>
+                                    <option value="7">สัปดาห์ที่ 7: สมบัติทางไฟฟ้า แม่เหล็ก และ Spintronics ในระดับนาโน</option>
+                                    <option value="8">สัปดาห์ที่ 8: สอบกลางภาค &amp; ทบทวนมโนทัศน์นาโนเทคโนโลยีเชิงฟิสิกส์</option>
+                                    <option value="9">สัปดาห์ที่ 9: เทคนิคการวิเคราะห์โครงสร้างนาโนด้วย XRD, SEM และ TEM</option>
+                                    <option value="10">สัปดาห์ที่ 10: กล้องจุลทรรศน์แรงอะตอม (AFM) และการวัดมุมสัมผัส</option>
+                                    <option value="11">สัปดาห์ที่ 11: นาโนเทคโนโลยีพลังงาน (Solar Cells &amp; Supercapacitors)</option>
+                                    <option value="12">สัปดาห์ที่ 12: นาโนเซนเซอร์และฟิสิกส์การแพทย์ระดับนาโน</option>
+                                    <option value="13">สัปดาห์ที่ 13: ความปลอดภัยทางนาโน (Nanosafety) และจริยธรรมวิชาชีพ</option>
+                                    <option value="14">สัปดาห์ที่ 14: การออกแบบนวัตกรรมการสอนฟิสิกส์นาโนสำหรับมัธยมศึกษา</option>
+                                    <option value="15">สัปดาห์ที่ 15: นำเสนอโครงงานบูรณาการฟิสิกส์นาโนฉบับสมบูรณ์</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="mainStuDecomp" class="block text-xs font-heading font-semibold text-slate-700 dark:text-slate-300 mb-1">1. ปัญหาและตัวแปรสำคัญของหัวข้อนี้คืออะไร?</label>
+                                    <textarea id="mainStuDecomp" rows="2" placeholder="ระบุตัวแปรต้น ตัวแปรตาม หรือองค์ประกอบย่อยของระบบนาโน..."
+                                              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                                </div>
+                                <div>
+                                    <label for="mainStuPattern" class="block text-xs font-heading font-semibold text-slate-700 dark:text-slate-300 mb-1">2. แนวโน้มหรือความสัมพันธ์ของข้อมูลที่สังเกตได้เป็นอย่างไร?</label>
+                                    <textarea id="mainStuPattern" rows="2" placeholder="อธิบายแนวโน้มกราฟ ความสัมพันธ์ระหว่างตัวแปร หรือรูปแบบที่พบ..."
+                                              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                                </div>
+                                <div>
+                                    <label for="mainStuAbstr" class="block text-xs font-heading font-semibold text-slate-700 dark:text-slate-300 mb-1">3. สมการ หลักการทางฟิสิกส์ หรือแบบจำลองที่ใช้คืออะไร?</label>
+                                    <textarea id="mainStuAbstr" rows="2" placeholder="ระบุสมการสำคัญ ค่าคงที่ และสมมติฐานที่ใช้ในการวิเคราะห์..."
+                                              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                                </div>
+                                <div>
+                                    <label for="mainStuAlgo" class="block text-xs font-heading font-semibold text-slate-700 dark:text-slate-300 mb-1">4. ขั้นตอนการทดลองหรือการคำนวณทีละขั้นมีอะไรบ้าง?</label>
+                                    <textarea id="mainStuAlgo" rows="2" placeholder="อธิบายลำดับขั้นตอนการทดลอง/การคำนวณ และเงื่อนไขการตรวจสอบผล..."
+                                              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="mainStuReflection" class="block text-xs font-heading font-semibold text-slate-700 dark:text-slate-300 mb-1">5. สรุปผลการเรียนรู้และแนวทางการนำไปประยุกต์ใช้</label>
+                                <textarea id="mainStuReflection" rows="2" placeholder="สรุปสิ่งที่ได้เรียนรู้จากการทดลองหรือบทเรียน และแนวทางนำไปประยุกต์ใช้..."
+                                          class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label for="mainStuLink" class="block text-xs font-heading font-semibold text-slate-700 dark:text-slate-300 mb-1">ลิงก์ผลงาน / รายงาน / ไดรฟ์ออนไลน์ (ถ้ามี)</label>
+                                <input type="url" id="mainStuLink" placeholder="https://drive.google.com/..."
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                                <a href="simulations/nanolab3d/index.html" class="text-xs font-heading font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1.5">
+                                    <i class="fa-solid fa-flask"></i> หรือส่งผลทดลอง NanoLab 3D ที่นี่ →
+                                </a>
+                                <button type="submit" id="btnMainSubmit"
+                                        class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-brand-600 hover:from-indigo-500 hover:to-brand-500 text-white font-heading font-bold text-sm shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>ส่งงาน &amp; บันทึกลงฐานข้อมูล</span>
+                                    <i id="mainSubmitSpinner" class="fa-solid fa-spinner fa-spin" style="display: none;"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right: AI Evaluation Result + Submission History -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div id="mainAiResultCard" style="display: none;" class="bg-white dark:bg-darkCard border border-emerald-200 dark:border-emerald-900/60 rounded-3xl p-6 shadow-md"></div>
+
+                        <div class="bg-slate-50 dark:bg-darkCard border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i> ประวัติการส่งงานในฐานข้อมูล
+                                    </h3>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        ส่งแล้ว: <strong id="anStatTotal">0 ชิ้น</strong> • คะแนนเฉลี่ย: <strong id="anStatAvg">0.0 / 20</strong>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="loadSubmissionsTable(true)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                                    <i class="fa-solid fa-rotate"></i> รีเฟรช
+                                </button>
+                            </div>
+
+                            <div class="mb-3">
+                                <input type="text" id="anSearchStudentId" oninput="filterSubmissionsTable()" placeholder="ค้นหาด้วยรหัสนักศึกษา หรือชื่อ..."
+                                       class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+
+                            <div class="overflow-x-auto max-h-80 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 sticky top-0">
+                                        <tr>
+                                            <th class="p-2.5">รหัสงาน</th>
+                                            <th class="p-2.5">รหัส นศ.</th>
+                                            <th class="p-2.5">ชื่อ</th>
+                                            <th class="p-2.5">สัปดาห์</th>
+                                            <th class="p-2.5">คะแนน</th>
+                                            <th class="p-2.5">ระดับ</th>
+                                            <th class="p-2.5">วันที่</th>
+                                            <th class="p-2.5">ดูผล</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="submissionsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                        <tr><td colspan="8" class="text-center text-slate-400 p-5">กำลังโหลดประวัติการส่งงาน...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================= -->
+        <!-- 6. SECTION: 180 LABS & E-LIBRARY HUB                                   -->
+        <!-- ======================================================================= -->
+        <section id="labs-library" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 text-xs font-heading font-semibold border border-amber-200 dark:border-amber-800">
+                        <i class="fa-solid fa-flask"></i> Digital Assets Hub
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 dark:text-white mt-2">
+                        คลังปฏิบัติการ <span class="text-amber-500">12 ปฏิบัติการหลัก &amp; เอกสาร มคอ.3</span>
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">
+                        ใบงานปฏิบัติการนาโนเทคโนโลยีเชิงฟิสิกส์ สมการ LaTeX โค้ดคำนวณ Python และเอกสารรายละเอียดรายวิชา (มคอ.3 รูปแบบ OBE)
+                    </p>
+                </div>
+
+                <div class="w-full md:w-80 relative">
+                    <input type="text" id="labSearchInput" placeholder="ค้นหาใบงาน หรือรหัสแล็บ..." 
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-darkCard text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans shadow-sm">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Dynamic 180 Labs Grid Container -->
+            <div id="labsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically populated by assets/js/app.js -->
+            </div>
+        </section>
+
 
         <!-- ======================================================================= -->
         <!-- 3. SECTION: AR SIMULATION BUILDER HUB (/ar-simulation-builder)         -->
@@ -820,28 +1239,23 @@
                                 <span><i class="fa-solid fa-hand text-cyan-400 mr-1.5"></i> 21-JOINT HAND TRACKER</span>
                                 <span id="mediapipeBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">READY</span>
                             </div>
-                            <div class="h-44 bg-slate-900 rounded-2xl border border-cyan-500/30 relative flex items-center justify-center overflow-hidden">
+                            <div class="h-44 bg-slate-900 rounded-2xl border border-cyan-500/30 relative flex items-center justify-center overflow-hidden group">
                                 <!-- Real Webcam Video & Canvas Overlay -->
                                 <video id="mpVideo" class="hidden absolute inset-0 w-full h-full object-cover -scale-x-100" playsinline></video>
                                 <canvas id="mpCanvas" class="hidden absolute inset-0 w-full h-full object-cover -scale-x-100 z-10"></canvas>
 
-                                <!-- Standby Skeleton Vector Animation -->
-                                <svg id="mpSkeletonSvg" class="w-full h-full p-4" viewBox="0 0 200 150">
-                                    <!-- Palm & Joint Bones -->
-                                    <line x1="100" y1="130" x2="100" y2="85" stroke="#00f0ff" stroke-width="2" stroke-dasharray="2,2"/>
-                                    <line x1="100" y1="85" x2="65" y2="55" stroke="#00f0ff" stroke-width="2"/>
-                                    <line x1="100" y1="85" x2="90" y2="40" stroke="#00f0ff" stroke-width="2"/>
-                                    <line x1="100" y1="85" x2="115" y2="42" stroke="#00f0ff" stroke-width="2"/>
-                                    <line x1="100" y1="85" x2="135" y2="60" stroke="#00f0ff" stroke-width="2"/>
-                                    <!-- Joint Nodes -->
-                                    <circle cx="100" cy="130" r="4" fill="#38bdf8"/>
-                                    <circle cx="100" cy="85" r="4" fill="#00f0ff"/>
-                                    <circle cx="65" cy="55" r="3.5" fill="#facc15"/>
-                                    <circle cx="90" cy="40" r="3.5" fill="#facc15"/>
-                                    <circle cx="115" cy="42" r="3.5" fill="#facc15"/>
-                                    <circle cx="135" cy="60" r="3.5" fill="#facc15"/>
-                                </svg>
-                                <div class="absolute bottom-2 left-3 text-[10px] font-mono text-cyan-300 bg-black/60 px-2 py-0.5 rounded z-20">
+                                <!-- Standby 3D Real Hand & 21-Joint MediaPipe Skeleton Display -->
+                                <div id="mpSkeletonSvg" class="relative w-full h-full flex items-center justify-center overflow-hidden">
+                                    <img src="assets/images/mediapipe_3d_real_hand.jpg" 
+                                         alt="3D Real Hand with 21-Joint MediaPipe Landmarks" 
+                                         class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/30 pointer-events-none"></div>
+                                    <div class="absolute top-2 right-2.5 px-2 py-0.5 rounded bg-slate-950/75 border border-cyan-400/40 text-[9px] font-mono text-cyan-300 flex items-center gap-1 shadow">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-ping"></span>
+                                        <span>21 LANDMARKS 3D</span>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-2 left-3 text-[10px] font-mono text-cyan-300 bg-black/75 border border-cyan-500/30 px-2.5 py-0.5 rounded-md z-20 backdrop-blur-sm">
                                     Tilt Angle: <span id="handTiltText">+12.4°</span>
                                 </div>
                             </div>
@@ -1259,270 +1673,61 @@
                             </div>
                         </div>
 
-                    </div>
-
-                </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ======================================================================= -->
-        <!-- SECTION: งานวิจัยของผู้สอนด้านนาโนเทคโนโลยี (เชื่อมกับบทเรียนและแล็บจำลอง)   -->
-        <!-- ======================================================================= -->
-        <section id="research" class="rs-section py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="rs-head">
-                    <div>
-                        <span class="rs-kicker"><i class="fa-solid fa-flask-vial"></i> Research-informed Teaching</span>
-                        <h2 class="rs-title">งานวิจัยของผู้สอนด้านนาโนเทคโนโลยี</h2>
-                        <p class="rs-lead">ผลงานของ ผศ.ดร.ชีวะ ทัศนา ที่เกี่ยวกับวัสดุนาโน ถูกนำมาสร้างเป็นบทเรียนและห้องปฏิบัติการจำลอง 3 มิติ ให้นักศึกษาวิเคราะห์ข้อมูลจากงานวิจัยจริงและฝึกกระบวนการวิจัยแบบเดียวกับผู้สอน</p>
-                    </div>
-                    <a class="rs-scholar" href="https://scholar.google.com/citations?user=jJz3B6AAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-                        <i class="fa-solid fa-graduation-cap"></i> ผลงานทั้งหมดใน Google Scholar <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
-                </div>
-
-                <div class="rs-grid">
-                    <!-- 1. ZnO NPs กับพริกหวาน -->
-                    <article class="rs-card">
-                        <figure class="rs-media wk-slides" style="--d: -1.3s;">
-                            <img src="assets/images/cards/lab11.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
-                            <img src="assets/images/cards/lab11_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
-                            <img src="assets/images/cards/lab11_c.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
-                            <span class="rs-year">2018</span><span class="rs-type">บทความวารสาร</span>
-                        </figure>
-                        <div class="rs-body">
-                            <h3>ผลของอนุภาคนาโนซิงค์ออกไซด์ต่อการเจริญเติบโตของพริกหวาน</h3>
-                            <p class="rs-cite">Thassana, C., Phuengkum, N., Srikongrug, S., Petpaiboon, J., Noenrimnong, W. • ASEAN Journal of Scientific and Technological Reports 21(3), 51–57</p>
-                            <p class="rs-sum">รดน้ำผสมอนุภาค ZnO 0, 10, 20 และ 30 mg/L ตั้งแต่แช่เมล็ดจนหลังย้ายปลูก 6 สัปดาห์ ที่ 20 mg/L ต้นสูงเฉลี่ย 22.36 cm (ชุดควบคุม 19.48 cm) รากยาว 18.20 cm และความชื้นของพืช 84.02% ส่วน 30 mg/L เมล็ดงอกเพียง 6 ใน 10 เมล็ด ชี้ว่าต้องหาปริมาณที่เหมาะสมและคำนึงถึงความปลอดภัย</p>
-                            <div class="rs-tags"><span>สัปดาห์ 12–13</span><span>CLO 4</span><span>Nanosafety</span><span>เกษตร</span></div>
-                            <div class="rs-actions">
-                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab11_zno_plant_growth.html', 'LAB 11 อนุภาคนาโน ZnO กับการเจริญเติบโตของพริกหวาน')"><i class="fa-solid fa-play"></i> เปิด LAB 11</button>
-                                <a class="rs-btn" href="https://ph02.tci-thaijo.org/index.php/tsujournal/article/view/151746" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> อ่านบทความ</a>
+                        <!-- Card 13: 3D AFM Cantilever & Nanomechanics Lab -->
+                        <div x-show="arTab === 'all' || arTab === 'physics'" x-transition class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 transition-all flex flex-col justify-between group shadow-xl">
+                            <div>
+                                <div class="flex justify-between items-start mb-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-400 text-slate-950 flex items-center justify-center text-xl shadow-lg shadow-amber-500/20 group-hover:scale-110 transition duration-300">
+                                        <i class="fa-solid fa-microscope"></i>
+                                    </div>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold font-mono">Lab 8 • Nanomechanics</span>
+                                </div>
+                                <h4 class="font-heading font-bold text-base text-white group-hover:text-amber-400 transition">3D AFM Cantilever & Nanomechanics</h4>
+                                <div class="text-[11px] text-amber-400/80 font-mono mb-2">Hertzian Mechanics • Optical Tweezers • งานวิจัยผู้สอน</div>
+                                <p class="text-xs text-slate-400 font-sans leading-relaxed line-clamp-3 mb-4">
+                                    จำลองคานไมโครแคนติลิเวอร์ AFM และคีมคีบเชิงแสง วัดกราฟแรง F-d คำนวณโมดูลัสของยัง $E$ พร้อมพรีเซ็ตงานวิจัยจริง (ZnO NPs, Ni₃FeN, NiO) ของ ผศ.ดร.ชีวะ ทัศนา
+                                </p>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-800/80">
+                                <button onclick="openSimulatorModal('simulations/sim08_nanomechanics_3d.html', '3D AFM Cantilever & Nanomechanics Lab')" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                                    <i class="fa-solid fa-play text-[10px]"></i> เปิดเล่นจำลอง
+                                </button>
+                                <a href="simulations/sim08_nanomechanics_3d.html" target="_blank" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition" title="เปิดแท็บใหม่">
+                                    <i class="fa-solid fa-external-link-alt text-xs"></i>
+                                </a>
                             </div>
                         </div>
-                    </article>
 
-                    <!-- 2. MnO LSDA+U -->
-                    <article class="rs-card">
-                        <figure class="rs-media wk-slides" style="--d: -5.1s;">
-                            <img src="assets/images/cards/lab12.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
-                            <img src="assets/images/cards/lab12_c.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
-                            <img src="assets/images/cards/week_06.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
-                            <span class="rs-year">2012</span><span class="rs-type">บทความวารสาร</span>
-                        </figure>
-                        <div class="rs-body">
-                            <h3>Coulomb and exchange interaction effect on magnetic properties of MnO</h3>
-                            <p class="rs-cite">Thassana, C., Techitdheera, W. • Applied Mechanics and Materials 110–116, 492–496</p>
-                            <p class="rs-sum">คำนวณโมเมนต์แม่เหล็กสปินของ MnO ด้วยวิธี LSDA+U บนฐาน FP-LMTO พบว่าโมเมนต์สปินเพิ่มขึ้นเมื่อพลังงานคูลอมบ์ U และพลังงานแลกเปลี่ยน J เพิ่มขึ้น และได้ความสัมพันธ์ระหว่าง U กับ J ที่ให้ค่าสอดคล้องกับการทดลอง</p>
-                            <div class="rs-tags"><span>สัปดาห์ 6</span><span>CLO 2</span><span>ฟิสิกส์เชิงคำนวณ</span><span>แม่เหล็ก</span></div>
-                            <div class="rs-actions">
-                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab12_tmo_magnetism.html', 'LAB 12 โมเมนต์แม่เหล็กของ MnO และ NiO ด้วย LSDA+U')"><i class="fa-solid fa-play"></i> เปิด LAB 12</button>
-                                <a class="rs-btn" href="https://doi.org/10.4028/www.scientific.net/AMM.110-116.492" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI</a>
+                        <!-- Card 14: NanoLab 3D Hub Suite -->
+                        <div x-show="arTab === 'all' || arTab === 'physics'" x-transition class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 transition-all flex flex-col justify-between group shadow-xl">
+                            <div>
+                                <div class="flex justify-between items-start mb-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-400 to-indigo-600 text-slate-950 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/20 group-hover:scale-110 transition duration-300">
+                                        <i class="fa-solid fa-flask-vial"></i>
+                                    </div>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-bold font-mono">12+ Virtual Labs</span>
+                                </div>
+                                <h4 class="font-heading font-bold text-base text-white group-hover:text-cyan-400 transition">NanoLab 3D Suite Hub</h4>
+                                <div class="text-[11px] text-cyan-400/80 font-mono mb-2">ชุดปฏิบัติการเสมือนจริง 12 บทเรียน • ระบบประเมินผลอัตโนมัติ</div>
+                                <p class="text-xs text-slate-400 font-sans leading-relaxed line-clamp-3 mb-4">
+                                    ศูนย์รวมห้องแล็บเสมือนจริง 3 มิติครบ 12 บทเรียน ตั้งแต่ S/V Ratio, STM, Quantum Dots, LSPR, Sputtering จนถึง AFM และเซลล์แสงอาทิตย์ DSSC
+                                </p>
+                            </div>
+                            <div class="flex gap-2 pt-3 border-t border-slate-800/80">
+                                <button onclick="openSimulatorModal('simulations/nanolab3d/index.html', 'NanoLab 3D Hub Suite')" class="flex-1 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                                    <i class="fa-solid fa-play text-[10px]"></i> เปิดศูนย์แล็บ 3D
+                                </button>
+                                <a href="simulations/nanolab3d/index.html" target="_blank" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition" title="เปิดแท็บใหม่">
+                                    <i class="fa-solid fa-external-link-alt text-xs"></i>
+                                </a>
                             </div>
                         </div>
-                    </article>
 
-                    <!-- 3. NiO INEC 2010 -->
-                    <article class="rs-card">
-                        <figure class="rs-media wk-slides" style="--d: -8.7s;">
-                            <img src="assets/images/cards/lab12_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
-                            <img src="assets/images/cards/lab12.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
-                            <img src="assets/images/cards/lab12_c.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
-                            <span class="rs-year">2010</span><span class="rs-type">ประชุมวิชาการนานาชาติ</span>
-                        </figure>
-                        <div class="rs-body">
-                            <h3>The Coulomb interaction and volume compress effect on spin and orbital moment of NiO</h3>
-                            <p class="rs-cite">Thassana, C., Techitdheera, W. • 3rd IEEE International Nanoelectronics Conference (INEC 2010)</p>
-                            <p class="rs-sum">ศึกษาผลของพลังงานคูลอมบ์และการบีบอัดปริมาตรผลึกต่อโมเมนต์แม่เหล็กสปินและออร์บิทัลของ NiO ซึ่งเป็นออกไซด์ที่ใช้ทำอนุภาคนาโนแม่เหล็กและเซนเซอร์ การบีบอัดแลตทิซเชื่อมโยงกับความเครียดในผลึกระดับนาโนที่เรียนในบทที่ 6</p>
-                            <div class="rs-tags"><span>สัปดาห์ 6</span><span>CLO 2</span><span>Nanoelectronics</span></div>
-                            <div class="rs-actions">
-                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab12_tmo_magnetism.html', 'LAB 12 โมเมนต์แม่เหล็กของ MnO และ NiO ด้วย LSDA+U')"><i class="fa-solid fa-play"></i> LAB 12 (NiO)</button>
-                                <a class="rs-btn" href="https://doi.org/10.1109/INEC.2010.5425146" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> DOI</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 4. บริการวิชาการ หมู่บ้านฟิสิกส์นาโน -->
-                    <article class="rs-card">
-                        <figure class="rs-media wk-slides" style="--d: -3.4s;">
-                            <img src="assets/images/cards/lab11_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 0;">
-                            <img src="assets/images/cards/week_12.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 1;">
-                            <img src="assets/images/cards/week_12_b.webp" alt="" loading="lazy" decoding="async" width="800" height="450" style="--i: 2;">
-                            <span class="rs-year">บริการวิชาการ</span><span class="rs-type">ชุมชน</span>
-                        </figure>
-                        <div class="rs-body">
-                            <h3>หมู่บ้านฟิสิกส์นาโน: ใช้อนุภาค ZnO กับการปลูกสละ อ.ท่าใหม่ จ.จันทบุรี</h3>
-                            <p class="rs-cite">เทคโนโลยีชาวบ้าน (ข่าวสด) • ร่วมกับกลุ่มเกษตรกรอำเภอท่าใหม่</p>
-                            <p class="rs-sum">ผู้สอนร่วมจัดตั้งหมู่บ้านต้นแบบ อบรมเกษตรกรเรื่องวัสดุนาโนและการใช้อนุภาคนาโนซิงค์ออกไซด์ซึ่งยับยั้งราและแบคทีเรีย เพื่อแก้ปัญหาการปลูกสละในพื้นที่ เป็นตัวอย่างการถ่ายทอดฟิสิกส์นาโนสู่ชุมชนสำหรับโครงงานของนักศึกษา</p>
-                            <div class="rs-tags"><span>สัปดาห์ 12</span><span>CLO 4</span><span>ชุมชน</span><span>SDG 2</span></div>
-                            <div class="rs-actions">
-                                <button type="button" class="rs-btn pri" onclick="openSimulatorModal('simulations/nanolab3d/lab11_zno_plant_growth.html', 'LAB 11 อนุภาคนาโน ZnO กับการเจริญเติบโตของพริกหวาน')"><i class="fa-solid fa-play"></i> LAB 11</button>
-                                <a class="rs-btn" href="https://www.khaosod.co.th/technologychaoban/techno/plants-vegetables-fruit/article_5395" target="_blank" rel="noopener"><i class="fa-solid fa-newspaper"></i> อ่านข่าว</a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-                <p class="rs-note"><i class="fa-solid fa-circle-info"></i> แล็บ LAB 11 ใช้ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐานจากตารางผลการทดลองของบทความ ส่วน LAB 12 เป็นแบบจำลองตัวแทนที่ปรับให้แนวโน้มสอดคล้องกับผลการคำนวณ LSDA+U ที่ตีพิมพ์ ไม่ใช่การคำนวณ DFT จริง</p>
-            </div>
-        </section>
-
-
-        <!-- ======================================================================= -->
-        <!-- 4. SECTION: COURSEWARE & 16-WEEK ROADMAP (WITH PRE/POST TESTS)         -->
-        <!-- ======================================================================= -->
-        <section id="courseware" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-cyan-400 text-xs font-heading font-semibold border border-brand-200 dark:border-brand-800">
-                        <i class="fa-solid fa-calendar-check"></i> Course Roadmap
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 dark:text-white mt-2">
-                        แผนการจัดการเรียนรู้ <span class="text-brand-600 dark:text-cyan-400">15 สัปดาห์ (ระบบทวิภาค)</span>
-                    </h2>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">
-                        พร้อมแบบทดสอบวัดสมรรถนะก่อนเรียน (Pre-test) และหลังเรียน (Post-test) ประจำทุกสัปดาห์
-                    </p>
-                </div>
-
-                <!-- Search Input Bar -->
-                <div class="w-full md:w-80 relative">
-                    <input type="text" id="lessonSearchInput" placeholder="ค้นหาบทเรียน หรือสาระสำคัญ..." 
-                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-darkCard text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 font-sans shadow-sm">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
-                </div>
-            </div>
-
-            <!-- Phase Filter Chips -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 text-xs font-heading">
-                <button class="phase-chip active px-4 py-2 rounded-xl bg-brand-500 text-white font-semibold transition flex-shrink-0" data-phase="all">
-                    ทั้งหมด (15 สัปดาห์)
-                </button>
-                <button class="phase-chip px-4 py-2 rounded-xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition flex-shrink-0" data-phase="1">
-                    ระยะที่ 1: รากฐานฟิสิกส์นาโน &amp; ควอนตัม (สัปดาห์ 1-4)
-                </button>
-                <button class="phase-chip px-4 py-2 rounded-xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition flex-shrink-0" data-phase="2">
-                    ระยะที่ 2: สมบัติวัสดุนาโน &amp; การสังเคราะห์ (สัปดาห์ 5-8)
-                </button>
-                <button class="phase-chip px-4 py-2 rounded-xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition flex-shrink-0" data-phase="3">
-                    ระยะที่ 3: การวิเคราะห์ XRD/SEM/AFM &amp; ประยุกต์ใช้ (สัปดาห์ 9-12)
-                </button>
-                <button class="phase-chip px-4 py-2 rounded-xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition flex-shrink-0" data-phase="4">
-                    ระยะที่ 4: ความปลอดภัยนาโน &amp; สื่อนวัตกรรม (สัปดาห์ 13-15)
-                </button>
-            </div>
-
-            <!-- Dynamic Course Cards Grid -->
-            <div id="weeksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Loaded dynamically by assets/js/app.js -->
-            </div>
-        </section>
-
-        <!-- ======================================================================= -->
-        <!-- 5. SECTION: ASSESSMENTS & PRE/POST TESTS HUB                            -->
-        <!-- ======================================================================= -->
-        <section id="assessments" class="py-20 bg-slate-100 dark:bg-darkCard/50 border-t border-b border-slate-200 dark:border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="text-center max-w-3xl mx-auto mb-14">
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-xs font-heading font-semibold border border-emerald-300 dark:border-emerald-800">
-                        <i class="fa-solid fa-graduation-cap"></i> HOTS & 4 CT Pillars
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 dark:text-white mt-2">
-                        แบบทดสอบวัดผลสัมฤทธิ์ <span class="text-emerald-600 dark:text-emerald-400">Pre-test & Post-test</span>
-                    </h2>
-                    <p class="text-slate-600 dark:text-slate-400 font-sans text-sm mt-2">
-                        คลังข้อสอบ 30 ชุด (สัปดาห์ละ 2 ชุด) ออกแบบตามกรอบพุทธิพิสัยของบลูม และประเมินเกณฑ์รูบริกส์ 4 เสาหลักการคิดเชิงคำนวณ
-                    </p>
-                </div>
-
-                <!-- 4 Course Learning Outcomes (CLOs 1-4) Visual Card Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                    <div class="p-6 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xl mb-4">
-                            <i class="fa-solid fa-atom"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">CLO 1 (40% • C4)</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-sans leading-relaxed">
-                            วิเคราะห์ปรากฏการณ์เชิงขนาด อัตราส่วนพื้นที่ผิวต่อปริมาตร การกักขังเชิงควอนตัม และสมบัติทางฟิสิกส์ของวัสดุนาโนเทียบกับวัสดุมหภาค
-                        </p>
                     </div>
 
-                    <div class="p-6 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xl mb-4">
-                            <i class="fa-solid fa-microscope"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">CLO 2 (25% • C3/P4)</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-sans leading-relaxed">
-                            ปฏิบัติการสังเคราะห์โครงสร้างนาโน จำลองการเคลือบฟิล์มบาง PVD และคำนวณวิเคราะห์ข้อมูล XRD, UV-Vis Tauc Plot และ SEM/AFM
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-xl mb-4">
-                            <i class="fa-solid fa-chalkboard-user"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">CLO 3 (25% • C6/P5)</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-sans leading-relaxed">
-                            ออกแบบและสร้างสรรค์สื่อนวัตกรรมการเรียนรู้ ชุดทดลองเสมือนจริง หรือแผนจัดกิจกรรมการเรียนรู้ฟิสิกส์นาโนสำหรับมัธยมศึกษา
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-xl mb-4">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">CLO 4 (10% • A5)</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-sans leading-relaxed">
-                            แสดงออกถึงความซื่อสัตย์ทางวิชาการ การปฏิบัติตามหลักความปลอดภัยทางนาโน (Nanosafety) และการทำงานร่วมกันเป็นทีมอย่างมืออาชีพ
-                        </p>
-                    </div>
+                </div>
                 </div>
 
-                <!-- Callout Box: Rubrics & Certification -->
-                <div class="p-8 rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div class="space-y-2">
-                        <h3 class="text-xl sm:text-2xl font-heading font-bold">ระบบประเมินผลรูบริกส์และการออกใบประกาศนียบัตร</h3>
-                        <p class="text-slate-200 text-sm max-w-2xl font-sans">
-                            นิสิต-นักศึกษาครูที่ผ่านการประเมินชิ้นงานและแบบทดสอบครบตามเกณฑ์มาตรฐานคุณวุฒิฯ พ.ศ. 2565 จะได้รับใบประกาศนียบัตรรับรองสมรรถนะดิจิทัลจากรายวิชา
-                        </p>
-                    </div>
-                    <button onclick="Auth.requireAuth(() => RubricEvaluator.showCertificate({ student_id: Auth.currentUser.student_id, student_name: Auth.currentUser.student_name }))" class="px-6 py-3 rounded-xl bg-white text-brand-700 hover:bg-slate-100 font-heading font-bold text-sm shadow-md transition whitespace-nowrap">
-                        <i class="fa-solid fa-award mr-1.5 text-amber-500"></i> ตรวจสอบเกียรติบัตร
-                    </button>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ======================================================================= -->
-        <!-- 6. SECTION: 180 LABS & E-LIBRARY HUB                                   -->
-        <!-- ======================================================================= -->
-        <section id="labs-library" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-400 text-xs font-heading font-semibold border border-amber-200 dark:border-amber-800">
-                        <i class="fa-solid fa-flask"></i> Digital Assets Hub
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-slate-900 dark:text-white mt-2">
-                        คลังปฏิบัติการ <span class="text-amber-500">12 ปฏิบัติการหลัก &amp; เอกสาร มคอ.3</span>
-                    </h2>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">
-                        ใบงานปฏิบัติการนาโนเทคโนโลยีเชิงฟิสิกส์ สมการ LaTeX โค้ดคำนวณ Python และเอกสารรายละเอียดรายวิชา (มคอ.3 รูปแบบ OBE)
-                    </p>
-                </div>
-
-                <div class="w-full md:w-80 relative">
-                    <input type="text" id="labSearchInput" placeholder="ค้นหาใบงาน หรือรหัสแล็บ..." 
-                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-darkCard text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans shadow-sm">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
-                </div>
-            </div>
-
-            <!-- Dynamic 180 Labs Grid Container -->
-            <div id="labsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Dynamically populated by assets/js/app.js -->
             </div>
         </section>
 
@@ -1547,7 +1752,7 @@
                         </div>
                     </div>
                     <p class="text-slate-400 text-xs leading-relaxed font-sans">
-                        รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ หลักสูตรครุศาสตรบัณฑิต สาขาวิชาฟิสิกส์ (ชั้นปีที่ 4 Sec. 1) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี จันทบุรี
+                        รายวิชา 4014971 นาโนเทคโนโลยีเชิงฟิสิกส์ สาขาวิชาฟิสิกส์ (ชั้นปีที่ 4 Sec. 1) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี จันทบุรี
                     </p>
                     <div class="flex items-center gap-3 text-slate-400 pt-2">
                         <a href="https://www.facebook.com/ScienceRBRU" target="_blank" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center transition">
@@ -1585,11 +1790,11 @@
                     <ul class="space-y-2.5 text-xs text-slate-400 font-sans">
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-user-tie text-cyan-500 mt-0.5"></i>
-                            <span>ผศ.ดร.ชีวะ ทัศนา (Asst. Prof. Dr. Chewa Thassana)<br><span class="text-slate-500">อาจารย์ผู้รับผิดชอบรายวิชา</span></span>
+                            <span>ผศ.ดร.ชีวะ ทัศนา (Asst. Prof. Dr. Chewa Thassana)<br><span class="text-cyan-400 font-medium">อาจารย์ผู้สอน สาขาวิชาฟิสิกส์</span></span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-building text-cyan-500 mt-0.5"></i>
-                            <span>คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี จ.จันทบุรี 22000</span>
+                            <span>สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี จันทบุรี</span>
                         </li>
                         <li class="flex items-center gap-2.5">
                             <i class="fa-solid fa-envelope text-cyan-500"></i>
@@ -2171,10 +2376,10 @@
                     <div>
                         <label style="font-size: 0.84rem; font-weight: 600; color: #334155; display: block; margin-bottom: 4px;">สาขาวิชา: *</label>
                         <select id="regDepartment" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem;">
-                            <option value="วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)">สาขาวิชาวิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)</option>
+                            <option value="สาขาวิชาฟิสิกส์ (วท.บ.)">สาขาวิชาสาขาวิชาฟิสิกส์ (วท.บ.)</option>
                             <option value="ฟิสิกส์ (ค.บ. 4 ปี)">สาขาวิชาฟิสิกส์ (ค.บ. 4 ปี)</option>
                             <option value="คณะวิทยาศาสตร์และเทคโนโลยี">คณะวิทยาศาสตร์และเทคโนโลยี</option>
-                            <option value="คณะครุศาสตร์">คณะครุศาสตร์</option>
+                            <option value="คณะวิทยาศาสตร์และเทคโนโลยี">คณะวิทยาศาสตร์และเทคโนโลยี</option>
                             <option value="สาขาอื่นๆ">สาขาอื่นๆ</option>
                         </select>
                     </div>
@@ -2224,6 +2429,7 @@
     <!-- ======================================================================= -->
     
     <!-- Core Application & Assessment Scripts -->
+    <script src="assets/js/cloud-sync.js"></script>
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/app.js"></script>
     <script src="assets/js/assessment-engine.js"></script>

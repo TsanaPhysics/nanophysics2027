@@ -1,0 +1,6 @@
+{
+  "mode": "auto",
+  "gas_webapp_url": "https://script.google.com/macros/s/AKfycbyvk3sPHdgFjZuav5YqfU9p7gfpsofpCNWaYEj4YSkoXFKJVUtd4POd4rR5iPrKuGW0/exec",
+  "drive_json_filename": "nanophysics2027_database_snapshot.json",
+  "dual_sync_on_php": true
+}

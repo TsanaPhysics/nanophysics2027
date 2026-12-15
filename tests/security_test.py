@@ -1,7 +1,7 @@
 """ชุดทดสอบความปลอดภัยไซเบอร์และฐานข้อมูลผ่าน HTTP (ใช้เฉพาะ Python มาตรฐาน)
 ใช้บนเซิร์ฟเวอร์ทดสอบเท่านั้น (สร้างข้อมูลทดสอบและเปลี่ยนรหัสผ่านบัญชีที่ระบุ):
   python3 tests/security_test.py http://localhost/nanophysics2027 <รหัสอาจารย์> <รหัสผ่านอาจารย์ปัจจุบัน> [รหัสผ่านใหม่]
-ผู้จัดทำ: ชีวะ ทัศนา สาขาวิชาดิจิทัลการเกษตรและสิ่งแวดล้อม คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+ผู้จัดทำ: ผศ.ดร.ชีวะ ทัศนา สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
 """
 import sys, json, urllib.request, urllib.error, http.cookiejar, concurrent.futures as cf, random
 BASE = sys.argv[1].rstrip('/'); INSTR = sys.argv[2]; IPW = sys.argv[3]; NEWPW = sys.argv[4] if len(sys.argv) > 4 else 'NanoLab2569secure'

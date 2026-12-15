@@ -101,6 +101,8 @@ const Auth = {
       stuNameInput.readOnly = true;
       stuNameInput.style.background = 'rgba(2, 132, 199, 0.08)';
     }
+    if (typeof loadProgressFromServer === 'function') loadProgressFromServer();
+    if (typeof loadSubmissionsTable === 'function') loadSubmissionsTable(true);
   },
 
   requireAuth(callback) {
@@ -242,7 +244,7 @@ const Auth = {
         id: Date.now(),
         student_id: student_id,
         student_name: demoNames[student_id] || ('ผู้เรียน ' + student_id),
-        department: 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)',
+        department: 'สาขาวิชาฟิสิกส์ (วท.บ.)',
         role: student_id === 'chewa.t' ? 'teacher' : 'student',
         avatar_color: '#0284c7'
       };
@@ -321,7 +323,7 @@ const Auth = {
 
     const student_id = idEl ? idEl.value.trim() : '';
     const student_name = nameEl ? nameEl.value.trim() : '';
-    const department = deptEl ? deptEl.value : 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)';
+    const department = deptEl ? deptEl.value : 'สาขาวิชาฟิสิกส์ (วท.บ.)';
     const email = emailEl ? emailEl.value.trim() : '';
     const password = passEl ? passEl.value : '';
     const passConfirm = pass2El ? pass2El.value : '';
@@ -437,6 +439,7 @@ const Auth = {
     const stuNameInput = document.getElementById('mainStuName');
     if (stuIdInput) { stuIdInput.value = ''; stuIdInput.readOnly = false; stuIdInput.style.background = ''; }
     if (stuNameInput) { stuNameInput.value = ''; stuNameInput.readOnly = false; stuNameInput.style.background = ''; }
+    if (typeof loadSubmissionsTable === 'function') loadSubmissionsTable(true);
     if (typeof showToast === 'function') {
       showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
     }

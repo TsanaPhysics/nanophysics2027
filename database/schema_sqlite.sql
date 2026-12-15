@@ -11,8 +11,8 @@ CREATE TABLE IF NOT EXISTS students (
   student_id VARCHAR(20) PRIMARY KEY,
   student_name VARCHAR(100) NOT NULL,
   email VARCHAR(100),
-  department VARCHAR(100) DEFAULT 'วิทยาศาสตร์ทั่วไป (ค.บ. 4 ปี)',
-  faculty VARCHAR(100) DEFAULT 'คณะครุศาสตร์ / คณะวิทยาศาสตร์และเทคโนโลยี',
+  department VARCHAR(100) DEFAULT 'สาขาวิชาฟิสิกส์ (วท.บ.)',
+  faculty VARCHAR(100) DEFAULT 'คณะวิทยาศาสตร์และเทคโนโลยี / คณะวิทยาศาสตร์และเทคโนโลยี',
   university VARCHAR(100) DEFAULT 'มหาวิทยาลัยราชภัฏรำไพพรรณี',
   avatar_color VARCHAR(20) DEFAULT '#0284c7',
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -114,3 +114,29 @@ CREATE TABLE IF NOT EXISTS lab_results (
 );
 CREATE INDEX IF NOT EXISTS idx_lab_results_sid ON lab_results (student_id);
 CREATE INDEX IF NOT EXISTS idx_lab_results_lab ON lab_results (lab_id, created_at);
+
+-- 7. Table: quiz_results (Pre-test / Post-test / Midterm / Final Quiz)
+CREATE TABLE IF NOT EXISTS quiz_results (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  student_id VARCHAR(20) NOT NULL,
+  student_name VARCHAR(120),
+  quiz_id VARCHAR(80) NOT NULL,
+  quiz_title VARCHAR(255),
+  correct_count INTEGER DEFAULT 0,
+  total_questions INTEGER DEFAULT 0,
+  percentage REAL DEFAULT 0,
+  scaled_score REAL DEFAULT 0,
+  max_score REAL DEFAULT 10,
+  passed INTEGER DEFAULT 0,
+  answers_json TEXT,
+  submitted_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_quiz_results_sid ON quiz_results (student_id, quiz_id);
+
+-- 8. Table: student_progress (Completed Weeks & Rubric Scores)
+CREATE TABLE IF NOT EXISTS student_progress (
+  student_id VARCHAR(20) PRIMARY KEY,
+  completed_weeks_json TEXT DEFAULT '[]',
+  scores_json TEXT DEFAULT '{}',
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
