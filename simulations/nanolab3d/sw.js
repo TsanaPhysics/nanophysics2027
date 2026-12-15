@@ -1,8 +1,9 @@
 /* Service worker ของ NanoLab 3D: ใช้งานออฟไลน์ได้หลังเปิดครั้งแรก
  * ไฟล์คงที่ (ไลบรารี ฟอนต์ ไอคอน) = cache-first • หน้าปฏิบัติการ = network-first แล้วสำรองจากแคช • API ไม่แคชเด็ดขาด */
-const VERSION = 'nanolab3d-v2.4.0';
+const VERSION = 'nanolab3d-v2.5.0';
 const PRECACHE = [
   './', './index.html', './hub.js', './labkit.js', './labkit.css', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  '../../assets/js/cloud-sync.js', '../../data/cloud-config.json',
   './lab01_sv_ratio.html', './lab02_quantum_dot.html', './lab03_lspr.html', './lab04_sputtering.html', './lab05_xrd.html',
   './lab06_afm.html', './lab07_lotus_contact_angle.html', './lab08_stm_tunneling.html', './lab09_superparamagnetism.html', './lab10_dssc_photocatalysis.html', './lab11_zno_plant_growth.html', './lab12_tmo_magnetism.html', './nanoscope.html',
   './lab01_sv_ratio.js', './lab02_quantum_dot.js', './lab03_lspr.js', './lab04_sputtering.js', './lab05_xrd.js', './lab06_afm.js', './lab07_lotus_contact_angle.js', './lab08_stm_tunneling.js', './lab09_superparamagnetism.js', './lab10_dssc_photocatalysis.js', './lab11_zno_plant_growth.js', './lab12_tmo_magnetism.js', './nanoscope.js',

@@ -437,7 +437,8 @@ export class LabKit {
   async _fetchParams() {
     const c = this.cfg; if (!c.localParams && !c.onParams) return;
     let p = null, ok = false;
-    if (location.protocol.startsWith('http')) {
+    const isStatic = window.GSheetsDB && window.GSheetsDB.isStaticHost();
+    if (location.protocol.startsWith('http') && !isStatic) {
       try {
         const r = await fetch(`${this.api}lab_params.php?lab_id=${encodeURIComponent(c.id)}&student_id=${encodeURIComponent(this.gate.sid)}`, { credentials: 'same-origin' });
         const j = await r.json(); if (j.status === 'success') { p = j.params; ok = true; }
@@ -579,13 +580,25 @@ export class LabKit {
       score_conclusion: sc.conclusion, score_total: sc.total
     });
     try {
-      if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) throw new Error('static_host');
+      if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) {
+        if (window.GSheetsDB.getUrl()) {
+          const rid = 'NL-' + Date.now();
+          const gRes = await window.GSheetsDB.insert('LabResults', gsRow(rid, p.auto_score));
+          if (gRes && !gRes.queued) {
+            this._showScore(p.auto_score, false, T.sent(rid));
+            toast(T.sent(rid));
+            btn.disabled = false; btn.textContent = T.send;
+            return;
+          }
+        }
+        throw new Error('offline_queue');
+      }
       const res = await this._post(p);
       this._showScore(res.score || p.auto_score, !!res.score, T.sent(res.result_id));
       toast(T.sent(res.result_id));
       if (window.GSheetsDB) window.GSheetsDB.dualSync('LabResults', gsRow(res.result_id, res.score || p.auto_score)).catch(() => {});
     } catch (e) {
-      if (window.GSheetsDB && window.GSheetsDB.getUrl()) {
+      if (window.GSheetsDB && window.GSheetsDB.getUrl() && e.message !== 'offline_queue') {
         const rid = 'NL-' + Date.now();
         const gRes = await window.GSheetsDB.insert('LabResults', gsRow(rid, p.auto_score));
         if (gRes && !gRes.queued) {
@@ -612,7 +625,24 @@ export class LabKit {
     const box = store.json('nanolab_outbox', []);
     if (!box.length) return;
     const left = [];
-    for (const p of box) { try { await this._post(p); } catch (e) { left.push(p); } }
+    const isStatic = window.GSheetsDB && window.GSheetsDB.isStaticHost();
+    for (const p of box) {
+      try {
+        if (isStatic && window.GSheetsDB.getUrl()) {
+          const sc = (p.auto_score || {});
+          const gRes = await window.GSheetsDB.insert('LabResults', {
+            result_id: 'NL-' + Date.now(),
+            student_id: p.student_id, student_name: p.student_name, section: p.section || '',
+            lab_id: p.lab_id, lab_title: p.lab_title, week: p.week, clo: p.clo || '',
+            n_rows: (p.rows || []).length, score_data: sc.data, score_analysis: sc.analysis,
+            score_conclusion: sc.conclusion, score_total: sc.total
+          });
+          if (!gRes || gRes.queued) left.push(p);
+        } else {
+          await this._post(p);
+        }
+      } catch (e) { left.push(p); }
+    }
     store.set('nanolab_outbox', JSON.stringify(left));
     const btn = document.getElementById('lkRetry'); if (btn) btn.hidden = !left.length;
     if (box.length - left.length > 0) toast(T.flushed(box.length - left.length));

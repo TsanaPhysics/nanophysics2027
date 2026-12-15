@@ -171,6 +171,11 @@
         progressFill.style.width = '100%';
         successOverlay.style.display = 'flex';
 
+        const isStaticHost = location.protocol === 'file:' || location.hostname.endsWith('.github.io') || location.hostname.endsWith('.pages.dev') || location.hostname.endsWith('.netlify.app') || location.hostname.endsWith('.vercel.app');
+        if (isStaticHost) {
+            try { localStorage.setItem('mediapipe_hands_triggered', '1'); } catch (_) {}
+            return;
+        }
         try {
             await fetch('api.php', {
                 method: 'POST',
@@ -194,6 +199,11 @@
         statusText.style.background = 'rgba(56, 189, 248, 0.2)';
         statusText.style.borderColor = '#38bdf8';
 
+        const isStaticHost = location.protocol === 'file:' || location.hostname.endsWith('.github.io') || location.hostname.endsWith('.pages.dev') || location.hostname.endsWith('.netlify.app') || location.hostname.endsWith('.vercel.app');
+        if (isStaticHost) {
+            try { localStorage.setItem('mediapipe_hands_triggered', '0'); } catch (_) {}
+            return;
+        }
         try {
             await fetch('api.php', {
                 method: 'POST',

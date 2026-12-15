@@ -18,12 +18,17 @@ const RubricEvaluator = {
 
     // Mapping score key to rubric
     const map = {
-      'lab_code': 'rubric_lab',
+      'lab_code': 'rubric_nanophysics_concept',
+      'nanophysics_concept': 'rubric_nanophysics_concept',
+      'innovation_media': 'rubric_innovation_media',
+      'lesson_plan': 'rubric_active_lesson_plan',
+      'active_lesson_plan': 'rubric_active_lesson_plan',
       'lesson_plan_micro': 'rubric_microteaching',
-      'final_project': 'rubric_final_project'
+      'microteaching': 'rubric_microteaching',
+      'final_project': 'rubric_innovation_media'
     };
 
-    const rubricId = map[targetKey] || 'rubric_lab';
+    const rubricId = map[targetKey] || 'rubric_nanophysics_concept';
     const rubric = AppState.rubricsData.rubrics.find(r => r.id === rubricId);
     if (!rubric) return;
 
@@ -42,6 +47,10 @@ const RubricEvaluator = {
     this.render(rubric);
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
+  },
+
+  showCertificate(opts) {
+    openCertificateModal(opts);
   },
 
   // Render Rubric Table

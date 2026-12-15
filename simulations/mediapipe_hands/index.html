@@ -395,7 +395,7 @@
 
   <!-- VIDEO OVERLAY -->
   <div id="video-overlay">
-    <video id="overlay-video" src="opensw.mp4" playsinline></video>
+    <video id="overlay-video" playsinline></video>
     <button id="close-overlay">✕ ปิดวิดีโอ [ESC]</button>
   </div>
 
@@ -818,7 +818,31 @@
             requestAnimationFrame(renderLoop);
         }
 
+        const isStaticHost = () => location.protocol === 'file:' || location.hostname.endsWith('.github.io') || location.hostname.endsWith('.pages.dev') || location.hostname.endsWith('.netlify.app') || location.hostname.endsWith('.vercel.app');
+
+        function postHandAction(action) {
+            if (isStaticHost()) {
+                try { localStorage.setItem('mediapipe_hands_triggered', action === 'trigger' ? '1' : '0'); } catch (_) {}
+                if (action === 'trigger' && !isTriggered && !isFinished) triggerBloom('AUTO');
+                if (action === 'reset' && isTriggered) resetState();
+                return Promise.resolve();
+            }
+            return fetch('api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action })
+            }).catch(() => {});
+        }
+
         async function pollApi() {
+            if (isStaticHost()) {
+                try {
+                    const trig = localStorage.getItem('mediapipe_hands_triggered') === '1';
+                    if (trig && !isTriggered && !isFinished) triggerBloom('AUTO');
+                    else if (!trig && isTriggered) resetState();
+                } catch (_) {}
+                return;
+            }
             try {
                 const res = await fetch('api.php');
                 const data = await res.json();
@@ -879,12 +903,7 @@
 
         document.getElementById('close-overlay').onclick = () => {
             closeVideoOverlay(false);
-            // แจ้ง API ว่าถูกปิด (reset status)
-            fetch('api.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'reset' })
-            }).catch(e => console.error(e));
+            postHandAction('reset');
         };
 
         window.addEventListener('keydown', (e) => {
@@ -898,19 +917,10 @@
             }
             if (e.code === 'Space') {
                 e.preventDefault();
-                // บังคับเปลี่ยนสถานะ API ทันที
-                fetch('api.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'trigger' })
-                });
+                postHandAction('trigger');
             }
             if (e.key.toLowerCase() === 'r') {
-                fetch('api.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'reset' })
-                });
+                postHandAction('reset');
             }
         });
 

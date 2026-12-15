@@ -27,6 +27,11 @@ const Auth = {
   },
 
   async checkServerSession() {
+    if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) {
+      this.renderNavUI();
+      this.applyUserToForms();
+      return;
+    }
     try {
       const res = await fetch('api/auth.php?action=check_session');
       const data = await res.json();
@@ -213,7 +218,7 @@ const Auth = {
           this.renderNavUI();
           this.applyUserToForms();
           this.closeLoginModal();
-        if (data.user.must_change_password) setTimeout(() => Auth.forcePasswordChange(), 400);
+          if (userSafe.must_change_password) setTimeout(() => Auth.forcePasswordChange(), 400);
           if (typeof showToast === 'function') {
             showToast(`ยินดีต้อนรับ ${userSafe.student_name} เข้าสู่ระบบ!`, 'success');
           }
@@ -245,7 +250,7 @@ const Auth = {
         student_id: student_id,
         student_name: demoNames[student_id] || ('ผู้เรียน ' + student_id),
         department: 'สาขาวิชาฟิสิกส์ (วท.บ.)',
-        role: student_id === 'chewa.t' ? 'teacher' : 'student',
+        role: student_id === 'chewa.t' ? 'instructor' : 'student',
         avatar_color: '#0284c7'
       };
       this.currentUser = userSafe;
@@ -263,6 +268,15 @@ const Auth = {
       }
       return true;
     };
+
+    if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) {
+      tryLocalLogin();
+      if (btnSubmit) {
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = '<i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ';
+      }
+      return;
+    }
 
     try {
       const res = await fetch('api/auth.php?action=login', {
@@ -382,6 +396,15 @@ const Auth = {
       return true;
     };
 
+    if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) {
+      tryLocalRegister();
+      if (btnSubmit) {
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = '<i class="fas fa-user-plus"></i> ยืนยันการสมัครสมาชิก';
+      }
+      return;
+    }
+
     try {
       const res = await fetch('api/auth.php?action=register', {
         method: 'POST',
@@ -427,10 +450,12 @@ const Auth = {
   },
 
   async logout() {
-    try {
-      await fetch('api/auth.php?action=logout');
-    } catch (e) {
-      // ignore
+    if (!(window.GSheetsDB && window.GSheetsDB.isStaticHost())) {
+      try {
+        await fetch('api/auth.php?action=logout');
+      } catch (e) {
+        // ignore
+      }
     }
     this.currentUser = null;
     localStorage.removeItem('cs2027_auth_user');

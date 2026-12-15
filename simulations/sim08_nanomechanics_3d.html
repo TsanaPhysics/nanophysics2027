@@ -1015,7 +1015,7 @@
     async function launchNativeWebXR() {
       if (!navigator.xr) {
         alert("⚠️ เบราว์เซอร์นี้ยังไม่รองรับ WebXR Device API โดยตรง\n\nระบบจะเปิดโหมด 3D WebAR ผ่านกล้องสมาร์ทโฟนให้อัตโนมัติ ซึ่งรองรับทุกอุปกรณ์ครับ!");
-        window.open('../webar/ar_aruco_textbook.html?lab=8&ar=1', '_blank');
+        window.open('mediapipe_hands/index.html', '_blank');
         return;
       }
       try {
@@ -1024,7 +1024,7 @@
         const mode = supportedAR ? 'immersive-ar' : (supportedVR ? 'immersive-vr' : null);
         if (!mode) {
           alert("⚠️ ไม่พบฮาร์ดแวร์ VR/AR หรืออุปกรณ์ไม่รองรับ immersive session ในขณะนี้\n\nระบบจะเปิดโหมด 3D WebAR ผ่านกล้องให้แทนครับ");
-          window.open('../webar/ar_aruco_textbook.html?lab=8&ar=1', '_blank');
+          window.open('mediapipe_hands/index.html', '_blank');
           return;
         }
         if (typeof renderer !== 'undefined' && renderer.xr) {
@@ -1036,12 +1036,12 @@
           renderer.xr.setSession(session);
           closeWebXRARModal();
         } else {
-          window.open('../webar/ar_aruco_textbook.html?lab=8&xr=1', '_blank');
+          window.open('nanolab3d/lab06_afm.html', '_blank');
         }
       } catch (err) {
         console.warn('WebXR failed:', err);
         alert("ℹ️ ไม่สามารถเปิด WebXR Session ได้ (" + err.message + ")\n\nกำลังเปิดโหมด 3D WebAR ผ่านกล้องให้แทนครับ");
-        window.open('../webar/ar_aruco_textbook.html?lab=8&ar=1', '_blank');
+        window.open('mediapipe_hands/index.html', '_blank');
       }
     }
 
@@ -1120,11 +1120,11 @@
             </p>
           </div>
           <div class="space-y-1.5 pt-1">
-            <a href="../webar/ar_aruco_textbook.html?lab=8&ar=1" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
+            <a href="mediapipe_hands/index.html" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
               <i class="fa-solid fa-satellite-dish"></i> เปิดกล้องส่อง 3D WebAR
             </a>
-            <a href="../webar/aruco_marker_sheet.html" target="_blank" class="w-full py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-mono flex items-center justify-center gap-1.5 transition">
-              <i class="fa-solid fa-print"></i> แผ่นมาร์กเกอร์ (Marker Sheet)
+            <a href="nanolab3d/index.html" target="_blank" class="w-full py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-mono flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-flask"></i> ศูนย์รวมแล็บ 3D (NanoLab 3D)
             </a>
           </div>
         </div>
@@ -1143,7 +1143,7 @@
             <button onclick="launchNativeWebXR()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
               <i class="fa-solid fa-bolt"></i> เข้าสู่โหมด WebXR Immersive
             </button>
-            <a href="../webar/ar_aruco_textbook.html?lab=8" target="_blank" class="w-full py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 text-[11px] font-mono flex items-center justify-center gap-1.5 transition">
+            <a href="nanolab3d/lab06_afm.html" target="_blank" class="w-full py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 text-[11px] font-mono flex items-center justify-center gap-1.5 transition">
               <i class="fa-solid fa-cube"></i> ชมใน 3D Hyper-Studio (Blender PBR)
             </a>
           </div>

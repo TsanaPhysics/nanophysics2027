@@ -26,11 +26,25 @@ document.getElementById('grid').innerHTML = LABS.map(l => {
 (async () => {
   const el = document.getElementById('mineBody');
   if (location.protocol === 'file:') { el.textContent = 'เปิดจากไฟล์ในเครื่อง: ผลการทดลองจะถูกเก็บในเบราว์เซอร์และส่งเมื่อเปิดผ่านเว็บไซต์รายวิชา'; return; }
+  const renderRows = rows => {
+    if (!rows.length) { el.textContent = 'ยังไม่มีผลการทดลองที่ส่ง'; return; }
+    el.innerHTML = `<table class="lk-tbl"><thead><tr><th>วันที่ส่ง</th><th>ปฏิบัติการ</th><th>ค่าการวัด</th><th>คะแนนระบบ</th><th>คะแนนอาจารย์</th><th>ข้อเสนอแนะ</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc((r.created_at || '').slice(0, 16).replace('T', ' '))}</td><td>${esc((LABS.find(l => l.id === r.lab_id) || {}).tag || r.lab_id)}</td><td>${r.n_rows || 0}</td><td>${r.score_total || 0}</td><td>${r.instructor_score ?? 'รอตรวจ'}</td><td style="text-align:left">${esc(r.instructor_note || '')}</td></tr>`).join('')}</tbody></table>`;
+  };
+  if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) {
+    try {
+      let sid = '';
+      try { const u = JSON.parse(localStorage.getItem('cs2027_auth_user') || 'null'); if (u && u.student_id) sid = u.student_id; } catch (_) {}
+      if (!sid) { try { const g = JSON.parse(localStorage.getItem('nanolab_gate_v1') || 'null'); if (g && g.sid) sid = g.sid; } catch (_) {} }
+      if (!sid) { el.innerHTML = 'กรุณาเข้าสู่ระบบที่ <a href="../../index.html">หน้าหลักรายวิชา</a> หรือเข้าทำปฏิบัติการเพื่อดูประวัติการส่งผล'; return; }
+      const gRes = await window.GSheetsDB.list('LabResults', { student_id: sid });
+      renderRows((gRes && Array.isArray(gRes.rows) ? gRes.rows : []).slice().reverse());
+    } catch (e) { el.textContent = 'โหลดประวัติผลการทดลองจาก Cloud ไม่สำเร็จ'; }
+    return;
+  }
   try {
     const j = await (await fetch('../../api/lab_submit.php?mine=1', { credentials: 'same-origin' })).json();
     if (j.status !== 'success') { el.innerHTML = `${esc(j.message)} — <a href="../../index.html">ไปหน้าหลักรายวิชา</a> (ส่งงานได้โดยกรอกรหัสนักศึกษา แม้ไม่ได้ล็อกอิน)`; return; }
-    if (!j.results.length) { el.textContent = 'ยังไม่มีผลการทดลองที่ส่ง'; return; }
-    el.innerHTML = `<table class="lk-tbl"><thead><tr><th>วันที่ส่ง</th><th>ปฏิบัติการ</th><th>ค่าการวัด</th><th>คะแนนระบบ</th><th>คะแนนอาจารย์</th><th>ข้อเสนอแนะ</th></tr></thead><tbody>${j.results.map(r => `<tr><td>${esc(r.created_at.slice(0, 16).replace('T', ' '))}</td><td>${esc((LABS.find(l => l.id === r.lab_id) || {}).tag || r.lab_id)}</td><td>${r.n_rows}</td><td>${r.score_total}</td><td>${r.instructor_score ?? 'รอตรวจ'}</td><td style="text-align:left">${esc(r.instructor_note || '')}</td></tr>`).join('')}</tbody></table>`;
+    renderRows(j.results || []);
   } catch (e) { el.textContent = 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์รายวิชาได้'; }
 })();
 

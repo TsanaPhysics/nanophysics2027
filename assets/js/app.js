@@ -68,8 +68,9 @@ async function loadCourseData() {
     AppState.labsData = await labsRes.json();
     
     // Check if midterm already taken
-    if (AppState.studentProgress.quizzesCompleted['midterm_exam']) {
-      AppState.studentProgress.scores.midterm = AppState.studentProgress.quizzesCompleted['midterm_exam'].score;
+    const midQuiz = AppState.studentProgress.quizzesCompleted['midterm'] || AppState.studentProgress.quizzesCompleted['midterm_exam'];
+    if (midQuiz) {
+      AppState.studentProgress.scores.midterm = midQuiz.score;
     }
     if (AppState.studentProgress.quizzesCompleted['final_exam']) {
       AppState.studentProgress.scores.final_exam = AppState.studentProgress.quizzesCompleted['final_exam'].score;
@@ -560,6 +561,7 @@ async function syncProgressToServer() {
 }
 
 async function loadProgressFromServer() {
+  if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) return;
   try {
     const res = await fetch('api/student_progress.php', { credentials: 'same-origin' });
     const json = await res.json();
@@ -972,6 +974,26 @@ function switchAIAssessTab(tab) {
 }
 
 async function loadGoogleSheetsConfig() {
+  if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) {
+    const urlInput = document.getElementById('sheetsWebhookUrl');
+    const chk = document.getElementById('sheetsEnableSync');
+    const badge = document.getElementById('sheetsStatusBadge');
+    const url = window.GSheetsDB.getUrl();
+    if (urlInput && !urlInput.value) urlInput.value = url;
+    if (chk) chk.checked = !!url;
+    if (badge) {
+      if (url) {
+        badge.style.background = '#dcfce7';
+        badge.style.color = '#15803d';
+        badge.innerHTML = '<span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span> พร้อมซิงก์เรียลไทม์ (Cloud Mode)';
+      } else {
+        badge.style.background = '#fef3c7';
+        badge.style.color = '#b45309';
+        badge.innerHTML = '<span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;"></span> รอการตั้งค่า URL';
+      }
+    }
+    return;
+  }
   try {
     const res = await fetch('api/google_sheets_sync.php');
     const data = await res.json();
@@ -1009,6 +1031,13 @@ async function saveGoogleSheetsConfig() {
   const url = document.getElementById('sheetsWebhookUrl').value.trim();
   const enabled = document.getElementById('sheetsEnableSync').checked;
 
+  if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) {
+    window.GSheetsDB.setUrl(enabled ? url : '');
+    showToast('บันทึกการตั้งค่า Google Sheets (Cloud Mode) สำเร็จ');
+    loadGoogleSheetsConfig();
+    return;
+  }
+
   try {
     const res = await fetch('api/google_sheets_sync.php', {
       method: 'POST',
@@ -1038,6 +1067,33 @@ async function testGoogleSheetsPing() {
   alertBox.style.color = '#0369a1';
   alertBox.style.border = '1px solid #bae6fd';
   alertBox.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังทดสอบส่งข้อมูลไปยัง Google Apps Script Webhook...';
+
+  if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) {
+    try {
+      const gRes = await window.GSheetsDB.insert('PingTest', {
+        source: 'nanophysics2027_static_host',
+        tested_at: new Date().toISOString()
+      });
+      if (gRes && gRes.ok && !gRes.queued) {
+        alertBox.style.background = '#dcfce7';
+        alertBox.style.color = '#15803d';
+        alertBox.style.border = '1px solid #86efac';
+        alertBox.innerHTML = '<i class="fas fa-check-circle"></i> <strong>สำเร็จ!</strong> เชื่อมต่อ Google Apps Script และบันทึกลง Google Sheets เรียบร้อยแล้ว';
+        showToast('ทดสอบส่งข้อมูลสำเร็จ!');
+      } else {
+        alertBox.style.background = '#fef3c7';
+        alertBox.style.color = '#b45309';
+        alertBox.style.border = '1px solid #fde68a';
+        alertBox.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <strong>แจ้งเตือน:</strong> ส่งไม่สำเร็จหรืออยู่ในคิวออฟไลน์ กรุณาตรวจสอบ GAS Web App URL';
+      }
+    } catch (e) {
+      alertBox.style.background = '#fee2e2';
+      alertBox.style.color = '#b91c1c';
+      alertBox.style.border = '1px solid #fca5a5';
+      alertBox.innerHTML = '<i class="fas fa-times-circle"></i> <strong>ข้อผิดพลาด:</strong> ' + e.message;
+    }
+    return;
+  }
 
   try {
     const res = await fetch('api/google_sheets_sync.php', {
@@ -1107,46 +1163,52 @@ async function handleMainStudentSubmit(e) {
   const useCloudOnly = window.GSheetsDB && window.GSheetsDB.isStaticHost();
 
   try {
-    if (useCloudOnly) throw new Error('static_host');
-    const res = await fetch('api/submit_and_evaluate.php', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const resData = await res.json();
-    if (res.ok && resData.status === 'success') {
-      renderMainEvaluationResult(resData.data, resData.stored);
-      if (window.GSheetsDB && resData.data) {
-        const ev = resData.data.evaluation || {};
-        const sc = ev.scores || {};
-        window.GSheetsDB.dualSync('Submissions', {
-          submission_id: resData.data.submission_id,
-          student_id: payload.student_id,
-          student_name: payload.student_name,
-          week: payload.week,
-          assignment_title: payload.assignment_title,
-          work_link: payload.work_link,
-          decomp_text: payload.decomp,
-          pattern_text: payload.pattern,
-          abstr_text: payload.abstr,
-          algo_text: payload.algo,
-          reflection_text: payload.reflection,
-          total_score: sc.total || 0,
-          grade: sc.grade || '-',
-          proficiency_level: ev.proficiency_level || sc.level || ''
-        }).catch(() => {});
+    if (!useCloudOnly) {
+      const res = await fetch('api/submit_and_evaluate.php', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const resData = await res.json();
+      if (res.ok && resData.status === 'success') {
+        renderMainEvaluationResult(resData.data, resData.stored);
+        if (window.GSheetsDB && resData.data) {
+          const ev = resData.data.evaluation || {};
+          const sc = ev.scores || {};
+          window.GSheetsDB.dualSync('Submissions', {
+            submission_id: resData.data.submission_id,
+            student_id: payload.student_id,
+            student_name: payload.student_name,
+            week: payload.week,
+            assignment_title: payload.assignment_title,
+            work_link: payload.work_link,
+            decomp_text: payload.decomp,
+            pattern_text: payload.pattern,
+            abstr_text: payload.abstr,
+            algo_text: payload.algo,
+            reflection_text: payload.reflection,
+            total_score: sc.total || 0,
+            grade: sc.grade || '-',
+            proficiency_level: ev.proficiency_level || sc.level || ''
+          }).catch(() => {});
+        }
+        const savedMsg = resData.stored === 'database'
+          ? 'บันทึกงานลงฐานข้อมูลและประเมินผลเรียบร้อยแล้ว!'
+          : 'บันทึกข้อมูลสำรองและประเมินผลเรียบร้อยแล้ว!';
+        showToast(savedMsg, 'success');
+        loadSubmissionsTable(true);
+        return;
+      } else {
+        alert('เกิดข้อผิดพลาด: ' + (resData.message || `HTTP ${res.status}`));
+        return;
       }
-      const savedMsg = resData.stored === 'database'
-        ? 'บันทึกงานลงฐานข้อมูลและประเมินผลเรียบร้อยแล้ว!'
-        : 'บันทึกข้อมูลสำรองและประเมินผลเรียบร้อยแล้ว!';
-      showToast(savedMsg, 'success');
-      loadSubmissionsTable(true);
-    } else {
-      alert('เกิดข้อผิดพลาด: ' + (resData.message || `HTTP ${res.status}`));
     }
   } catch (err) {
     console.warn('PHP submit unavailable, using Cloud/Offline fallback:', err);
+  }
+
+  try {
     const subId = 'SUB-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Date.now().toString(36).toUpperCase().slice(-6);
     const mock = {
       submission_id: subId,
@@ -1297,19 +1359,26 @@ async function loadSubmissionsTable(forceRefresh = false) {
   const useCloudOnly = window.GSheetsDB && window.GSheetsDB.isStaticHost();
 
   try {
-    if (useCloudOnly) throw new Error('static_host');
-    const res = await fetch('api/submit_and_evaluate.php' + (forceRefresh ? '?t=' + Date.now() : ''), {
-      credentials: 'same-origin'
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-    if (json.status === 'success') {
-      globalSubmissionsCache = json.data || [];
-      renderSubmissionsTable(globalSubmissionsCache, json.message || '');
+    if (!useCloudOnly) {
+      const res = await fetch('api/submit_and_evaluate.php' + (forceRefresh ? '?t=' + Date.now() : ''), {
+        credentials: 'same-origin'
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      if (json.status === 'success') {
+        globalSubmissionsCache = json.data || [];
+        renderSubmissionsTable(globalSubmissionsCache, json.message || '');
+        return;
+      }
     }
   } catch (err) {
-    if (window.GSheetsDB && window.GSheetsDB.getUrl()) {
-      const sid = (window.Auth && Auth.currentUser && Auth.currentUser.role !== 'instructor') ? Auth.currentUser.student_id : null;
+    console.warn('PHP submissions list unavailable, falling back to Cloud:', err);
+  }
+
+  if (window.GSheetsDB && window.GSheetsDB.getUrl()) {
+    try {
+      const role = window.Auth && Auth.currentUser ? Auth.currentUser.role : '';
+      const sid = (window.Auth && Auth.currentUser && role !== 'instructor' && role !== 'teacher') ? Auth.currentUser.student_id : null;
       const gRes = await window.GSheetsDB.list('Submissions', sid ? { student_id: sid } : undefined);
       const rows = Array.isArray(gRes && gRes.rows) ? gRes.rows : [];
       globalSubmissionsCache = rows.slice().reverse().map(r => {
@@ -1329,10 +1398,11 @@ async function loadSubmissionsTable(forceRefresh = false) {
       });
       renderSubmissionsTable(globalSubmissionsCache, 'โหลดข้อมูลจาก Google Sheets เรียบร้อย');
       return;
+    } catch (err) {
+      console.error(err);
     }
-    console.error(err);
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #ef4444; padding: 16px;">ไม่สามารถโหลดข้อมูลจากเซิร์ฟเวอร์ได้</td></tr>';
   }
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #ef4444; padding: 16px;">ไม่สามารถโหลดข้อมูลจากเซิร์ฟเวอร์ได้</td></tr>';
 }
 
 function renderSubmissionsTable(list, emptyHint = '') {
@@ -1407,6 +1477,7 @@ function viewCachedSubmission(subId) {
 let __nanoCsrf = '';
 async function nanoCsrfToken() {
   if (__nanoCsrf) return __nanoCsrf;
+  if (window.GSheetsDB && window.GSheetsDB.isStaticHost()) return '';
   try { const r = await fetch('api/lab_submit.php?csrf=1', { credentials: 'same-origin' }); const j = await r.json(); __nanoCsrf = j.token || ''; } catch (e) { __nanoCsrf = ''; }
   return __nanoCsrf;
 }

@@ -66,9 +66,10 @@ header p{color:var(--muted);margin:4px 0;line-height:1.6}
     <h3 style="margin:0 0 6px">ผลการทดลองของฉัน</h3>
     <div class="lk-note" id="mineBody">กำลังตรวจสอบ…</div>
   </div>
-  <p class="lk-note" style="margin-top:14px">สำหรับอาจารย์ผู้สอน: <a href="../../admin_labs.php">ตรวจผลการทดลองและส่งออก CSV</a></p>
+  <p class="lk-note" id="adminLabsLinkWrap" style="margin-top:14px">สำหรับอาจารย์ผู้สอน: <a href="../../admin_labs.php" onclick="if(window.GSheetsDB&&GSheetsDB.isStaticHost()){event.preventDefault();location.href='../../index.html#student-submit';}">ตรวจผลการทดลองและส่งออก CSV</a></p>
   <div class="lk-credit">ผู้จัดทำ: ผศ.ดร.ชีวะ ทัศนา สาขาวิชาฟิสิกส์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี<br>ไลบรารีและฟอนต์โฮสต์ในเซิร์ฟเวอร์รายวิชา ใช้งานออฟไลน์ได้ • <a href="../../privacy.html">ประกาศความเป็นส่วนตัว</a> • แนะนำ Chrome/Edge/Safari รุ่นล่าสุด</div>
 </div>
+<script src="../../assets/js/cloud-sync.js"></script>
 <script src="hub.js" defer></script>
 </body>
 </html>
