@@ -104,6 +104,161 @@
         .anim-marquee:hover {
             animation-play-state: paused;
         }
+
+        /* Modern 3D Animated Quantum Nanosphere Logo & Holographic Title */
+        .nano3d-brand {
+            perspective: 700px;
+        }
+        .nano3d-orb-wrap {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nano3d-brand:hover .nano3d-orb-wrap {
+            transform: rotateY(18deg) rotateX(10deg) scale(1.08);
+        }
+        .nano3d-badge-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: radial-gradient(circle at 28% 24%, #1e293b 0%, #0b1224 62%, #050816 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            box-shadow:
+                0 8px 20px -4px rgba(14, 165, 233, 0.38),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25),
+                inset 0 -6px 12px rgba(99, 102, 241, 0.28);
+            overflow: hidden;
+        }
+        .nano3d-badge-bg::after {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background: conic-gradient(from 0deg, transparent 0deg, rgba(34, 211, 238, 0.32) 70deg, transparent 140deg, rgba(129, 140, 248, 0.3) 240deg, transparent 360deg);
+            animation: nano3d-sheen 7s linear infinite;
+        }
+        .nano3d-stage {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+        }
+        .nano3d-ring {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.6px solid rgba(34, 211, 238, 0.85);
+            box-shadow: 0 0 8px rgba(34, 211, 238, 0.55);
+            transform-style: preserve-3d;
+        }
+        .nano3d-ring::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            margin-left: -3px;
+            border-radius: 50%;
+            background: #67e8f9;
+            box-shadow: 0 0 8px #22d3ee, 0 0 14px #22d3ee;
+        }
+        .nano3d-ring.r1 {
+            animation: nano3d-orbit-1 4.2s linear infinite;
+        }
+        .nano3d-ring.r2 {
+            border-color: rgba(129, 140, 248, 0.85);
+            box-shadow: 0 0 8px rgba(129, 140, 248, 0.5);
+            animation: nano3d-orbit-2 5.4s linear infinite;
+        }
+        .nano3d-ring.r2::before {
+            background: #c4b5fd;
+            box-shadow: 0 0 8px #818cf8, 0 0 14px #a855f7;
+        }
+        .nano3d-ring.r3 {
+            border-color: rgba(52, 211, 153, 0.78);
+            box-shadow: 0 0 7px rgba(52, 211, 153, 0.45);
+            animation: nano3d-orbit-3 6.6s linear infinite;
+        }
+        .nano3d-ring.r3::before {
+            background: #6ee7b7;
+            box-shadow: 0 0 8px #34d399, 0 0 14px #10b981;
+        }
+        .nano3d-core {
+            position: relative;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #ffffff 0%, #67e8f9 35%, #0284c7 72%, #312e81 100%);
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.9), 0 0 22px rgba(99, 102, 241, 0.65);
+            animation: nano3d-pulse 2.6s ease-in-out infinite;
+        }
+        .nano3d-title-text {
+            background: linear-gradient(110deg, #0284c7 0%, #06b6d4 28%, #6366f1 55%, #22d3ee 80%, #0284c7 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: nano3d-shimmer 5.5s linear infinite;
+            filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.22));
+        }
+        .dark .nano3d-title-text {
+            background: linear-gradient(110deg, #67e8f9 0%, #38bdf8 28%, #a5b4fc 55%, #5eead4 80%, #67e8f9 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(56, 189, 248, 0.35));
+        }
+        .nano3d-code-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.16));
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            color: #0284c7;
+        }
+        .dark .nano3d-code-pill {
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(129, 140, 248, 0.2));
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #67e8f9;
+        }
+        @keyframes nano3d-orbit-1 {
+            0%   { transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg); }
+            100% { transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg); }
+        }
+        @keyframes nano3d-orbit-2 {
+            0%   { transform: rotateX(68deg) rotateY(-48deg) rotateZ(120deg); }
+            100% { transform: rotateX(68deg) rotateY(-48deg) rotateZ(480deg); }
+        }
+        @keyframes nano3d-orbit-3 {
+            0%   { transform: rotateX(68deg) rotateY(72deg) rotateZ(240deg); }
+            100% { transform: rotateX(68deg) rotateY(72deg) rotateZ(600deg); }
+        }
+        @keyframes nano3d-pulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.16); }
+        }
+        @keyframes nano3d-sheen {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes nano3d-shimmer {
+            0%   { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .nano3d-ring, .nano3d-core, .nano3d-badge-bg::after, .nano3d-title-text { animation: none !important; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col justify-between">
@@ -115,24 +270,26 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 
-                <!-- Logo & Brand Header -->
-                <a href="#home" class="flex items-center gap-3.5 group">
-                    <div class="relative w-12 h-12 flex-shrink-0">
-                        <div class="absolute inset-0 bg-gradient-to-r from-blue-600 via-cyan-400 to-indigo-600 rounded-2xl blur-md opacity-30 group-hover:opacity-70 transition duration-500"></div>
-                        <div class="relative w-full h-full rounded-2xl bg-gradient-to-tr from-brand-600 via-blue-500 to-cyan-400 p-0.5 shadow-lg group-hover:scale-105 transition-transform duration-300">
-                            <div class="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center text-cyan-400 font-brand font-extrabold text-xl tracking-wider">
-                                NP
-                            </div>
+                <!-- Logo & Brand Header (Modern 3D Animated Quantum Nanosphere) -->
+                <a href="#home" class="nano3d-brand flex items-center gap-3.5 group">
+                    <div class="nano3d-orb-wrap" aria-hidden="true">
+                        <div class="nano3d-badge-bg"></div>
+                        <div class="nano3d-stage">
+                            <span class="nano3d-ring r1"></span>
+                            <span class="nano3d-ring r2"></span>
+                            <span class="nano3d-ring r3"></span>
+                            <span class="nano3d-core"></span>
                         </div>
-                        <div class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full border-2 border-white dark:border-darkBg animate-ping"></div>
-                        <div class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full border-2 border-white dark:border-darkBg"></div>
                     </div>
-                    <div class="flex flex-col">
-                        <span class="font-brand font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-cyan-500 to-indigo-600 dark:from-cyan-400 dark:to-indigo-400">
-                            4014971 NANO2027
-                        </span>
-                        <span class="text-[11px] font-heading font-medium text-slate-500 dark:text-slate-400 group-hover:text-brand-600 dark:group-hover:text-cyan-400 transition">
-                            นาโนเทคโนโลยีเชิงฟิสิกส์ (Physical Nanotechnology) • มรภ.รำไพพรรณี
+                    <div class="flex flex-col leading-tight">
+                        <div class="flex items-center gap-2">
+                            <span class="nano3d-title-text font-brand font-extrabold text-lg sm:text-xl tracking-tight whitespace-nowrap">
+                                NANOPHYSICS 2027
+                            </span>
+                            <span class="nano3d-code-pill font-mono hidden sm:inline-flex">4014971</span>
+                        </div>
+                        <span class="text-[11px] font-heading font-medium text-slate-500 dark:text-slate-400 group-hover:text-brand-600 dark:group-hover:text-cyan-400 transition whitespace-nowrap">
+                            นาโนเทคโนโลยีเชิงฟิสิกส์ • มรภ.รำไพพรรณี
                         </span>
                     </div>
                 </a>
