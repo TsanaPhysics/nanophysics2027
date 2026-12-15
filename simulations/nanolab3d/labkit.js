@@ -177,7 +177,18 @@ export function plot(canvas, o) {
 
 /* ---------- ฉาก 3 มิติมาตรฐาน ---------- */
 export function createScene(stage, opt = {}) {
-  const renderer = new THREE.WebGLRenderer({ antialias: !LOW_POWER, preserveDrawingBuffer: true, powerPreference: LOW_POWER ? 'low-power' : 'high-performance' });
+  let renderer = null;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: !LOW_POWER, preserveDrawingBuffer: true, powerPreference: LOW_POWER ? 'low-power' : 'high-performance' });
+  } catch (err) {
+    const warn = document.createElement('div');
+    warn.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(11,16,32,0.94);color:#e2e8f0;z-index:5;font-size:14px;line-height:1.6;';
+    warn.innerHTML = `<div style="font-size:28px;margin-bottom:8px;">⚠️</div><strong style="color:#fbbf24;font-size:15px;margin-bottom:6px;">เบราว์เซอร์ปิดการใช้งาน WebGL (ไม่สามารถแสดงผลโมเดล 3 มิติ)</strong><div style="max-width:460px;color:#94a3b8;font-size:13px;">หากใช้ <b>Safari</b> และเปิด <b>Lockdown Mode (โหมดล็อกดาวน์)</b> อยู่ ให้ไปที่เมนู <b>Safari → Settings for tsanaphysics.github.io... → ติ๊กออก "Enable Lockdown Mode"</b> แล้วรีเฟรชหน้าเว็บ (หรือเปิดด้วย Chrome / Edge)</div>`;
+    stage.prepend(warn);
+    const dummyScene = new THREE.Scene();
+    const dummyCam = new THREE.PerspectiveCamera(opt.fov ?? 45, 1, 0.01, 5000);
+    return { scene: dummyScene, camera: dummyCam, renderer: null, controls: { update() {}, target: new THREE.Vector3() }, onFrame() {}, resize() {} };
+  }
   renderer.setPixelRatio(LOW_POWER ? 1 : Math.min(2, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;

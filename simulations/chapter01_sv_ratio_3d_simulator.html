@@ -279,10 +279,19 @@
     const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
     let camRadius = 6.2, camTheta = 0.68, camPhi = 1.05;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
+    let renderer = null;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+    } catch (e) {
+      const warn = document.createElement('div');
+      warn.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#e2e8f0;font-size:13px;line-height:1.6;';
+      warn.innerHTML = '<div style="font-size:28px;margin-bottom:8px;">⚠️</div><strong style="color:#fbbf24;font-size:15px;margin-bottom:6px;">ไม่สามารถแสดงโมเดล 3 มิติได้ (WebGL ถูกปิดใช้งาน)</strong><div style="max-width:440px;color:#94a3b8;">หากใช้ <b>Safari</b> และเปิด <b>Lockdown Mode</b> อยู่ กรุณาปิด Lockdown Mode เฉพาะเว็บไซต์นี้ (เมนู <b>Safari → Settings for tsanaphysics.github.io...</b>) แล้วรีเฟรช หรือเปิดด้วย Google Chrome / Edge ครับ</div>';
+      container.appendChild(warn);
+      renderer = { setSize() {}, setPixelRatio() {}, render() {}, domElement: container };
+    }
 
     // Lighting
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.62);
